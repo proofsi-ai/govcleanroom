@@ -31,7 +31,9 @@ Offline, fail-closed AI governance for public offices. ProofSI GovCleanRoom runs
 | `open-core/suite/run_reviewer_test_kit.py` | Reviewer test kit (chains the trust-pack and prototype checks) |
 | `open-core/run_tamper_test.sh` | 1-command offline tamper test |
 | `tests/` | pytest unit tests for the open core |
-| `.github/workflows/` | Pinned CI: pytest, CodeQL, OpenSSF Scorecard, release provenance attestations |
+| `fuzz/` | Atheris coverage-guided fuzz harness for the citation checker, Ed25519 verifier, strict JSON loader, and MBOM gate |
+| `.clusterfuzzlite/` | ClusterFuzzLite build configuration (builder image pinned by digest) |
+| `release-keys/` | Public key used to sign release archives |
 
 The open-core source snapshot is derived from the frozen v1.2.0-rc1 kit. Publisher branding in the snapshot was normalized to ProofSI only, so the snapshot's manifest is re-signed with a dedicated open-core key (`open-core/kit-release-public.json`). The frozen release zip below is unchanged and keeps its original signature and checksum.
 
@@ -56,6 +58,22 @@ sha256sum -c GovCleanRoom-v1.2.0-rc1-Offline-Auditor-Kit.zip.sha256
 ```
 
 The printed hash must match the expected SHA-256 above. If it does not, do not run the kit.
+
+## Verify the release signature
+
+The v1.2.0-rc1 kit archive also has a detached OpenPGP signature:
+[GovCleanRoom-v1.2.0-rc1-Offline-Auditor-Kit.zip.asc](https://github.com/proofsi-ai/govcleanroom/releases/download/v1.2.0-rc1/GovCleanRoom-v1.2.0-rc1-Offline-Auditor-Kit.zip.asc).
+
+Public key: [`release-keys/proofsi-release-signing-key.asc`](release-keys/proofsi-release-signing-key.asc)
+Fingerprint: `B92A E804 7100 4028 D160 5BA6 CA53 B34B AF93 1384`
+Signer: ProofSI Release Signing <security@proofsisecurity.com>
+
+```bash
+gpg --import release-keys/proofsi-release-signing-key.asc
+gpg --verify GovCleanRoom-v1.2.0-rc1-Offline-Auditor-Kit.zip.asc GovCleanRoom-v1.2.0-rc1-Offline-Auditor-Kit.zip
+```
+
+Confirm the fingerprint printed by GnuPG matches the fingerprint above before trusting the signature.
 
 ## Run the open core offline
 
