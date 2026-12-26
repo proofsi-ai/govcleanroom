@@ -19,8 +19,13 @@ from pathlib import Path
 
 import atheris
 
-ROOT = Path(__file__).resolve().parents[1]
-SUITE = ROOT / "open-core" / "suite"
+if getattr(sys, "frozen", False):
+    # PyInstaller bundle built by ClusterFuzzLite: suite modules are frozen in and
+    # bundled sample data (if any) lives under sys._MEIPASS.
+    SUITE = Path(getattr(sys, "_MEIPASS", Path(sys.executable).resolve().parent)) / "open-core" / "suite"
+else:
+    ROOT = Path(__file__).resolve().parents[1]
+    SUITE = ROOT / "open-core" / "suite"
 sys.path.insert(0, str(SUITE))
 
 with atheris.instrument_imports():
