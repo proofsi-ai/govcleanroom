@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "status": "PENDING_CLERK_SIGN_OFF",
+  "attestationText": "I am the clerk responsible for this request. I reviewed every quoted sentence against the source records, decided which records are released or withheld, and approve this response for release.",
+  "clerkName": null,
+  "clerkTitle": null,
+  "signedAtLocal": null,
+  "releaseAllowed": false,
+  "verifiedLetterSha256": "8ec356bd45848926f2e271c96a2a46cb8624f284174971fcdb5aad9ba0366bac",
+  "responsePacketSha256": "d055ee2581608802ddaae84e2240971e699d7551f005804dfd4d072f9a237dd7",
+  "note": "This draft response cannot be released until the responsible clerk signs this attestation.",
+  "signoffSealSha256": "37844d1ed3e520610429b971b612b3da2225801deb686f97dc2e4863dc8a70cd"
+}

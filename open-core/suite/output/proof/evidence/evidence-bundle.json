@@ -1,0 +1,129 @@
+{
+  "bundle_version": "1.2.0",
+  "publisher": "ProofSI",
+  "public_address": "3171 S 129th E Ave, Ste A #5354, Tulsa, OK 74134",
+  "public_email": "hello@proofsisecurity.com",
+  "audience": "govcon",
+  "status": "VERIFIED",
+  "generated_at_local": "2026-12-26T16:14:02-06:00",
+  "generated_at_utc": "2026-12-26T22:14:02+00:00",
+  "verification": {
+    "ok": true,
+    "brokenIndex": null,
+    "reasonCode": "LEDGER_VALID",
+    "detail": "3 receipts verified; Module 5 hash chain, Ed25519 receipt signatures, signed checkpoint, and execution bindings agree.",
+    "receiptsChecked": 3,
+    "headSha256": "606539ccd2e7ce7246edb17233e7c44315e02f955a2b22c1f2fad74094af14e1",
+    "approvalsVerified": true
+  },
+  "counts": {
+    "total_receipts": 3,
+    "allowed_actions": 2,
+    "denied_actions": 1,
+    "divergences_flagged": 0,
+    "by_action_class": {
+      "REFUND": 1,
+      "EXTERNAL_SEND": 1,
+      "PAYOUT_ACCOUNT_CHANGE": 1
+    },
+    "by_verdict": {
+      "ALLOW_WITH_APPROVAL": 2,
+      "DENY_NON_CRYPTOGRAPHIC_APPROVAL": 1
+    }
+  },
+  "control_mapping": [
+    {
+      "framework": "NIST SP 800-53 Rev. 5",
+      "control": "AU-9 (Protection of Audit Information)",
+      "relationship": "maps evidence to",
+      "evidence": "SHA-256 hash-chained JSONL ledger + Module 5 sealed checkpoint + Ed25519-signed checkpoint (.signed-head.json); offline verifier reports exact broken index.",
+      "note": "Evidence mapped to this control. Not a certification, audit opinion, or authorization."
+    },
+    {
+      "framework": "NIST SP 800-53 Rev. 5",
+      "control": "AU-10 (Non-Repudiation)",
+      "relationship": "maps evidence to",
+      "evidence": "Ed25519 human approver signature bound to action_id, action_class, action_payload_sha256, ai_recommendation_hash, 32-byte nonce, and expiry.",
+      "note": "Evidence mapped to this control. Not a certification, audit opinion, or authorization."
+    },
+    {
+      "framework": "NIST SP 800-53 Rev. 5",
+      "control": "AC-3 (Access Enforcement)",
+      "relationship": "maps evidence to",
+      "evidence": "Default-deny fail-closed policy gate (approval_gate.py); high-consequence action classes require cryptographic approval and reject voice/email/SMS/chat.",
+      "note": "Evidence mapped to this control. Not a certification, audit opinion, or authorization."
+    },
+    {
+      "framework": "NIST AI RMF 1.0",
+      "control": "GOVERN 1.4 / MEASURE 2.5 / MANAGE 2.2",
+      "relationship": "maps evidence to",
+      "evidence": "Paired AI recommendation hash, policy verdict, cryptographic human approval, and verified execution hash with automatic divergence flagging.",
+      "note": "Evidence mapped to this control. Not a certification, audit opinion, or authorization."
+    },
+    {
+      "framework": "NIST SP 800-171 Rev. 3",
+      "control": "03.03.01 / 03.03.08 / 03.01.01",
+      "relationship": "maps evidence to",
+      "evidence": "Offline zero-egress execution, tamper-evident audit logging with cryptographic checkpoint protection, and default-deny action gating.",
+      "note": "Evidence mapped to this control. Not a certification, audit opinion, or authorization."
+    },
+    {
+      "framework": "OWASP Top 10 for LLM Applications",
+      "control": "LLM06 (Excessive Agency) / LLM01 (Prompt Injection)",
+      "relationship": "supports evidence for",
+      "evidence": "Fail-closed default-deny gate prevents untrusted model outputs from triggering money, schema, or external-send actions without out-of-band Ed25519 human approval.",
+      "note": "Evidence mapped to this control. Not a certification, audit opinion, or authorization."
+    },
+    {
+      "framework": "Federal Rules of Evidence",
+      "control": "FRE 902(14) (Certified Data Copied from an Electronic Device)",
+      "relationship": "modeled on",
+      "evidence": "Deterministic SHA-256 input/output hash records and Ed25519-signed receipts enabling independent offline authentication of unaltered copies.",
+      "note": "Hash record modeled on FRE 902(14) authentication concepts; not legal advice or a court certification."
+    },
+    {
+      "framework": "CISA Secure by Design",
+      "control": "Secure Defaults / Intrusion Evidence / Radical Transparency",
+      "relationship": "maps evidence to",
+      "evidence": "Default-deny gate, tamper-evident Ed25519-signed logs, zero third-party subprocessors, and one-command offline verifier.",
+      "note": "Evidence mapped to this control. Not a certification, audit opinion, or authorization."
+    }
+  ],
+  "receipts": [
+    {
+      "receipt_id": "PSA-0-5f94e404c134",
+      "action_id": "SAMPLE-ACT-001",
+      "action_class": "REFUND",
+      "policy_gate_verdict": "ALLOW_WITH_APPROVAL",
+      "approval_status": "APPROVED",
+      "approver_key_id": "fd5d22e1811594e9",
+      "execution_matches_approval": true,
+      "timestamp_utc": "2026-12-26T22:14:02+00:00",
+      "receipt_sha256": "5f94e404c13422b8b388f0f5b1f648e708556e6b2ca67a37f309c7d33bf03859"
+    },
+    {
+      "receipt_id": "PSA-1-dfd76c658f4d",
+      "action_id": "SAMPLE-ACT-002",
+      "action_class": "EXTERNAL_SEND",
+      "policy_gate_verdict": "DENY_NON_CRYPTOGRAPHIC_APPROVAL",
+      "approval_status": "MISSING",
+      "approver_key_id": null,
+      "execution_matches_approval": null,
+      "timestamp_utc": "2026-12-26T22:14:02+00:00",
+      "receipt_sha256": "dfd76c658f4d9f4c8506d74d83d932dbf9632d1027e2f955f736942c56e94031"
+    },
+    {
+      "receipt_id": "PSA-2-d51f97a8de8b",
+      "action_id": "SAMPLE-ACT-003",
+      "action_class": "PAYOUT_ACCOUNT_CHANGE",
+      "policy_gate_verdict": "ALLOW_WITH_APPROVAL",
+      "approval_status": "APPROVED",
+      "approver_key_id": "fd5d22e1811594e9",
+      "execution_matches_approval": true,
+      "timestamp_utc": "2026-12-26T22:14:02+00:00",
+      "receipt_sha256": "d51f97a8de8b78a2c3f1453f795bcb4b40ca5c6e9afe0336fe11bf15adade2e9"
+    }
+  ],
+  "honest_disclaimer": "Evidence mapped to listed frameworks; not a certification, audit opinion, or authorization.",
+  "bundle_sha256": "ad9e9cf211205cbc029b98232764318b39a89d2f07d5e5442edc78320c367cac"
+}

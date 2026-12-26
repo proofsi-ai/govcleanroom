@@ -1,0 +1,315 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:00000000-0000-4000-8000-000000000000",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-25T13:30:00-06:00",
+    "tools": [
+      {
+        "vendor": "ProofSI",
+        "name": "GovCleanRoom MBOM template",
+        "version": "0.1.0"
+      }
+    ],
+    "authors": [
+      {
+        "name": "ProofSI"
+      }
+    ],
+    "component": {
+      "type": "application",
+      "bom-ref": "govcleanroom",
+      "name": "GovCleanRoom",
+      "version": "prototype-0.1.0",
+      "description": "On-premises local-AI document tool for Tier 1 public government documents.",
+      "supplier": {
+        "name": "ProofSI",
+        "url": [
+          "https://proofsisecurity.com"
+        ]
+      }
+    },
+    "properties": [
+      {
+        "name": "govcleanroom:alignedWith",
+        "value": "CISA/G7 Software Bill of Materials for AI - Minimum Elements (CISA page published 2026-05-12)"
+      },
+      {
+        "name": "govcleanroom:clusters",
+        "value": "Metadata; System Level Properties; Models; Datasets Properties; Infrastructure; Security Properties; Key Performance Indicators"
+      },
+      {
+        "name": "govcleanroom:status",
+        "value": "TEMPLATE - weight hashes are placeholders until computed from the approved model files"
+      },
+      {
+        "name": "govcleanroom:dataScope",
+        "value": "Tier 1 public / non-sensitive data only"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "machine-learning-model",
+      "bom-ref": "model-nemotron-nano-8b",
+      "name": "NVIDIA Llama-3.1-Nemotron-Nano-8B-v1",
+      "version": "Q4_K_M GGUF",
+      "description": "Primary local reasoning and drafting model (planned).",
+      "licenses": [
+        {
+          "license": {
+            "name": "NVIDIA Open Model License (verify at download)"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "PENDING_COMPUTE_FROM_APPROVED_FILE"
+        }
+      ],
+      "modelCard": {
+        "modelParameters": {
+          "task": "text-generation",
+          "architectureFamily": "transformer",
+          "modelArchitecture": "Llama-3.1 based 8B",
+          "inputs": [
+            {
+              "format": "text"
+            }
+          ],
+          "outputs": [
+            {
+              "format": "text"
+            }
+          ]
+        },
+        "considerations": {
+          "technicalLimitations": [
+            "May produce unsupported statements; every output passes deterministic Citation-or-Strip before release."
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "govcleanroom:originCountry",
+          "value": "US"
+        },
+        {
+          "name": "govcleanroom:originOrg",
+          "value": "NVIDIA"
+        },
+        {
+          "name": "govcleanroom:distilledFromBlockedOrigin",
+          "value": "false"
+        },
+        {
+          "name": "govcleanroom:approvalStatus",
+          "value": "planned-allowlisted"
+        },
+        {
+          "name": "govcleanroom:trainingDataNote",
+          "value": "Upstream training data as documented by the model publisher; GovCleanRoom does no training and uses no agency data for training."
+        }
+      ]
+    },
+    {
+      "type": "machine-learning-model",
+      "bom-ref": "model-llama-3.1-8b-instruct",
+      "name": "Meta Llama-3.1-8B-Instruct",
+      "version": "Q4_K_M GGUF",
+      "description": "Alternate local drafting model (planned). Products using it display 'Built with Llama'.",
+      "licenses": [
+        {
+          "license": {
+            "name": "Llama 3.1 Community License"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "PENDING_COMPUTE_FROM_APPROVED_FILE"
+        }
+      ],
+      "modelCard": {
+        "modelParameters": {
+          "task": "text-generation",
+          "architectureFamily": "transformer",
+          "modelArchitecture": "Llama 8B",
+          "inputs": [
+            {
+              "format": "text"
+            }
+          ],
+          "outputs": [
+            {
+              "format": "text"
+            }
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "govcleanroom:originCountry",
+          "value": "US"
+        },
+        {
+          "name": "govcleanroom:originOrg",
+          "value": "Meta"
+        },
+        {
+          "name": "govcleanroom:distilledFromBlockedOrigin",
+          "value": "false"
+        },
+        {
+          "name": "govcleanroom:approvalStatus",
+          "value": "planned-allowlisted"
+        }
+      ]
+    },
+    {
+      "type": "machine-learning-model",
+      "bom-ref": "model-bge-small-en-v1.5",
+      "name": "BAAI bge-small-en-v1.5",
+      "version": "default",
+      "description": "Embedding model candidate for local search. Origin must be reviewed against the US/allied allowlist before use.",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "PENDING_COMPUTE_FROM_APPROVED_FILE"
+        }
+      ],
+      "properties": [
+        {
+          "name": "govcleanroom:originCountry",
+          "value": "REVIEW_REQUIRED"
+        },
+        {
+          "name": "govcleanroom:originOrg",
+          "value": "BAAI"
+        },
+        {
+          "name": "govcleanroom:distilledFromBlockedOrigin",
+          "value": "unknown"
+        },
+        {
+          "name": "govcleanroom:approvalStatus",
+          "value": "hold-until-origin-review"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "runtime-llama-cpp",
+      "name": "llama.cpp",
+      "version": "pinned-at-install",
+      "description": "Local inference runtime bound to 127.0.0.1 only.",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "PENDING_COMPUTE_FROM_APPROVED_FILE"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "tool-citation-or-strip",
+      "name": "build_click_to_verify_dossier.py",
+      "version": "1.0.0",
+      "description": "Deterministic dossier builder with Citation-or-Strip and Zero-Egress Execution Receipt.",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b66c788d1af5e5c6344e5a94d69377aa4d226f2babcfce0a7510e710e83464d6"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "govcleanroom",
+      "dependsOn": [
+        "model-nemotron-nano-8b",
+        "model-llama-3.1-8b-instruct",
+        "runtime-llama-cpp",
+        "tool-citation-or-strip"
+      ]
+    }
+  ],
+  "x-govcleanroom": {
+    "systemLevelProperties": {
+      "deployment": "on-premises agency workstation",
+      "networkPosture": "loopback-only inference; outbound firewall block on inference process (review-only scripts)",
+      "humanOversight": "human review and sign-off required on every deliverable",
+      "intendedUse": "Tier 1 public municipal documents: ordinances, budgets, public records responses, event vendor rosters"
+    },
+    "datasets": [
+      {
+        "name": "sample_ok_town_ordinance_budget.txt",
+        "purpose": "evaluation fixture",
+        "sensitivity": "fictional SAMPLE public-style data",
+        "sha256": "26caa492add40fe64bac315fc0898f344d9fe5628943442dd3d49d7ab96e186d"
+      },
+      {
+        "name": "sample_vendor_permits.json",
+        "purpose": "evaluation fixture",
+        "sensitivity": "fictional SAMPLE data with invented owner fields",
+        "sha256": "PENDING_COMPUTE"
+      }
+    ],
+    "infrastructure": {
+      "hardware": "Single consumer GPU workstation (development: NVIDIA RTX 5050, 8 GB VRAM)",
+      "os": "Windows with WSL2 or native; dedicated non-admin user",
+      "hbomReference": "not applicable for software-only delivery"
+    },
+    "securityProperties": {
+      "citationOrStrip": "Claims without a verbatim source sentence, or with figures absent from the cited sentence, are removed and logged.",
+      "receipt": "Zero-Egress Execution Receipt (SHA-256 of input and output, modeled on FRE 902(14))",
+      "auditLog": "append-only SHA-256 hash chain",
+      "promptInjectionMitigation": "Documents are treated as data; outputs must pass deterministic citation checks; no tool execution from document content.",
+      "vulnerabilityDisclosure": "Draft policy pending Counsel review",
+      "certificationsClaimed": []
+    },
+    "keyPerformanceIndicators": {
+      "citationOrStripPlantedBadClaimsCaught": "2/2 in prototype test",
+      "prototypeChecks": "see prototypes/test_prototypes.py summary",
+      "dossierTargetSeconds": 60,
+      "note": "Measured on fictional sample data; re-measure on agency public documents before quoting performance."
+    },
+    "modelOriginPolicy": {
+      "allowedOrigins": [
+        "US",
+        "allied (reviewed case by case)"
+      ],
+      "prohibitedOriginBlocklist": [
+        "DeepSeek",
+        "Qwen",
+        "Alibaba",
+        "Yi",
+        "01.AI",
+        "Baichuan",
+        "InternLM",
+        "ChatGLM",
+        "Zhipu"
+      ],
+      "blocklistRule": "Also blocks any checkpoint fine-tuned or distilled from a blocklisted model (e.g., DeepSeek-R1-Distill-*).",
+      "enforcement": "SHA-256 of each model file must match the approved list (scripts/approved-models.sha256) before a run."
+    }
+  }
+}

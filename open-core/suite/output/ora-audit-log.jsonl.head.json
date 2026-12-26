@@ -1,0 +1,11 @@
+{
+  "checkpointType": "GovCleanRoom sealed chain checkpoint",
+  "log": "ora-audit-log.jsonl",
+  "chainId": "b9059443a986fd45",
+  "entryCount": 6,
+  "headSha256": "6416d4e29cbfcb07b6584454852a392e9a510fc3289f0d4cfc27d6d5df760f1e",
+  "logFileSha256": "f361be72d409ae94f2a61c4e4980ce2de1eb96025375d132d9208df4b1fe8b21",
+  "sealedAtLocal": "2026-12-26T16:14:01-06:00",
+  "hashAlgorithm": "SHA-256",
+  "checkpointSha256": "2f940a77363901d884c2559f7f8f901f6ad0a444d04b165df66ff847d9ea7ec5"
+}

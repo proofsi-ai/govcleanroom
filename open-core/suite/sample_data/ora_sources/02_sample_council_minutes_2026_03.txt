@@ -1,0 +1,7 @@
+SAMPLE PUBLIC-DATA FIXTURE - FICTIONAL
+Town of Cedar Creek, Oklahoma (Sample) - Town Council Meeting Minutes, March 10, 2026
+This document is a fictional sample written for an offline test. It is not a real record of any Oklahoma town.
+
+The Town Council approved Ordinance No. 2026-14 regulating mobile food vendors on Main Street by a vote of 4 to 1.
+The Town Council set the annual mobile food vendor permit fee at $75.
+The Town Council approved $18,750 for the annual Cedar Creek Harvest Festival on the fairgrounds.

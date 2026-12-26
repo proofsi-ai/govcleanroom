@@ -1,0 +1,8 @@
+{
+  "algorithm": "Ed25519",
+  "signer_key_id": "fe8fc0eee954c3bf",
+  "manifest_file": "signed-mbom-sbom.json",
+  "manifest_sha256": "3fcc469dcd57cf08e748cce931d4094b8b77e9caae73d47d4c4616ca9257df71",
+  "signature": "5FoZnqV30kLSN5sqePjdcE1iJe+0NcySfchBKMk/O93rV1Ni1cF5zFeBSYI5E0/Be3eSvNwPCI3pmKBC/46TAg==",
+  "public_key_file": "kit-release-public.json"
+}

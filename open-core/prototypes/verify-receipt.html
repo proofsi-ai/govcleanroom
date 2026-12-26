@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Offline Receipt Verifier - Zero-Egress Execution Receipt</title>
+<style>
+:root{--bg:#f6f5f2;--surface:#fff;--ink:#16181d;--muted:#5b606b;--line:#e3e1db;--accent:#0f5c4c;--accent-soft:#e4f1ec;--ok:#146c36;--ok-soft:#e3f5e9;--bad:#9b1c1c;--bad-soft:#fbe7e7}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1115;--surface:#171a20;--ink:#eceef2;--muted:#a1a7b3;--line:#2a2e37;--accent:#5fc4a8;--accent-soft:#14302a;--ok:#6fdc95;--ok-soft:#12301d;--bad:#f28b8b;--bad-soft:#3a1717}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px;margin:0 auto;padding:32px 20px 64px}
+h1{font-size:28px;letter-spacing:-.02em;margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 22px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px}
+.drop{display:block;border:1.5px dashed var(--line);border-radius:14px;padding:18px;margin:0 0 12px;cursor:pointer;transition:border-color .15s,background .15s}
+.drop.over{border-color:var(--accent);background:var(--accent-soft)}
+.drop b{display:block;margin-bottom:4px}
+.drop span{color:var(--muted);font-size:14px}
+.drop input{display:block;margin-top:10px;font:inherit;font-size:14px;max-width:100%}
+.result{border-radius:14px;padding:18px 20px;border:1px solid var(--line);background:var(--surface)}
+.result.pass{background:var(--ok-soft);border-color:var(--ok)}
+.result.fail{background:var(--bad-soft);border-color:var(--bad)}
+.result h2{margin:0 0 6px;font-size:24px;letter-spacing:-.01em}
+.result.pass h2{color:var(--ok)}.result.fail h2{color:var(--bad)}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 14px;margin:12px 0 0;font-size:14px}
+dt{color:var(--muted)}dd{margin:0}
+code{font:13px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;word-break:break-all}
+.note{color:var(--muted);font-size:13px;margin:14px 0 0}
+ul.checks{padding-left:18px;margin:10px 0 0;font-size:14px}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>Offline Receipt Verifier</h1>
+  <p class="sub">Checks a dossier against its Zero-Egress Execution Receipt (SHA-256, modeled on FRE 902(14)). Runs entirely in this browser tab. Nothing is uploaded.</p>
+
+  <section class="card">
+    <label class="drop" id="drop-dossier"><b>1. Dossier file</b><span>Drop <code>click-to-verify-dossier.html</code> here, or choose it.</span><input type="file" id="file-dossier" accept=".html,text/html"></label>
+    <label class="drop" id="drop-receipt"><b>2. Receipt file</b><span>Drop <code>zero-egress-execution-receipt.json</code> here, or choose it.</span><input type="file" id="file-receipt" accept=".json,application/json"></label>
+    <label class="drop" id="drop-input"><b>3. Original source file (optional)</b><span>Drop the source text to also confirm the input hash.</span><input type="file" id="file-input"></label>
+  </section>
+
+  <section class="result" id="result" aria-live="polite">
+    <h2 id="verdict">Waiting for files</h2>
+    <div id="detail">Add the dossier and the receipt to verify.</div>
+  </section>
+  <p class="note">A PASS means the dossier bytes match the SHA-256 recorded in the receipt. It confirms the file is unaltered since the receipt was written. It does not certify the workstation, and it is not a government accreditation.</p>
+</main>
+<script>
+(function(){
+  var files={dossier:null,receipt:null,input:null};
+  var result=document.getElementById('result'),verdict=document.getElementById('verdict'),detail=document.getElementById('detail');
+
+  function hex(buf){return Array.prototype.map.call(new Uint8Array(buf),function(b){return b.toString(16).padStart(2,'0');}).join('');}
+  function sha256(buf){return crypto.subtle.digest('SHA-256',buf).then(hex);}
+  function readBuf(f){return f.arrayBuffer();}
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+
+  function bind(dropId,inputId,key){
+    var drop=document.getElementById(dropId),input=document.getElementById(inputId);
+    input.addEventListener('change',function(){if(input.files[0]){files[key]=input.files[0];verify();}});
+    ['dragenter','dragover'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('over');});});
+    ['dragleave','drop'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove('over');});});
+    drop.addEventListener('drop',function(e){var f=e.dataTransfer&&e.dataTransfer.files[0];if(f){files[key]=f;verify();}});
+  }
+  bind('drop-dossier','file-dossier','dossier');
+  bind('drop-receipt','file-receipt','receipt');
+  bind('drop-input','file-input','input');
+
+  function show(state,title,html){result.className='result'+(state?' '+state:'');verdict.textContent=title;detail.innerHTML=html;}
+
+  async function verify(){
+    if(!files.dossier||!files.receipt){show('','Waiting for files','Add the dossier and the receipt to verify.');return;}
+    if(!(window.crypto&&crypto.subtle)){show('fail','FAIL','This browser does not offer offline WebCrypto (crypto.subtle). Open this file in a current browser.');return;}
+    var receipt;
+    try{receipt=JSON.parse(await files.receipt.text());}catch(e){show('fail','FAIL','The receipt file is not valid JSON.');return;}
+    var checks=[],ok=true;
+    var dBuf=await readBuf(files.dossier),dHash=await sha256(dBuf);
+    var expected=(receipt.output&&receipt.output.sha256||'').toLowerCase();
+    var match=dHash===expected;ok=ok&&match;
+    checks.push((match?'&#10003; ':'&#10007; ')+'Dossier SHA-256 '+(match?'matches':'does NOT match')+' the receipt');
+    var sizeOk=!receipt.output||typeof receipt.output.bytes!=='number'||receipt.output.bytes===dBuf.byteLength;ok=ok&&sizeOk;
+    checks.push((sizeOk?'&#10003; ':'&#10007; ')+'Dossier byte length '+(sizeOk?'matches':'does NOT match')+' ('+dBuf.byteLength+' bytes)');
+    var typeOk=receipt.receipt_type==='Zero-Egress Execution Receipt';ok=ok&&typeOk;
+    checks.push((typeOk?'&#10003; ':'&#10007; ')+'Receipt type is "Zero-Egress Execution Receipt"');
+    var inputLine='';
+    if(files.input){
+      var iBuf=await readBuf(files.input),iHash=await sha256(iBuf);
+      var iExp=(receipt.input&&receipt.input.sha256||'').toLowerCase();
+      var iOk=iHash===iExp;ok=ok&&iOk;
+      checks.push((iOk?'&#10003; ':'&#10007; ')+'Source file SHA-256 '+(iOk?'matches':'does NOT match')+' the receipt');
+      inputLine='<dt>Source computed</dt><dd><code>'+esc(iHash)+'</code></dd>';
+    }
+    var rows='<ul class="checks"><li>'+checks.join('</li><li>')+'</li></ul>'+
+      '<dl><dt>Dossier file</dt><dd>'+esc(files.dossier.name)+'</dd>'+
+      '<dt>Dossier computed</dt><dd><code>'+esc(dHash)+'</code></dd>'+
+      '<dt>Receipt records</dt><dd><code>'+esc(expected||'(missing)')+'</code></dd>'+inputLine+
+      '<dt>Receipt written</dt><dd>'+esc(receipt.generated_at_local||'(unknown)')+'</dd>'+
+      '<dt>Modeled on</dt><dd>'+esc(receipt.modeled_on||'(not stated)')+'</dd></dl>';
+    show(ok?'pass':'fail',ok?'PASS':'FAIL',rows);
+  }
+})();
+</script>
+</body>
+</html>

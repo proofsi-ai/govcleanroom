@@ -1,0 +1,181 @@
+{
+  "label": "SAMPLE FICTIONAL DATA",
+  "old": {
+    "file": "sample_fy2026_budget_ordinance.txt",
+    "bytes": 1410,
+    "sha256": "031d79088188ce5f78db36143d2523f57d4c24617d15e14668f8eafc404caa2a"
+  },
+  "new": {
+    "file": "sample_fy2027_budget_ordinance.txt",
+    "bytes": 1595,
+    "sha256": "d6d5a3d193315091cdafe10247eb80332d77c65b03aa9bcba9219e7a040dc382"
+  },
+  "rows": [
+    {
+      "id": "BUD-01",
+      "status": "CHANGED",
+      "old": "[BUD-01] The Town of Cedar Creek sample budget for fiscal year 2026 sets total general fund appropriations at $1,842,500.",
+      "new": "[BUD-01] The Town of Cedar Creek sample budget for fiscal year 2027 sets total general fund appropriations at $1,915,200.",
+      "dollarDeltas": [
+        {
+          "old": "$1,842,500.00",
+          "new": "$1,915,200.00",
+          "change": "+$72,700.00",
+          "changeValue": "72700",
+          "percentChange": "+3.95%"
+        }
+      ],
+      "oldVerified": true,
+      "newVerified": true
+    },
+    {
+      "id": "BUD-02",
+      "status": "CHANGED",
+      "old": "[BUD-02] The sample public works allocation is $412,000 for street maintenance and drainage.",
+      "new": "[BUD-02] The sample public works allocation is $438,500 for street maintenance and drainage.",
+      "dollarDeltas": [
+        {
+          "old": "$412,000.00",
+          "new": "$438,500.00",
+          "change": "+$26,500.00",
+          "changeValue": "26500",
+          "percentChange": "+6.43%"
+        }
+      ],
+      "oldVerified": true,
+      "newVerified": true
+    },
+    {
+      "id": "BUD-03",
+      "status": "UNCHANGED",
+      "old": "[BUD-03] The sample parks and recreation allocation is $96,300 for the town park and the community splash pad.",
+      "new": "[BUD-03] The sample parks and recreation allocation is $96,300 for the town park and the community splash pad.",
+      "dollarDeltas": [],
+      "oldVerified": true,
+      "newVerified": true
+    },
+    {
+      "id": "BUD-04",
+      "status": "CHANGED",
+      "old": "[BUD-04] The sample budget sets aside $18,750 for the annual Cedar Creek Harvest Festival on the fairgrounds.",
+      "new": "[BUD-04] The sample budget sets aside $21,000 for the annual Cedar Creek Harvest Festival on the fairgrounds.",
+      "dollarDeltas": [
+        {
+          "old": "$18,750.00",
+          "new": "$21,000.00",
+          "change": "+$2,250.00",
+          "changeValue": "2250",
+          "percentChange": "+12.00%"
+        }
+      ],
+      "oldVerified": true,
+      "newVerified": true
+    },
+    {
+      "id": "BUD-05",
+      "status": "REMOVED",
+      "old": "[BUD-05] The sample budget funds one part-time deputy clerk position.",
+      "new": null,
+      "dollarDeltas": [],
+      "oldVerified": true,
+      "newVerified": null
+    },
+    {
+      "id": "ORD-01",
+      "status": "UNCHANGED",
+      "old": "[ORD-01] Ordinance No. 2026-14 requires mobile food vendors operating on Main Street to hold a current town permit before serving the public.",
+      "new": "[ORD-01] Ordinance No. 2026-14 requires mobile food vendors operating on Main Street to hold a current town permit before serving the public.",
+      "dollarDeltas": [],
+      "oldVerified": true,
+      "newVerified": true
+    },
+    {
+      "id": "ORD-02",
+      "status": "CHANGED",
+      "old": "[ORD-02] The sample ordinance sets the annual mobile food vendor permit fee at $75.",
+      "new": "[ORD-02] The sample ordinance sets the annual mobile food vendor permit fee at $90.",
+      "dollarDeltas": [
+        {
+          "old": "$75.00",
+          "new": "$90.00",
+          "change": "+$15.00",
+          "changeValue": "15",
+          "percentChange": "+20.00%"
+        }
+      ],
+      "oldVerified": true,
+      "newVerified": true
+    },
+    {
+      "id": "ORD-03",
+      "status": "UNCHANGED",
+      "old": "[ORD-03] Mobile food vendors must show a current certificate of liability insurance before a permit is issued.",
+      "new": "[ORD-03] Mobile food vendors must show a current certificate of liability insurance before a permit is issued.",
+      "dollarDeltas": [],
+      "oldVerified": true,
+      "newVerified": true
+    },
+    {
+      "id": "ORD-04",
+      "status": "UNCHANGED",
+      "old": "[ORD-04] Vendors using propane must pass a fire safety check by the Cedar Creek Volunteer Fire Department each permit year.",
+      "new": "[ORD-04] Vendors using propane must pass a fire safety check by the Cedar Creek Volunteer Fire Department each permit year.",
+      "dollarDeltas": [],
+      "oldVerified": true,
+      "newVerified": true
+    },
+    {
+      "id": "ORD-05",
+      "status": "UNCHANGED",
+      "old": "[ORD-05] Open records requests to the Town of Cedar Creek are filed with the City Clerk during regular business hours.",
+      "new": "[ORD-05] Open records requests to the Town of Cedar Creek are filed with the City Clerk during regular business hours.",
+      "dollarDeltas": [],
+      "oldVerified": true,
+      "newVerified": true
+    },
+    {
+      "id": "ORD-06",
+      "status": "UNCHANGED",
+      "old": "[ORD-06] The sample fee schedule lists copies of public records at $0.25 per page.",
+      "new": "[ORD-06] The sample fee schedule lists copies of public records at $0.25 per page.",
+      "dollarDeltas": [],
+      "oldVerified": true,
+      "newVerified": true
+    },
+    {
+      "id": "BUD-06",
+      "status": "ADDED",
+      "old": null,
+      "new": "[BUD-06] The sample budget adds $12,400 for a records digitization project in the City Clerk office.",
+      "dollarDeltas": [
+        {
+          "old": null,
+          "new": "$12,400.00",
+          "change": "+$12,400.00",
+          "changeValue": "12400",
+          "percentChange": null
+        }
+      ],
+      "oldVerified": null,
+      "newVerified": true
+    },
+    {
+      "id": "ORD-07",
+      "status": "ADDED",
+      "old": null,
+      "new": "[ORD-07] Mobile food vendors operating at the Cedar Creek Harvest Festival must register with the festival coordinator at least 14 days before the event.",
+      "dollarDeltas": [],
+      "oldVerified": null,
+      "newVerified": true
+    }
+  ],
+  "counts": {
+    "ADDED": 2,
+    "REMOVED": 1,
+    "CHANGED": 4,
+    "UNCHANGED": 6,
+    "UNVERIFIED_STRIPPED": 0
+  },
+  "unverified": [],
+  "piiRedactions": 0
+}

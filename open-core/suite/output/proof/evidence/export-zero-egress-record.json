@@ -1,0 +1,54 @@
+{
+  "receipt_type": "Zero-Egress Execution Receipt",
+  "modeled_on": "FRE 902(14) - certified data copied from an electronic device, storage medium, or file, authenticated by a process of digital identification (hash)",
+  "statement": "Records the SHA-256 hashes of the inputs and generated outputs for this offline run so a reviewer can confirm each output is an unaltered copy of what the tool produced. It is a hash record, not a government certification or accreditation.",
+  "tool": {
+    "name": "evidence_pack.py",
+    "version": "1.2.0",
+    "sha256": "f33223742d233876134452dbd2911149a7449b561fe801cc909e266cfa2da28c",
+    "python": "3.13.5"
+  },
+  "generated_at_local": "2026-12-26T16:14:02-06:00",
+  "generated_at_utc": "2026-12-26T22:14:02+00:00",
+  "hash_algorithm": "SHA-256",
+  "inputs": [
+    {
+      "file": "proof-ledger.jsonl",
+      "bytes": 8478,
+      "sha256": "04d1f6e69d1e91173e69533f616ffc16e806f4570584e540d1d3acfe73e84eca",
+      "label": "proof_ledger"
+    }
+  ],
+  "outputs": [
+    {
+      "file": "evidence-bundle.json",
+      "bytes": 6136,
+      "sha256": "2d5bc0933d517bb995e897368fa6afac690aee345dfe281c0479bcd81e471881",
+      "label": "evidence_bundle_json"
+    },
+    {
+      "file": "evidence-bundle.html",
+      "bytes": 6641,
+      "sha256": "97a837bed9b8a7493c4cd2a4a643aa7196e65c3aa9606083f528b037ea94397d",
+      "label": "evidence_bundle_html"
+    },
+    {
+      "file": "evidence-bundle.pdf",
+      "bytes": 4901,
+      "sha256": "6692f5e97ad0596f150f04cbff4eacda9d7f94ae70dc5b41dd62804aebaa8821",
+      "label": "evidence_bundle_pdf"
+    },
+    {
+      "file": "evidence-manifest.json",
+      "bytes": 928,
+      "sha256": "87aaccd2ee7713cc61e7b67c3b0fbf5be87d8bd987c85873469d678679297209",
+      "label": "evidence_manifest"
+    }
+  ],
+  "egress": {
+    "status": "not_recorded",
+    "label": "OS egress measurement not recorded for this run",
+    "detail": "No OS-level egress report was supplied. Run gov-tech/scripts/verify-zero-egress.ps1 and a pktmon capture on the GovCleanRoom workstation to record OS-measured egress."
+  },
+  "network_calls_by_tool": 0
+}

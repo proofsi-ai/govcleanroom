@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>ProofSI Offline PoSA Receipt Verifier (Zero-Install, 100% Offline)</title>
+<style>
+:root{--bg:#0b0f17;--card:#131a26;--line:#253147;--ink:#eef3fb;--muted:#97a6be;--ok:#1db954;--okbg:#0e2e1d;--bad:#ff4d4f;--badbg:#331418;--warn:#f5a623;--accent:#4c9aff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+main{max-width:980px;margin:0 auto;padding:24px 18px 60px}
+h1{font-size:24px;margin:0 0 6px}
+h2{font-size:16px;margin:20px 0 8px}
+.muted{color:var(--muted);font-size:13px}
+.banner{background:#182336;border:1px solid #2b3f61;border-radius:10px;padding:10px 14px;margin:12px 0;font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:760px){.grid{grid-template-columns:1fr}}
+label{display:block;font-weight:600;margin-bottom:6px;font-size:13px}
+textarea,input[type=text]{width:100%;background:#0a0e16;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px}
+textarea{min-height:170px;resize:vertical}
+.dropzone{border:2px dashed #324461;border-radius:10px;padding:14px;text-align:center;color:var(--muted);margin-bottom:10px;cursor:pointer}
+.dropzone.over{border-color:var(--accent);color:var(--ink);background:#162235}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+button{background:var(--accent);color:#06101f;border:none;border-radius:8px;padding:9px 15px;font-weight:700;cursor:pointer;font-size:13px}
+button.sec{background:#223047;color:var(--ink)}
+button.danger{background:#522026;color:#ffd3d4}
+.verdict{border-radius:12px;padding:16px;margin:14px 0;font-weight:700;font-size:16px;display:none}
+.verdict.ok{display:block;background:var(--okbg);border:1px solid var(--ok);color:#a7f3c0}
+.verdict.bad{display:block;background:var(--badbg);border:1px solid var(--bad);color:#ffc2c3}
+table{width:100%;border-collapse:collapse;margin-top:10px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;font-size:13px;vertical-align:top}
+th{color:var(--muted);font-weight:600}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700}
+.pill.ok{background:var(--okbg);color:#8df0ae;border:1px solid var(--ok)}
+.pill.bad{background:var(--badbg);color:#ff9c9e;border:1px solid var(--bad)}
+.pill.skip{background:#242c3a;color:var(--muted);border:1px solid var(--line)}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;word-break:break-all}
+</style>
+</head>
+<body>
+<main>
+  <h1>ProofSI Offline PoSA Receipt Verifier</h1>
+  <div class="muted">ProofSI &middot; hello@proofsisecurity.com &middot; security reports: security@proofsisecurity.com &middot; proofsisecurity.com/security-policy</div>
+  <div class="banner">
+    <strong>Zero-Install, 100% Offline:</strong> Enforces strict <code>default-src 'none'; connect-src 'none'</code> CSP. Uses WebCrypto SHA-256/SHA-512 + RFC 8032 Ed25519 (native WebCrypto with inline pure-JS BigInt fallback). Evidence mapped to NIST SP 800-53 AU-9/AU-10/AC-3, NIST AI RMF, NIST SP 800-171, OWASP LLM Top 10, and FRE 902(14); not a certification or authorization.
+  </div>
+
+  <div class="card">
+    <div id="dropzone" class="dropzone">Drag &amp; drop a <code>posa-receipt.json</code> (or click to choose a file)</div>
+    <input id="fileInput" type="file" accept=".json,application/json" style="display:none">
+    <div class="grid">
+      <div>
+        <label for="receiptBox">1. Proof of Safe Action Receipt JSON (required)</label>
+        <textarea id="receiptBox" placeholder="Paste PoSA receipt JSON here..."></textarea>
+      </div>
+      <div>
+        <label for="pubkeyBox">2. Ledger Public Key (base64, 64-char hex, or ledger-public.json)</label>
+        <input id="pubkeyBox" type="text" placeholder="Base64 or hex Ed25519 public key (or paste ledger-public.json)">
+        <label for="approverBox" style="margin-top:10px">3. Optional Approver Registry JSON (approvers.json)</label>
+        <textarea id="approverBox" style="min-height:110px" placeholder="Optional: paste approvers.json to also verify human Ed25519 approval signature"></textarea>
+      </div>
+    </div>
+    <div class="row">
+      <button id="verifyBtn">Verify Offline (5s Check)</button>
+      <button id="tamperBtn" class="danger">Simulate 1-Byte Tamper</button>
+      <button id="clearBtn" class="sec">Clear</button>
+    </div>
+  </div>
+
+  <div id="verdictBox" class="verdict"></div>
+
+  <div id="resultsCard" class="card" style="display:none">
+    <h2>Cryptographic Verification Breakdown</h2>
+    <table>
+      <thead><tr><th>Check</th><th>Status</th><th>Detail</th></tr></thead>
+      <tbody id="resultsBody"></tbody>
+    </table>
+  </div>
+</main>
+
+<script>
+"use strict";
+
+// --- Canonical JSON (matches Python suite_common.canonical_json: sort_keys=True, compact) ---
+function canonicalJson(val) {
+  if (val === null || typeof val !== "object") return JSON.stringify(val);
+  if (Array.isArray(val)) return "[" + val.map(canonicalJson).join(",") + "]";
+  const keys = Object.keys(val).sort();
+  return "{" + keys.map(k => JSON.stringify(k) + ":" + canonicalJson(val[k])).join(",") + "}";
+}
+
+function hexToBytes(hex) {
+  const clean = hex.trim();
+  if (clean.length % 2 !== 0 || !/^[0-9a-fA-F]+$/.test(clean)) throw new Error("Invalid hex");
+  const out = new Uint8Array(clean.length / 2);
+  for (let i = 0; i < out.length; i++) out[i] = parseInt(clean.slice(i * 2, i * 2 + 2), 16);
+  return out;
+}
+
+function bytesToHex(bytes) {
+  return Array.from(bytes, b => b.toString(16).padStart(2, "0")).join("");
+}
+
+function b64ToBytes(b64) {
+  const bin = atob(b64.trim());
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+
+function parsePubkeyInput(raw) {
+  const t = (raw || "").trim();
+  if (!t) throw new Error("Public key is empty");
+  if (t.startsWith("{")) {
+    const obj = JSON.parse(t);
+    if (obj.public_key_hex) return hexToBytes(obj.public_key_hex);
+    if (obj.public_key_b64) return b64ToBytes(obj.public_key_b64);
+    throw new Error("JSON missing public_key_b64 or public_key_hex");
+  }
+  if (/^[0-9a-fA-F]{64}$/.test(t)) return hexToBytes(t);
+  return b64ToBytes(t);
+}
+
+async function sha256Hex(bytes) {
+  const buf = await crypto.subtle.digest("SHA-256", bytes);
+  return bytesToHex(new Uint8Array(buf));
+}
+
+async function sha512Bytes(bytes) {
+  const buf = await crypto.subtle.digest("SHA-512", bytes);
+  return new Uint8Array(buf);
+}
+
+// --- Pure-JS RFC 8032 Ed25519 Verifier (BigInt, zero external deps, works in 100% of browsers) ---
+const ED_P = (1n << 255n) - 19n;
+const ED_L = (1n << 252n) + 27742317777372353535851937790883648493n;
+
+function mod(a, m = ED_P) { const r = a % m; return r >= 0n ? r : r + m; }
+function modPow(base, exp, m = ED_P) {
+  let res = 1n, b = mod(base, m), e = exp;
+  while (e > 0n) { if (e & 1n) res = (res * b) % m; b = (b * b) % m; e >>= 1n; }
+  return res;
+}
+const ED_D = mod(-121665n * modPow(121666n, ED_P - 2n));
+const ED_I = modPow(2n, (ED_P - 1n) / 4n);
+const ED_BY = mod(4n * modPow(5n, ED_P - 2n));
+
+function recoverX(y, sign) {
+  if (y >= ED_P) return null;
+  const y2 = mod(y * y);
+  const u = mod(y2 - 1n);
+  const v = mod(ED_D * y2 + 1n);
+  const v3 = mod(v * v * v);
+  const v7 = mod(v3 * v3 * v);
+  let x = mod(u * v3 * modPow(mod(u * v7), (ED_P - 5n) / 8n));
+  const vx2 = mod(v * x * x);
+  if (vx2 === u) { /* ok */ }
+  else if (vx2 === mod(-u)) x = mod(x * ED_I);
+  else return null;
+  if (x === 0n && sign === 1n) return null;
+  if ((x & 1n) !== sign) x = ED_P - x;
+  return x;
+}
+
+const ED_BX = recoverX(ED_BY, 0n);
+const ED_ID = [0n, 1n, 1n, 0n];
+const ED_B = [ED_BX, ED_BY, 1n, mod(ED_BX * ED_BY)];
+
+function ptAdd(p1, p2) {
+  const [x1, y1, z1, t1] = p1, [x2, y2, z2, t2] = p2;
+  const a = mod((y1 - x1) * (y2 - x2));
+  const b = mod((y1 + x1) * (y2 + x2));
+  const c = mod(2n * ED_D * t1 * t2);
+  const d = mod(2n * z1 * z2);
+  const e = mod(b - a), f = mod(d - c), g = mod(d + c), h = mod(b + a);
+  return [mod(e * f), mod(g * h), mod(f * g), mod(e * h)];
+}
+
+function ptDouble(p1) {
+  const [x1, y1, z1] = p1;
+  const a = mod(x1 * x1), b = mod(y1 * y1), c = mod(2n * z1 * z1);
+  const h = mod(a + b), e = mod(h - mod((x1 + y1) * (x1 + y1))), g = mod(a - b), f = mod(c + g);
+  return [mod(e * f), mod(g * h), mod(f * g), mod(e * h)];
+}
+
+function scalarMult(s, pt) {
+  let q = ED_ID, cur = pt, k = s;
+  while (k > 0n) { if (k & 1n) q = ptAdd(q, cur); cur = ptDouble(cur); k >>= 1n; }
+  return q;
+}
+
+function ptEqual(p1, p2) {
+  return mod(p1[0] * p2[2] - p2[0] * p1[2]) === 0n && mod(p1[1] * p2[2] - p2[1] * p1[2]) === 0n;
+}
+
+function bytesToLeBigInt(bytes) {
+  let n = 0n;
+  for (let i = bytes.length - 1; i >= 0; i--) n = (n << 8n) | BigInt(bytes[i]);
+  return n;
+}
+
+function decodePoint(b) {
+  if (b.length !== 32) return null;
+  const n = bytesToLeBigInt(b);
+  const y = n & ((1n << 255n) - 1n);
+  const sign = n >> 255n;
+  const x = recoverX(y, sign);
+  if (x === null) return null;
+  return [x, y, 1n, mod(x * y)];
+}
+
+function isSmallOrder(pt) {
+  // [8]P equals the identity (0, 1) iff P is the identity or a low-order torsion point
+  return ptEqual(scalarMult(8n, pt), ED_ID);
+}
+
+function smallOrderEncoded(bytes) {
+  const pt = decodePoint(bytes);
+  return pt !== null && isSmallOrder(pt);
+}
+
+async function ed25519Verify(pubkeyBytes, msgBytes, sigBytes) {
+  if (pubkeyBytes.length !== 32 || sigBytes.length !== 64) return false;
+  // Reject small-order / identity public keys A and signature points R before any backend
+  // (blocks the R = identity, S = 0 forgery). Undecodable points are rejected too.
+  const Apt = decodePoint(pubkeyBytes), Rpt = decodePoint(sigBytes.slice(0, 32));
+  if (!Apt || !Rpt || isSmallOrder(Apt) || isSmallOrder(Rpt)) return false;
+  // Try native WebCrypto Ed25519 first when available
+  try {
+    const key = await crypto.subtle.importKey("raw", pubkeyBytes, { name: "Ed25519" }, false, ["verify"]);
+    return await crypto.subtle.verify({ name: "Ed25519" }, key, sigBytes, msgBytes);
+  } catch (_) {
+    // Fallback: inline pure-JS RFC 8032 Section 5.1.7 verification
+    const A = decodePoint(pubkeyBytes);
+    const R = decodePoint(sigBytes.slice(0, 32));
+    if (!A || !R) return false;
+    const S = bytesToLeBigInt(sigBytes.slice(32, 64));
+    if (S >= ED_L) return false;
+    const concat = new Uint8Array(32 + 32 + msgBytes.length);
+    concat.set(sigBytes.slice(0, 32), 0);
+    concat.set(pubkeyBytes, 32);
+    concat.set(msgBytes, 64);
+    const h = await sha512Bytes(concat);
+    const k = bytesToLeBigInt(h) % ED_L;
+    return ptEqual(scalarMult(S, ED_B), ptAdd(R, scalarMult(k, A)));
+  }
+}
+
+const enc = new TextEncoder();
+
+async function runVerification() {
+  const rows = [];
+  let allOk = true;
+  const add = (name, status, detail) => {
+    if (status === "FAIL") allOk = false;
+    rows.push({ name, status, detail });
+  };
+
+  let receipt, pubkey;
+  try {
+    receipt = JSON.parse(document.getElementById("receiptBox").value);
+    add("JSON Parse", "PASS", "Valid JSON receipt loaded (" + (receipt.receipt_id || "no receipt_id") + ").");
+  } catch (e) {
+    add("JSON Parse", "FAIL", "Invalid receipt JSON: " + e.message);
+    renderResults(false, rows);
+    return;
+  }
+
+  try {
+    pubkey = parsePubkeyInput(document.getElementById("pubkeyBox").value);
+    if (pubkey.length !== 32) throw new Error("Expected 32-byte Ed25519 public key, got " + pubkey.length + " bytes");
+    const kid = (await sha256Hex(pubkey)).slice(0, 16);
+    if (!receipt.ledger_signer_key_id) {
+      add("Ledger Key ID", "FAIL", "LEDGER_KEY_ID_MISSING: receipt has no ledger_signer_key_id.");
+    } else if (receipt.ledger_signer_key_id !== kid) {
+      add("Ledger Key ID", "FAIL", "Expected key_id " + receipt.ledger_signer_key_id + ", supplied key is " + kid);
+    } else {
+      add("Ledger Key ID", "PASS", "Matches ledger_signer_key_id (" + kid + ").");
+    }
+  } catch (e) {
+    add("Ledger Public Key", "FAIL", e.message);
+    renderResults(false, rows);
+    return;
+  }
+
+  // 1. Canonical payload SHA-256
+  const body = {};
+  for (const k of Object.keys(receipt)) {
+    if (k !== "receipt_id" && k !== "receipt_sha256" && k !== "ledger_signature") body[k] = receipt[k];
+  }
+  const recomputed = await sha256Hex(enc.encode(canonicalJson(body)));
+  if (recomputed === receipt.receipt_sha256) {
+    add("Canonical Payload SHA-256", "PASS", "Recomputed hash matches receipt_sha256 (" + recomputed.slice(0, 16) + "...).");
+  } else {
+    add("Canonical Payload SHA-256", "FAIL", "RECEIPT_HASH_MISMATCH: expected " + receipt.receipt_sha256 + ", got " + recomputed);
+  }
+
+  // 1b. receipt_id binds to receipt_sha256 (PSA-<index>-<first 12 hex of receipt_sha256>)
+  const rid = String(receipt.receipt_id || "");
+  const ridOk = /^PSA-\d+-[0-9a-f]{12}$/.test(rid) && typeof receipt.receipt_sha256 === "string" && rid.endsWith(receipt.receipt_sha256.slice(0, 12));
+  add("Receipt ID Binding", ridOk ? "PASS" : "FAIL", ridOk ? "receipt_id " + rid + " matches receipt_sha256 prefix." : "RECEIPT_ID_MISMATCH: receipt_id missing or does not match receipt_sha256.");
+
+  // 2. Ed25519 Ledger Signature
+  try {
+    const sigBytes = b64ToBytes(receipt.ledger_signature || "");
+    const sigOk = await ed25519Verify(pubkey, enc.encode(recomputed), sigBytes);
+    add("Ed25519 Ledger Signature", sigOk ? "PASS" : "FAIL", sigOk ? "Valid RFC 8032 Ed25519 signature over receipt_sha256." : "LEDGER_SIGNATURE_INVALID: signature failed verification.");
+  } catch (e) {
+    add("Ed25519 Ledger Signature", "FAIL", "LEDGER_SIGNATURE_INVALID: " + e.message);
+  }
+
+  // 3. Policy Verdict & Execution Binding
+  const verdict = String(receipt.policy_gate_verdict || "");
+  if (receipt.verified_execution_hash && !verdict.startsWith("ALLOW_")) {
+    add("Policy Verdict & Execution Binding", "FAIL", "EXECUTED_WITHOUT_APPROVAL: execution hash present under verdict " + verdict);
+  } else if (receipt.execution_matches_approval === false || (receipt.approved_action_payload_sha256 && receipt.executed_action_payload_sha256 && receipt.approved_action_payload_sha256 !== receipt.executed_action_payload_sha256)) {
+    add("Policy Verdict & Execution Binding", "FAIL", "EXECUTION_DIVERGED: executed payload differs from approved payload.");
+  } else {
+    add("Policy Verdict & Execution Binding", "PASS", "Verdict=" + verdict + ", execution_matches_approval=" + String(receipt.execution_matches_approval));
+  }
+
+  // 4. Human Approval Signature (mandatory for ALLOW_WITH_APPROVAL; fail closed)
+  const appText = document.getElementById("approverBox").value.trim();
+  if (verdict === "ALLOW_WITH_APPROVAL") {
+    if (!appText) {
+      add("Human Approver Signature", "FAIL", "APPROVAL NOT VERIFIED: no approver registry loaded for an ALLOW_WITH_APPROVAL receipt.");
+    } else {
+      try {
+        const reg = JSON.parse(appText);
+        const ha = receipt.human_approval || {};
+        const items = Array.isArray(ha.approvals) && ha.approvals.length ? ha.approvals : [ha];
+        const distinct = new Set();
+        const seenNonces = new Set();
+        const policy = receipt.approval_policy || {};
+        let required = 1;
+        if (Number.isInteger(ha.required_approvers)) required = ha.required_approvers;
+        else if (Number.isInteger(receipt.required_approvers)) required = receipt.required_approvers;
+        else if (policy && Number.isInteger(policy.required_approvers)) required = policy.required_approvers;
+        if (receipt.action_class === "PAYOUT_ACCOUNT_CHANGE") required = Math.max(required, 2);
+        if (required < 1) required = 1;
+        const receiptTs = Date.parse(receipt.timestamp_utc || "");
+        for (const item of items) {
+          const label = "Human Approver Signature (" + (item.approver_key_id || "?") + ")";
+          const recApp = reg.approvers && !Array.isArray(reg.approvers)
+            ? reg.approvers[item.approver_key_id]
+            : (reg.approvers || []).find(a => a.key_id === item.approver_key_id);
+          if (!recApp) { add(label, "FAIL", "APPROVAL_KEY_UNKNOWN: " + item.approver_key_id); continue; }
+          if (recApp.status !== "active") { add(label, "FAIL", "APPROVER_NOT_ACTIVE: approver status is " + String(recApp.status)); continue; }
+          if (item.decision !== "APPROVE") { add(label, "FAIL", "APPROVAL_DECISION_NOT_APPROVE: decision is " + String(item.decision)); continue; }
+          if (item.approval_method !== "ED25519_DEVICE_KEY") { add(label, "FAIL", "APPROVAL_METHOD_INVALID: only Ed25519 device-key approvals are accepted."); continue; }
+          const ch = item.challenge;
+          if (!ch || typeof ch !== "object") { add(label, "FAIL", "APPROVAL_CHALLENGE_MISSING"); continue; }
+          if (ch.action_id !== receipt.action_id || ch.action_class !== receipt.action_class) {
+            add(label, "FAIL", "APPROVAL_BINDING_MISMATCH: challenge action_id/action_class does not match receipt."); continue;
+          }
+          if (ch.ai_recommendation_hash !== receipt.ai_recommendation_hash) {
+            add(label, "FAIL", "APPROVAL_BINDING_MISMATCH: challenge ai_recommendation_hash does not match receipt."); continue;
+          }
+          if (receipt.approved_action_payload_sha256 && ch.action_payload_sha256 !== receipt.approved_action_payload_sha256) {
+            add(label, "FAIL", "APPROVAL_BINDING_MISMATCH: challenge action payload hash does not match approved payload."); continue;
+          }
+          if (ch.policy_version_sha256 && receipt.policy_version_sha256 && ch.policy_version_sha256 !== receipt.policy_version_sha256) {
+            add(label, "FAIL", "APPROVAL_BINDING_MISMATCH: challenge policy version does not match receipt."); continue;
+          }
+          if (item.challenge_sha256) {
+            const chSha = await sha256Hex(enc.encode(canonicalJson(ch)));
+            if (chSha !== item.challenge_sha256) { add(label, "FAIL", "APPROVAL_CHALLENGE_HASH_MISMATCH"); continue; }
+          }
+          if (!ch.nonce || typeof ch.nonce !== "string") { add(label, "FAIL", "APPROVAL_NONCE_MISSING"); continue; }
+          if (seenNonces.has(ch.nonce)) { add(label, "FAIL", "APPROVAL_NONCE_REPLAYED"); continue; }
+          const exp = Date.parse(ch.expires_at_utc || "");
+          const iss = Date.parse(ch.issued_at_utc || "");
+          if (!isFinite(exp) || !isFinite(receiptTs)) { add(label, "FAIL", "APPROVAL_CHALLENGE_EXPIRY_MISSING"); continue; }
+          if (receiptTs > exp || (isFinite(iss) && receiptTs < iss - 300000)) {
+            add(label, "FAIL", "APPROVAL_CHALLENGE_EXPIRED: receipt timestamp is outside the signed challenge validity window."); continue;
+          }
+          if (distinct.has(item.approver_key_id)) { add(label, "FAIL", "APPROVER_DUPLICATE: same approver counted twice."); continue; }
+          const apub = recApp.public_key_hex ? hexToBytes(recApp.public_key_hex) : b64ToBytes(recApp.public_key_b64);
+          const payload = enc.encode(canonicalJson({ challenge: ch, decision: item.decision }));
+          const ok = await ed25519Verify(apub, payload, b64ToBytes(item.human_approval_signature || ""));
+          if (!ok) { add(label, "FAIL", "APPROVAL_SIGNATURE_INVALID"); continue; }
+          seenNonces.add(ch.nonce);
+          distinct.add(item.approver_key_id);
+          add(label, "PASS", "Valid active Ed25519 approver; challenge bound to receipt action_id, action_class, recommendation, and payload; nonce present; challenge valid at receipt time.");
+        }
+        const quorumOk = distinct.size >= required;
+        add("Distinct-Approver Quorum", quorumOk ? "PASS" : "FAIL",
+          distinct.size + " distinct valid approver(s); required " + required + (quorumOk ? "." : " (APPROVAL QUORUM NOT MET)."));
+      } catch (e) {
+        add("Human Approver Signature", "FAIL", "APPROVAL NOT VERIFIED: could not parse approver registry: " + e.message);
+      }
+    }
+  } else {
+    add("Human Approver Signature", "SKIP", "Verdict is not ALLOW_WITH_APPROVAL.");
+  }
+
+  renderResults(allOk, rows);
+}
+
+function renderResults(ok, rows) {
+  const vb = document.getElementById("verdictBox");
+  vb.className = "verdict " + (ok ? "ok" : "bad");
+  vb.textContent = ok
+    ? "VERIFIED OFFLINE — Cryptographic SHA-256 hash, Ed25519 signature, approval bindings, and execution bindings are intact."
+    : "TAMPERED OR INVALID — One or more cryptographic checks failed. Do not trust this receipt.";
+  const tb = document.getElementById("resultsBody");
+  tb.innerHTML = "";
+  for (const r of rows) {
+    const tr = document.createElement("tr");
+    const td1 = document.createElement("td"); td1.textContent = r.name;
+    const td2 = document.createElement("td");
+    const sp = document.createElement("span");
+    sp.className = "pill " + (r.status === "PASS" ? "ok" : r.status === "FAIL" ? "bad" : "skip");
+    sp.textContent = r.status;
+    td2.appendChild(sp);
+    const td3 = document.createElement("td"); td3.textContent = r.detail;
+    tr.append(td1, td2, td3);
+    tb.appendChild(tr);
+  }
+  document.getElementById("resultsCard").style.display = "block";
+}
+
+document.getElementById("verifyBtn").addEventListener("click", runVerification);
+document.getElementById("clearBtn").addEventListener("click", () => {
+  document.getElementById("receiptBox").value = "";
+  document.getElementById("pubkeyBox").value = "";
+  document.getElementById("approverBox").value = "";
+  document.getElementById("verdictBox").style.display = "none";
+  document.getElementById("resultsCard").style.display = "none";
+});
+document.getElementById("tamperBtn").addEventListener("click", () => {
+  const box = document.getElementById("receiptBox");
+  if (!box.value.trim()) return;
+  try {
+    const obj = JSON.parse(box.value);
+    obj.action_id = String(obj.action_id || "ACT") + "-TAMPERED";
+    box.value = JSON.stringify(obj, null, 2);
+    runVerification();
+  } catch (_) {}
+});
+
+const dz = document.getElementById("dropzone");
+const fi = document.getElementById("fileInput");
+dz.addEventListener("click", () => fi.click());
+dz.addEventListener("dragover", e => { e.preventDefault(); dz.classList.add("over"); });
+dz.addEventListener("dragleave", () => dz.classList.remove("over"));
+dz.addEventListener("drop", e => {
+  e.preventDefault(); dz.classList.remove("over");
+  const f = e.dataTransfer.files[0];
+  if (f) f.text().then(t => { document.getElementById("receiptBox").value = t; });
+});
+fi.addEventListener("change", () => {
+  const f = fi.files[0];
+  if (f) f.text().then(t => { document.getElementById("receiptBox").value = t; });
+});
+</script>
+</body>
+</html>

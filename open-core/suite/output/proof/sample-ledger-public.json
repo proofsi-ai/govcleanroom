@@ -1,0 +1,7 @@
+{
+  "algorithm": "Ed25519",
+  "key_id": "3877bd993831bfe5",
+  "public_key_b64": "MKtoXJMJv9c73/nYOIMLMJm1ZM/i+TdC7yxhgujwZGk=",
+  "public_key_hex": "30ab685c9309bfd73bdff9d838830b3099b564cfe2f93742ef2c6182e8f06469",
+  "note": "SAMPLE public verification key only; private seed discarded after generation."
+}

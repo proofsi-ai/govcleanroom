@@ -1,0 +1,9 @@
+{
+  "algorithm": "Ed25519",
+  "key_id": "fe8fc0eee954c3bf",
+  "public_key_b64": "H02sa1zqW9RpEuEenvsD2EL38Z61096GWatyF4qr9zQ=",
+  "public_key_hex": "1f4dac6b5cea5bd46912e11e9efb03d842f7f19eb5d3de8659ab72178aabf734",
+  "publisher": "ProofSI",
+  "generated_at_utc": "2026-12-26T22:16:24+00:00",
+  "note": "Public verification key for the open-core snapshot of signed-mbom-sbom.json and zero-subprocessor-attestation.json. Private seed discarded after signing."
+}

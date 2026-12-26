@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Public Event Vendor Roster - Cedar Creek Harvest Festival (Sample Event)</title>
+<style>
+:root{--bg:#f6f5f2;--surface:#fff;--ink:#16181d;--muted:#5b606b;--line:#e3e1db;--accent:#0f5c4c;--accent-soft:#e4f1ec;--warn:#8a4b08;--warn-soft:#fbf0df;--ok:#146c36;--ok-soft:#e3f5e9;--hold:#9b1c1c;--hold-soft:#fbe7e7}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1115;--surface:#171a20;--ink:#eceef2;--muted:#a1a7b3;--line:#2a2e37;--accent:#5fc4a8;--accent-soft:#14302a;--warn:#f0b35a;--warn-soft:#33260f;--ok:#6fdc95;--ok-soft:#12301d;--hold:#f28b8b;--hold-soft:#3a1717}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1040px;margin:0 auto;padding:28px 20px 60px}
+.banner{background:var(--warn-soft);color:var(--warn);border:1px solid var(--warn);border-radius:10px;padding:10px 14px;font-weight:600;font-size:14px}
+h1{font-size:30px;letter-spacing:-.02em;margin:22px 0 4px}
+.sub{color:var(--muted);margin:0 0 20px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:20px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.stat b{display:block;font-size:26px;letter-spacing:-.02em}.stat span{color:var(--muted);font-size:13px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:18px;overflow-x:auto}
+.card h2{font-size:18px;margin:0 0 12px}
+table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:640px}
+th,td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:13px}
+td .muted{display:block;color:var(--muted);font-size:13px}
+.status{display:inline-block;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700}
+.status.ok{background:var(--ok-soft);color:var(--ok)}.status.hold{background:var(--hold-soft);color:var(--hold)}
+code{font:13px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:760px){.two{grid-template-columns:1fr}}
+ul.counts{list-style:none;margin:0;padding:0}
+ul.counts li{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}
+.optin{border-left:4px solid var(--accent)}
+.note{color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="banner">FICTIONAL SAMPLE DATA &middot; Cedar Creek Harvest Festival (Sample Event) &middot; No real vendors, owners, or personal information</div>
+  <h1>Public Event Vendor Roster</h1>
+  <p class="sub">Sample Fairgrounds, Town of Cedar Creek, OK &middot; 2026-10-10 &middot; Prepared offline for the clerk &middot; Generated 2026-12-26T16:14:04-06:00</p>
+  <div class="stats">
+    <div class="stat"><b>6</b><span>Packets reviewed</span></div>
+    <div class="stat"><b>3</b><span>Approved vendors</span></div>
+    <div class="stat"><b>3</b><span>Not cleared</span></div>
+    <div class="stat"><b>48</b><span>Private fields removed</span></div>
+  </div>
+  <section class="card">
+    <h2>Roster (public-safe)</h2>
+    <table>
+      <thead><tr><th>Vendor</th><th>Permit #</th><th>Status</th><th>Clerk notes</th><th>public listing</th></tr></thead>
+      <tbody><tr><td><b>Sample Okie Smash Burgers</b><span class="muted">Burgers</span></td><td><code>CC-MFV-1006</code></td><td><span class="status ok">Approved</span></td><td>&mdash;</td><td>Not opted in</td></tr><tr><td><b>Sample Prairie Tacos</b><span class="muted">Tacos</span></td><td><code>CC-MFV-1001</code></td><td><span class="status ok">Approved</span></td><td>&mdash;</td><td>Opted in</td></tr><tr><td><b>Sample Route 66 Lemonade</b><span class="muted">Drinks</span></td><td><code>CC-MFV-1003</code></td><td><span class="status ok">Approved</span></td><td>&mdash;</td><td>Opted in</td></tr><tr><td><b>Sample Cimarron Fry Bread</b><span class="muted">Fry bread</span></td><td><code>CC-MFV-1004</code></td><td><span class="status hold">Not cleared</span></td><td>Missing Propane Check</td><td>Not opted in</td></tr><tr><td><b>Sample Red Dirt BBQ</b><span class="muted">Barbecue</span></td><td><code>CC-MFV-1002</code></td><td><span class="status hold">Not cleared</span></td><td>Expired COI</td><td>Not opted in</td></tr><tr><td><b>Sample Sooner Snow Cones</b><span class="muted">Desserts</span></td><td><code>CC-MFV-1005</code></td><td><span class="status hold">Not cleared</span></td><td>Town permit expired or not active</td><td>Not opted in</td></tr></tbody>
+    </table>
+  </section>
+  <div class="two">
+    <section class="card">
+      <h2>Compliance summary for the clerk</h2>
+      <ul class="counts"><li><span>Expired COI</span><b>1</b></li><li><span>Missing Propane Check</span><b>1</b></li><li><span>Town permit expired or not active</span><b>1</b></li></ul>
+      <p class="note">Rules: town permit active through the event date, certificate of liability insurance current through the event date, and a passed propane fire check when propane is used.</p>
+    </section>
+    <section class="card">
+      <h2>Privacy check</h2>
+      <ul class="counts">
+        <li><span>Private owner fields removed</span><b>48</b></li>
+        <li><span>PII pattern hits in this roster</span><b>0</b></li>
+        <li><span>Network calls</span><b>0</b></li>
+      </ul>
+      <p class="note">Only vendor name, cuisine, permit number, compliance status, and voluntary listing choice are carried forward. Owner names, ID numbers, phones, emails, home addresses, birth dates, and license numbers stay out.</p>
+    </section>
+  </div>
+  <section class="card optin">
+    <h2>Optional: free public listing</h2>
+    <p style="margin:0">Approved vendors may choose, at no cost, to be listed publicly. Listing is voluntary, never required for a permit or event spot, and a vendor can opt out at any time. Vendors who do not opt in are not listed.</p>
+  </section>
+</main>
+</body>
+</html>

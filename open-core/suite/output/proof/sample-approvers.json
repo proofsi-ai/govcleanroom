@@ -1,0 +1,19 @@
+{
+  "registry_version": "1.0",
+  "approvers": {
+    "fd5d22e1811594e9": {
+      "key_id": "fd5d22e1811594e9",
+      "label": "SAMPLE Approver Alpha",
+      "public_key_b64": "WggVe6DvSgMZjqWJNj996mo8tJxTLNGia6WT6ljcVHg=",
+      "public_key_hex": "5a08157ba0ef4a03198ea589363f7dea6a3cb49c532cd1a26ba593ea58dc5478",
+      "status": "active"
+    },
+    "6a7342d4bdda10bf": {
+      "key_id": "6a7342d4bdda10bf",
+      "label": "SAMPLE Approver Beta",
+      "public_key_b64": "GSWz7KYuW3LmeFlGZjbRknXyn47w4LHngE4ZG4g5Leo=",
+      "public_key_hex": "1925b3eca62e5b72e67859466636d19275f29f8ef0e0b1e7804e191b88392dea",
+      "status": "active"
+    }
+  }
+}

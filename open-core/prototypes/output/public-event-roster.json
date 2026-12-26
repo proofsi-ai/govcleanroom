@@ -1,0 +1,80 @@
+{
+  "label": "FICTIONAL SAMPLE DATA - public-safe event roster generated offline",
+  "event": {
+    "name": "Cedar Creek Harvest Festival (Sample Event)",
+    "venue": "Sample Fairgrounds, Town of Cedar Creek, OK",
+    "date": "2026-10-10"
+  },
+  "generated_at_local": "2026-12-26T16:14:04-06:00",
+  "input_sha256": "45228ae6b00e6f6d2884161bf34e03c3a1491833da6d85abdc1bac0ed7b60565",
+  "summary": {
+    "packets_reviewed": 6,
+    "approved": 3,
+    "not_cleared": 3,
+    "issue_counts": {
+      "Expired COI": 1,
+      "Missing Propane Check": 1,
+      "Town permit expired or not active": 1
+    },
+    "private_fields_removed": 48,
+    "voluntary_public_listing_opt_ins": 2,
+    "pii_pattern_hits_in_output": 0
+  },
+  "vendors": [
+    {
+      "vendor_public_name": "Sample Okie Smash Burgers",
+      "cuisine": "Burgers",
+      "town_permit_number": "CC-MFV-1006",
+      "compliance_status": "Approved",
+      "issues": [],
+      "public_listing_opt_in": false
+    },
+    {
+      "vendor_public_name": "Sample Prairie Tacos",
+      "cuisine": "Tacos",
+      "town_permit_number": "CC-MFV-1001",
+      "compliance_status": "Approved",
+      "issues": [],
+      "public_listing_opt_in": true
+    },
+    {
+      "vendor_public_name": "Sample Route 66 Lemonade",
+      "cuisine": "Drinks",
+      "town_permit_number": "CC-MFV-1003",
+      "compliance_status": "Approved",
+      "issues": [],
+      "public_listing_opt_in": true
+    },
+    {
+      "vendor_public_name": "Sample Cimarron Fry Bread",
+      "cuisine": "Fry bread",
+      "town_permit_number": "CC-MFV-1004",
+      "compliance_status": "Not cleared",
+      "issues": [
+        "Missing Propane Check"
+      ],
+      "public_listing_opt_in": false
+    },
+    {
+      "vendor_public_name": "Sample Red Dirt BBQ",
+      "cuisine": "Barbecue",
+      "town_permit_number": "CC-MFV-1002",
+      "compliance_status": "Not cleared",
+      "issues": [
+        "Expired COI"
+      ],
+      "public_listing_opt_in": false
+    },
+    {
+      "vendor_public_name": "Sample Sooner Snow Cones",
+      "cuisine": "Desserts",
+      "town_permit_number": "CC-MFV-1005",
+      "compliance_status": "Not cleared",
+      "issues": [
+        "Town permit expired or not active"
+      ],
+      "public_listing_opt_in": false
+    }
+  ],
+  "opt_in_notice": "Approved vendors may choose, at no cost, to be listed publicly. Listing is voluntary and never required for a permit or event spot."
+}

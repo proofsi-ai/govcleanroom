@@ -1,4 +1,4 @@
-# ProofSI GovCleanRoom v1.2.0-rc1
+# ProofSI GovCleanRoom — Open-Core Offline Auditor & Guard Core
 
 Offline, fail-closed AI governance for public offices. ProofSI GovCleanRoom runs on a local machine with the Python 3 standard library only: no pip packages, no GPU, no containers, and no network calls. It produces Ed25519-signed receipts and a hash-chained ledger that an auditor can verify offline, plus a zero-install browser verifier.
 
@@ -9,9 +9,33 @@ Offline, fail-closed AI governance for public offices. ProofSI GovCleanRoom runs
 
 > **Honest evidence notice:** ProofSI GovCleanRoom produces offline-verifiable records that **map evidence to** listed security and governance controls. It is not a third-party audit, certification, authorization, or accreditation.
 
-This repository is the public release page for the frozen **v1.2.0-rc1** Offline Auditor Kit. The kit itself is published as a release asset, not as files in this repository, so the sealed archive stays byte-for-byte identical to the published checksum.
+## Independent website security grades
 
-## Download
+[![Qualys SSL Labs: A+](https://img.shields.io/badge/Qualys_SSL_Labs-A%2B-2ea44f?style=flat-square)](https://www.ssllabs.com/ssltest/analyze.html?d=proofsisecurity.com)
+[![SecurityHeaders.com: A+](https://img.shields.io/badge/SecurityHeaders.com-A%2B-2ea44f?style=flat-square)](https://securityheaders.com/?q=https%3A%2F%2Fproofsisecurity.com&followRedirects=on)
+[![MDN HTTP Observatory: A+ (145/100)](https://img.shields.io/badge/MDN_HTTP_Observatory-A%2B_(145%2F100)-2ea44f?style=flat-square)](https://developer.mozilla.org/en-US/observatory/analyze?host=proofsisecurity.com)
+
+
+<sub>Independent scans of proofsisecurity.com. Grades describe the public website's TLS and HTTP security headers, not a certification of the software. · ProofSI · 3171 S 129th E Ave, Ste A #5354, Tulsa, OK 74134 · security@proofsisecurity.com</sub>
+
+## Licensing (open core)
+
+- **Open core — Apache-2.0.** The Offline Auditor & Guard Core in this repository (the `open-core/` directory, derived from the frozen ProofSI GovCleanRoom v1.2.0-rc1 Offline Auditor Kit) is licensed under the Apache License 2.0. See [`LICENSE`](LICENSE).
+- **ProofSI Desktop — commercial license.** ProofSI Desktop is a separate commercial product and is **not** included in this repository. Contact hello@proofsisecurity.com for commercial licensing.
+
+## What is in this repository
+
+| Path | Contents |
+|---|---|
+| `open-core/` | Open-core source: citation-or-strip checker, MBOM origin/license/hash gate, Ed25519 receipts, hash-chained tamper-evident ledger, approval gate, signed update gate, adversarial security tests, offline browser verifier, synthetic sample data |
+| `open-core/suite/run_reviewer_test_kit.py` | Reviewer test kit (chains the trust-pack and prototype checks) |
+| `open-core/run_tamper_test.sh` | 1-command offline tamper test |
+| `tests/` | pytest unit tests for the open core |
+| `.github/workflows/` | Pinned CI: pytest, CodeQL, OpenSSF Scorecard, release provenance attestations |
+
+The open-core source snapshot is derived from the frozen v1.2.0-rc1 kit. Publisher branding in the snapshot was normalized to ProofSI only, so the snapshot's manifest is re-signed with a dedicated open-core key (`open-core/kit-release-public.json`). The frozen release zip below is unchanged and keeps its original signature and checksum.
+
+## Download the frozen release
 
 - Offline Auditor Kit: [GovCleanRoom-v1.2.0-rc1-Offline-Auditor-Kit.zip](https://github.com/proofsi-ai/govcleanroom/releases/download/v1.2.0-rc1/GovCleanRoom-v1.2.0-rc1-Offline-Auditor-Kit.zip) (also at https://proofsisecurity.com/downloads/GovCleanRoom-v1.2.0-rc1-Offline-Auditor-Kit.zip)
 - Checksum file: [GovCleanRoom-v1.2.0-rc1-Offline-Auditor-Kit.zip.sha256](https://github.com/proofsi-ai/govcleanroom/releases/download/v1.2.0-rc1/GovCleanRoom-v1.2.0-rc1-Offline-Auditor-Kit.zip.sha256)
@@ -25,37 +49,48 @@ Expected SHA-256:
 8a1b25d182a45da6f3eff50b0b4ca0199aed5be45c44f8051303c7cf8ee529f2
 ```
 
-One command, after downloading the zip into the current folder:
-
 ```bash
 sha256sum -c GovCleanRoom-v1.2.0-rc1-Offline-Auditor-Kit.zip.sha256
-# or: sha256sum GovCleanRoom-v1.2.0-rc1-Offline-Auditor-Kit.zip
 # macOS:   shasum -a 256 GovCleanRoom-v1.2.0-rc1-Offline-Auditor-Kit.zip
 # Windows: certutil -hashfile GovCleanRoom-v1.2.0-rc1-Offline-Auditor-Kit.zip SHA256
 ```
 
 The printed hash must match the expected SHA-256 above. If it does not, do not run the kit.
 
-## Run the kit offline
+## Run the open core offline
 
 ```bash
-unzip GovCleanRoom-v1.2.0-rc1-Offline-Auditor-Kit.zip
-cd GovCleanRoom-v1.2.0-Offline-Auditor-Kit
+git clone https://github.com/proofsi-ai/govcleanroom.git
+cd govcleanroom/open-core
 
-# 1. Tamper test, run first on a freshly extracted kit
+# 1. Tamper test, run first on a fresh copy
 ./run_tamper_test.sh
 
 # 2. Reviewer test kit, run after the tamper test
 cd suite && python3 run_reviewer_test_kit.py
 ```
 
-The tamper test confirms the clean Ed25519-signed receipt and hash-chained ledger pass, then flips 1 byte in temporary copies and confirms each change is caught. It also verifies the kit's own signed manifest and attestation, then removes its temporary files.
+The tamper test confirms the clean Ed25519-signed receipt and hash-chained ledger pass, then flips 1 byte in temporary copies and confirms each change is caught. It also verifies the signed manifest and attestation, then removes its temporary files.
 
-Run the tamper test before the reviewer kit. The reviewer kit regenerates sample outputs, so re-extract the kit before running the tamper test again.
+Run the tamper test before the reviewer kit. The reviewer kit regenerates sample outputs, so use a fresh copy before running the tamper test again.
+
+## Run the unit tests
+
+```bash
+python3 -m pip install pytest
+python3 -m pytest -q tests
+```
 
 ## Verify a receipt in the browser
 
-Extract the kit and open `verify-receipt.html` directly from disk, or use the hosted verifier at https://proofsisecurity.com/verify. Drop in `suite/output/proof/sample-posa-receipt.json`, paste `suite/output/proof/sample-ledger-public.json`, and click **Verify Offline (5s Check)**. Then click **Simulate 1-Byte Tamper** to see verification fail.
+Open `open-core/verify-receipt.html` directly from disk, or use the hosted verifier at https://proofsisecurity.com/verify. Drop in `open-core/suite/output/proof/sample-posa-receipt.json`, paste `open-core/suite/output/proof/sample-ledger-public.json`, and click **Verify Offline (5s Check)**. Then click **Simulate 1-Byte Tamper** to see verification fail.
+
+## Contributing and security
+
+- Contributing: [`CONTRIBUTING.md`](CONTRIBUTING.md)
+- Code of conduct: [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md)
+- Security policy: [`SECURITY.md`](SECURITY.md) · https://proofsisecurity.com/security-policy
+- Report a vulnerability: security@proofsisecurity.com
 
 ## Links
 
@@ -63,7 +98,6 @@ Extract the kit and open `verify-receipt.html` directly from disk, or use the ho
 - Offline receipt verifier: https://proofsisecurity.com/verify
 - Break ProofSI Arena: https://proofsisecurity.com/challenge
 - Security policy: https://proofsisecurity.com/security-policy
-- Report a vulnerability: security@proofsisecurity.com
 
 ---
 

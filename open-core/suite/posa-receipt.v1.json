@@ -1,0 +1,197 @@
+{
+  "$id": "urn:proofsi:posa-receipt:v1",
+  "title": "ProofSI Proof of Safe Action Receipt (v1.0)",
+  "description": "Canonical schema for an offline-verifiable, hash-chained, Ed25519-signed Proof of Safe Action receipt produced by ProofSI GovCleanRoom v1.2.0. Evidence mapped to NIST SP 800-53 AU-9/AU-10/AC-3, NIST AI RMF, NIST SP 800-171, OWASP LLM Top 10, and FRE 902(14); not a certification or authorization.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "receipt_version",
+    "receipt_id",
+    "action_id",
+    "action_class",
+    "ai_recommendation_hash",
+    "policy_gate_verdict",
+    "policy_version_sha256",
+    "human_approval",
+    "verified_execution_hash",
+    "execution_matches_approval",
+    "timestamp_utc",
+    "timestamp_local",
+    "prev_receipt_sha256",
+    "receipt_sha256",
+    "ledger_signature",
+    "ledger_signer_key_id"
+  ],
+  "properties": {
+    "receipt_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "receipt_id": {
+      "type": "string",
+      "pattern": "^PSA-[0-9]+-[0-9a-f]{12}$"
+    },
+    "action_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "action_class": {
+      "type": "string",
+      "minLength": 1
+    },
+    "ai_recommendation_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "ai_recommendation_summary": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "model_provenance_decision_sha256": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "citation_audit_sha256": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "approved_action_payload_sha256": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "executed_action_payload_sha256": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "policy_gate_verdict": {
+      "type": "string",
+      "pattern": "^(ALLOW_|DENY_)[A-Z0-9_]+$"
+    },
+    "policy_version_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "human_approval": {
+      "type": "object",
+      "required": [
+        "status",
+        "approver_key_id",
+        "approval_method",
+        "challenge_sha256",
+        "human_approval_signature",
+        "decision"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "APPROVED",
+            "REJECTED",
+            "NOT_REQUIRED",
+            "MISSING"
+          ]
+        },
+        "approver_key_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "approval_method": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "challenge_sha256": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "human_approval_signature": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "decision": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "APPROVE",
+            "REJECT",
+            null
+          ]
+        },
+        "challenge": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "approvals": {
+          "type": "array"
+        }
+      }
+    },
+    "verified_execution_hash": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "execution_matches_approval": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "timestamp_utc": {
+      "type": "string",
+      "minLength": 10
+    },
+    "timestamp_local": {
+      "type": "string",
+      "minLength": 10
+    },
+    "prev_receipt_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "receipt_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "ledger_signature": {
+      "type": "string",
+      "minLength": 16
+    },
+    "ledger_signer_key_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{16}$"
+    }
+  },
+  "x_canonical_hash_excluded_fields": [
+    "receipt_id",
+    "receipt_sha256",
+    "ledger_signature"
+  ]
+}

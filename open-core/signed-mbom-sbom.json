@@ -1,0 +1,438 @@
+{
+  "bomFormat": "ProofSI-Signed-MBOM-SBOM",
+  "specVersion": "1.2.0",
+  "publisher": "ProofSI",
+  "public_address": "3171 S 129th E Ave, Ste A #5354, Tulsa, OK 74134",
+  "public_email": "hello@proofsisecurity.com",
+  "generated_at_utc": "2026-12-26T22:16:24+00:00",
+  "sbom": {
+    "runtime": "Python 3.13.5 standard library only",
+    "third_party_runtime_packages": [],
+    "pip_dependencies": 0,
+    "container_required": false,
+    "gpu_required": false,
+    "network_libraries_imported": []
+  },
+  "mbom_provenance_policy": {
+    "gate_module": "suite/mbom_gate.py",
+    "template_path": "trust-badges/mbom-template.json",
+    "template_sha256": "a73336b74a85356b0d01efbe1480db9bd7a79ee5a6bd1569be598a7f98ca42a9",
+    "default_decision": "BLOCK_FAIL_CLOSED",
+    "prohibited_origin_and_distillate_blocking": true
+  },
+  "file_count": 82,
+  "files": [
+    {
+      "path": "EVIDENCE-MAPPING.md",
+      "bytes": 3920,
+      "sha256": "40266813271d537ed5fbe7fb417a81864689802213b9735de6d7d12ded07124e"
+    },
+    {
+      "path": "README.md",
+      "bytes": 5897,
+      "sha256": "d003e3caec2535dc3b99d26d5c3cc55689593e68f981f0f6f9e73eda5d260331"
+    },
+    {
+      "path": "ZERO-SUBPROCESSOR-ATTESTATION.md",
+      "bytes": 3606,
+      "sha256": "92705e9b9cf7b6a55a91fd11e80a1ef4f09252e0cd8176c10b8f03b0f452c657"
+    },
+    {
+      "path": "evidence-mapping.json",
+      "bytes": 5798,
+      "sha256": "f4529dffc6c493d717113d115f8fce77dad6e58bc5ed4a94294bf01997537dce"
+    },
+    {
+      "path": "kit-release-public.json",
+      "bytes": 461,
+      "sha256": "7bdfcef73db4d7ff9bc324c89adaa82bbb0de5b2f85e2f7e9e6a8022028e4c49"
+    },
+    {
+      "path": "prototypes/build_click_to_verify_dossier.py",
+      "bytes": 20498,
+      "sha256": "7561e9df290319908bbe2e7baecb91b3783205f48d2f5aa733183239f28b8d24"
+    },
+    {
+      "path": "prototypes/output/click-to-verify-dossier.html",
+      "bytes": 16689,
+      "sha256": "63d79f2ba9e67d05eff54fb0dfc511d6138ebbe30a19c87702c44f6efd41b664"
+    },
+    {
+      "path": "prototypes/output/day1-lobby-qr-poster.html",
+      "bytes": 4830,
+      "sha256": "daff114372e353450068dd0a23b1166707bac9911bc54162e4a9b19ae10970d6"
+    },
+    {
+      "path": "prototypes/output/day1-town-preview-mobile.html",
+      "bytes": 11704,
+      "sha256": "dc2ff636aea554b4a7ffd24089443c8a6cd0fb83102791928e2cfc4f5b830676"
+    },
+    {
+      "path": "prototypes/output/public-event-roster.html",
+      "bytes": 6499,
+      "sha256": "d99f097812cb00da922550b003274beb2948247a6e15bbb8cfea72a73875a573"
+    },
+    {
+      "path": "prototypes/output/public-event-roster.json",
+      "bytes": 2436,
+      "sha256": "e3a8b0e9d340af5b127739709c17aa22d2e8aace3097126a0746f12211009788"
+    },
+    {
+      "path": "prototypes/output/zero-egress-execution-receipt.json",
+      "bytes": 1949,
+      "sha256": "f2046d5fe11250c29fd70f3c1436659119ff4dcc97dce52a1ce0a6f3ba11444f"
+    },
+    {
+      "path": "prototypes/sample_data/sample_ok_town_ordinance_budget.txt",
+      "bytes": 1695,
+      "sha256": "26caa492add40fe64bac315fc0898f344d9fe5628943442dd3d49d7ab96e186d"
+    },
+    {
+      "path": "prototypes/sample_data/sample_vendor_permits.json",
+      "bytes": 5289,
+      "sha256": "ca8f53e99a4cee869ef4c69324888c7f9b11df3088678012e240daf8a1acadf5"
+    },
+    {
+      "path": "prototypes/test_prototypes.py",
+      "bytes": 10653,
+      "sha256": "9786cb130d2a29ad84c14415459af911f0a0d0826a532890e794abce337eb842"
+    },
+    {
+      "path": "prototypes/town_preview_generator.py",
+      "bytes": 20048,
+      "sha256": "b97d5478f0ea24b15ee63230a43b8455c4fee8aaaaea9a6c67bffe53cb944fc0"
+    },
+    {
+      "path": "prototypes/vendor_permit_cleanroom.py",
+      "bytes": 11960,
+      "sha256": "081f1dee04b8fed433a8406257fe7d4fbb09f0a8205758f9725f6758e7066b14"
+    },
+    {
+      "path": "prototypes/verify-receipt.html",
+      "bytes": 7600,
+      "sha256": "47d8c3dbc9c38a520e1a6c2debb4de05e9797ed3c9c1b5ab694e5a1e81921d4b"
+    },
+    {
+      "path": "run_tamper_test.sh",
+      "bytes": 82,
+      "sha256": "fcb895469148f7505d46774876f9353d2375a276c04dfbfead33a614452dbb52"
+    },
+    {
+      "path": "suite/README.md",
+      "bytes": 8968,
+      "sha256": "13687e56582d6e782e5f5626f45545d22e6c99646d74e4babe655272a95ab863"
+    },
+    {
+      "path": "suite/adversarial_security_tests.py",
+      "bytes": 21096,
+      "sha256": "c543a2e90493c00d4461ff45a9388aff80611bc0f7e7d20452a3c5260f5fd69e"
+    },
+    {
+      "path": "suite/approval_gate.py",
+      "bytes": 20086,
+      "sha256": "40d8c6df7f7c56adca5ed8f8b8e59cdb7948fe2952e47ef0a984c227c110ffd0"
+    },
+    {
+      "path": "suite/citation_or_strip.py",
+      "bytes": 14706,
+      "sha256": "bb2ccd178b92bcdee12dd3c7118d763ecc336ef815d999a087d9ef01ee1468cb"
+    },
+    {
+      "path": "suite/ed25519_pure.py",
+      "bytes": 9339,
+      "sha256": "e4e474679a0ff841ce16284f08f95b1a8375f498b4792f23cf7fb9f8befaf14d"
+    },
+    {
+      "path": "suite/evidence_pack.py",
+      "bytes": 15247,
+      "sha256": "e5398831348b87a96a431717993b8ea9cae3e121a992d39a530115b2c28ff29b"
+    },
+    {
+      "path": "suite/local_learning_loop.py",
+      "bytes": 24106,
+      "sha256": "b80d6d39b689fc5e09fc2b81caf12ae53cffb6a006116f18f3cbdac857806df7"
+    },
+    {
+      "path": "suite/mbom_gate.py",
+      "bytes": 16742,
+      "sha256": "9847591ea40919c11060a28eea456b8a86490ef6f01f52b2201b182dd67536fb"
+    },
+    {
+      "path": "suite/open_records_desk.py",
+      "bytes": 20057,
+      "sha256": "9553ead0c26cb9acb4c826a9de2b407aed7bd7856620ea360d8c417a243959fc"
+    },
+    {
+      "path": "suite/ordinance_budget_tracker.py",
+      "bytes": 12572,
+      "sha256": "4bdc0de5af932e3dc69dd58fc4a27729b5f45bc28fc0b4b09249771081d80dee"
+    },
+    {
+      "path": "suite/output/ora-audit-log.jsonl",
+      "bytes": 2818,
+      "sha256": "f361be72d409ae94f2a61c4e4980ce2de1eb96025375d132d9208df4b1fe8b21"
+    },
+    {
+      "path": "suite/output/ora-audit-log.jsonl.head.json",
+      "bytes": 486,
+      "sha256": "dc0052b219d57779df44baff68d362010acb71581e5a5a7a6ca2531a2baccd49"
+    },
+    {
+      "path": "suite/output/ora-citation-audit.json",
+      "bytes": 7377,
+      "sha256": "1435c6fbb619d4b384e2afcade9ecae48728cf17b2917bcde477bbdf0556fafe"
+    },
+    {
+      "path": "suite/output/ora-clerk-signoff.json",
+      "bytes": 756,
+      "sha256": "bedb5ce5b184160014709d2dec08f60ce8e1df2cb8364d6fc778d94c92cad263"
+    },
+    {
+      "path": "suite/output/ora-draft-letter.md",
+      "bytes": 1865,
+      "sha256": "59374360271d053f6c912281e0943251f9af7b99abfebb227632949804dd247a"
+    },
+    {
+      "path": "suite/output/ora-response-packet.html",
+      "bytes": 9079,
+      "sha256": "d055ee2581608802ddaae84e2240971e699d7551f005804dfd4d072f9a237dd7"
+    },
+    {
+      "path": "suite/output/ora-verified-letter.md",
+      "bytes": 2389,
+      "sha256": "8ec356bd45848926f2e271c96a2a46cb8624f284174971fcdb5aad9ba0366bac"
+    },
+    {
+      "path": "suite/output/ora-zero-egress-execution-receipt.json",
+      "bytes": 3974,
+      "sha256": "ed4fa390a3be145dff479a4c576d18a1a4df8022fd54e8a3b3583e22a97c8df7"
+    },
+    {
+      "path": "suite/output/ordinance-budget-audit-log.jsonl",
+      "bytes": 1435,
+      "sha256": "37887afab837e55acd0d24e7f40fb5efe50159ea62ae04bbdcabd532604707b4"
+    },
+    {
+      "path": "suite/output/ordinance-budget-audit-log.jsonl.head.json",
+      "bytes": 499,
+      "sha256": "2c62a6a24b6d32e5e8e3ce8ceddf3abe9ed292f6be48dde9de83192eceac1c80"
+    },
+    {
+      "path": "suite/output/ordinance-budget-diff.html",
+      "bytes": 8687,
+      "sha256": "cecfa2c81d1821b7ea37b6b9492190be3f5d77c54bf993219b2a8d4f0cbac8c2"
+    },
+    {
+      "path": "suite/output/ordinance-budget-diff.json",
+      "bytes": 6289,
+      "sha256": "c7d8e2039902bf402047f63ea063efdc87b1698daa2b6bb0622e41fb3f8e9080"
+    },
+    {
+      "path": "suite/output/ordinance-budget-zero-egress-execution-receipt.json",
+      "bytes": 2465,
+      "sha256": "3699983cf83c1212ce351ec176d5211cc75105f4082ec487f61667ab613aa4d8"
+    },
+    {
+      "path": "suite/output/proof/evidence/evidence-bundle.html",
+      "bytes": 6641,
+      "sha256": "7ba62cbc2b405f7bd9b78d0e6f37f463546690d2298d141ba156780b196abb3f"
+    },
+    {
+      "path": "suite/output/proof/evidence/evidence-bundle.json",
+      "bytes": 6136,
+      "sha256": "606b61a0e4fdf44781823f9f03ad411d3f7e7dc4cc4981e51a661ae9f9d1ac6a"
+    },
+    {
+      "path": "suite/output/proof/evidence/evidence-bundle.pdf",
+      "bytes": 4901,
+      "sha256": "6692f5e97ad0596f150f04cbff4eacda9d7f94ae70dc5b41dd62804aebaa8821"
+    },
+    {
+      "path": "suite/output/proof/evidence/evidence-manifest.json",
+      "bytes": 928,
+      "sha256": "87aaccd2ee7713cc61e7b67c3b0fbf5be87d8bd987c85873469d678679297209"
+    },
+    {
+      "path": "suite/output/proof/evidence/export-zero-egress-record.json",
+      "bytes": 2111,
+      "sha256": "3813745a281942fbcb315cf443cd174ca79713cc21cd21cf723f21b759e8b938"
+    },
+    {
+      "path": "suite/output/proof/proof-ledger.jsonl",
+      "bytes": 8478,
+      "sha256": "04d1f6e69d1e91173e69533f616ffc16e806f4570584e540d1d3acfe73e84eca"
+    },
+    {
+      "path": "suite/output/proof/proof-ledger.jsonl.head.json",
+      "bytes": 485,
+      "sha256": "cb04166a00657c9d90a0e752143fb0de2af5c83ed023e817334ac04256f5f11e"
+    },
+    {
+      "path": "suite/output/proof/proof-ledger.signed-head.json",
+      "bytes": 497,
+      "sha256": "c31b9ddfe2ba1198ef00d725b5739f735e5a5843787499cfc887a79672a857fa"
+    },
+    {
+      "path": "suite/output/proof/sample-approvers.json",
+      "bytes": 648,
+      "sha256": "18865eae80a2d8dab8d30fddd9133b982fb181aab0752352bf7ae2d7f6b945e6"
+    },
+    {
+      "path": "suite/output/proof/sample-ledger-public.json",
+      "bytes": 308,
+      "sha256": "0ee3d3c3ea09bdbc8493b36c6746e98014887539c3fee3c3c369c9147f2bb7bf"
+    },
+    {
+      "path": "suite/output/proof/sample-posa-receipt.json",
+      "bytes": 2375,
+      "sha256": "98c52cbac2ac26b3254d13b4948140e88082350c2cb506b1a42e39305e187e31"
+    },
+    {
+      "path": "suite/output/proof/used-nonces.jsonl",
+      "bytes": 1356,
+      "sha256": "88bd8f32a9c3ff9826bf4b4453419ad0f7e447a6990167a9dd7758a276cfb579"
+    },
+    {
+      "path": "suite/output/proof/used-nonces.jsonl.head.json",
+      "bytes": 484,
+      "sha256": "f3974b1366fb2ae7ebcd5ff6bf9935a54fdea3249c86b8f8a8fcecec42f997e7"
+    },
+    {
+      "path": "suite/output/proof/verify-receipt.html",
+      "bytes": 23112,
+      "sha256": "07b5d889bf8c2963ba3bc975eb99e148a44d76b344be91bd1920139147550cba"
+    },
+    {
+      "path": "suite/output/reviewer-scorecard.html",
+      "bytes": 39693,
+      "sha256": "82c7720c5213dc6fba97b8bae8b2c40ef03d4320ea4cb4534fb59f4ee381ab0d"
+    },
+    {
+      "path": "suite/output/reviewer-scorecard.json",
+      "bytes": 51100,
+      "sha256": "acdd094d864dadce7c1b5a637f6323a765c51df92b59226a036e4938d936b249"
+    },
+    {
+      "path": "suite/pdf_min.py",
+      "bytes": 5078,
+      "sha256": "91fa74686dbe9e2b6151a824d0824e0049d133a3ab316c476ae560c124a21c01"
+    },
+    {
+      "path": "suite/posa-receipt.v1.json",
+      "bytes": 4313,
+      "sha256": "9d201b33e5a40dc0bdaabb8db135cb5f42064db9f22009410c0bd9b5ca3f7239"
+    },
+    {
+      "path": "suite/proof_ledger.py",
+      "bytes": 19291,
+      "sha256": "257dc1ba8a1a9f2d85f6e381d9fa35f4068ab00ca0d1062761a246c238a45ab4"
+    },
+    {
+      "path": "suite/proof_policy.json",
+      "bytes": 2794,
+      "sha256": "d170afbabdc734da530adf930e3f112debaf6af2c3b512ced617d969cff0305a"
+    },
+    {
+      "path": "suite/proof_security_tests.py",
+      "bytes": 55924,
+      "sha256": "ad5715fc200182bdd219f7f4ed4e105c62469997078bdc152683c7ec9b34cf16"
+    },
+    {
+      "path": "suite/run_reviewer_test_kit.py",
+      "bytes": 30506,
+      "sha256": "eed6886da7f593c0ff778a3bbcb85619398570096d1e8efc2d99539bba13765b"
+    },
+    {
+      "path": "suite/sample_data/ora_sources/01_sample_fee_schedule.txt",
+      "bytes": 593,
+      "sha256": "6c7f4ead0364c385d51fbc6ba2fe5393f70dcce9c494520b3ba687128722aa09"
+    },
+    {
+      "path": "suite/sample_data/ora_sources/02_sample_council_minutes_2026_03.txt",
+      "bytes": 520,
+      "sha256": "67d27a7c6803a8ccfc2e4b8563ebb5450a86e5fd9ba5900e63cf9361ebfc9e8b"
+    },
+    {
+      "path": "suite/sample_data/ora_sources/03_sample_ordinance_2026_14.txt",
+      "bytes": 647,
+      "sha256": "145323f163e508b88f9a8cf1dbd3d3e7e9d81bd33a177dfd305035c37a81b675"
+    },
+    {
+      "path": "suite/sample_data/ora_sources/04_sample_park_rules.txt",
+      "bytes": 332,
+      "sha256": "c22c19077005954fb0615cf428ad179358e7397c2c7640509bfdbd156af45966"
+    },
+    {
+      "path": "suite/sample_data/ora_sources/05_sample_clerk_intake_notes.txt",
+      "bytes": 584,
+      "sha256": "de484c29307fb99ed01c60aebeaac6520a95219df0861063a62d0a8dce62e357"
+    },
+    {
+      "path": "suite/sample_data/ordinance_budget/sample_fy2026_budget_ordinance.txt",
+      "bytes": 1410,
+      "sha256": "031d79088188ce5f78db36143d2523f57d4c24617d15e14668f8eafc404caa2a"
+    },
+    {
+      "path": "suite/sample_data/ordinance_budget/sample_fy2027_budget_ordinance.txt",
+      "bytes": 1595,
+      "sha256": "d6d5a3d193315091cdafe10247eb80332d77c65b03aa9bcba9219e7a040dc382"
+    },
+    {
+      "path": "suite/sample_data/sample_ora_request.json",
+      "bytes": 780,
+      "sha256": "ac94ac18e89623972e1c12669288d123ee2e9c21549568c77da2875cdfdec598"
+    },
+    {
+      "path": "suite/signed_update_gate.py",
+      "bytes": 26191,
+      "sha256": "5316b945d21534eaeb17566f1ce7f08e2320eec0fc9b1b694f36d9a2f61ca5dc"
+    },
+    {
+      "path": "suite/suite_common.py",
+      "bytes": 9815,
+      "sha256": "049c6267cb864da778833ab73222dd6257d62ec2329e7692f82926f6bc9673be"
+    },
+    {
+      "path": "suite/tamper_evident_log.py",
+      "bytes": 14246,
+      "sha256": "4c8b7c49ed498a94bff33e774f9c85301705db1b209bca061599027172dde309"
+    },
+    {
+      "path": "suite/verify-receipt.html",
+      "bytes": 23112,
+      "sha256": "07b5d889bf8c2963ba3bc975eb99e148a44d76b344be91bd1920139147550cba"
+    },
+    {
+      "path": "tamper_test.py",
+      "bytes": 6631,
+      "sha256": "19b547412b45f510c7c1e7cb9bf595cf694f601d6c7d45971c2db231f27f5693"
+    },
+    {
+      "path": "trust-badges/cisa-secure-by-design-pledge-packet.md",
+      "bytes": 6202,
+      "sha256": "aebdf997af70dae0bf3446b1e6501e5a61f7b6e3df3a48df0bc689ff733d2a05"
+    },
+    {
+      "path": "trust-badges/mbom-template.json",
+      "bytes": 9545,
+      "sha256": "14d5a424ff14a89235c90c8c391ac33bcc143c73fa7224214b0ebe83cafb36f5"
+    },
+    {
+      "path": "trust-badges/verify_trust_pack.py",
+      "bytes": 9641,
+      "sha256": "b2209dad07fdf6df66eebbfe3def16d593cf2fc6a3822aae579c3d0c8f523f25"
+    },
+    {
+      "path": "verify-receipt.html",
+      "bytes": 23112,
+      "sha256": "07b5d889bf8c2963ba3bc975eb99e148a44d76b344be91bd1920139147550cba"
+    },
+    {
+      "path": "zero-subprocessor-attestation.json",
+      "bytes": 2328,
+      "sha256": "10fcb37f87b4cbd89592ea77154a85fbd616630921956b1105ab55168216826e"
+    }
+  ],
+  "release_candidate": "v1.2.0-rc1",
+  "open_core_note": "Open-core source snapshot derived from the frozen ProofSI GovCleanRoom v1.2.0-rc1 Offline Auditor Kit (release zip SHA-256 8a1b25d182a45da6f3eff50b0b4ca0199aed5be45c44f8051303c7cf8ee529f2). Publisher branding was normalized to ProofSI-only, so this snapshot is re-signed with a dedicated open-core release key. The frozen release zip keeps its original signature."
+}

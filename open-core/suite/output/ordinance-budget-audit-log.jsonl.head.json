@@ -1,0 +1,11 @@
+{
+  "checkpointType": "GovCleanRoom sealed chain checkpoint",
+  "log": "ordinance-budget-audit-log.jsonl",
+  "chainId": "3b0247916e1a64f4",
+  "entryCount": 3,
+  "headSha256": "0f31a5ca4301cd66384a5b7be059b65bb8fb3380f0e243d03f39b156f95ef4a0",
+  "logFileSha256": "37887afab837e55acd0d24e7f40fb5efe50159ea62ae04bbdcabd532604707b4",
+  "sealedAtLocal": "2026-12-26T16:14:01-06:00",
+  "hashAlgorithm": "SHA-256",
+  "checkpointSha256": "9d1769e1cb095f3f60198c569f17b39e0e720f238cd3fde5c0b1c2afd5402c4f"
+}

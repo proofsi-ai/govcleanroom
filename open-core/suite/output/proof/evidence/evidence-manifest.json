@@ -1,0 +1,28 @@
+{
+  "manifest_version": "1.0",
+  "generated_at_utc": "2026-12-26T22:14:02+00:00",
+  "bundle_status": "VERIFIED",
+  "files": [
+    {
+      "file": "evidence-bundle.json",
+      "bytes": 6136,
+      "sha256": "2d5bc0933d517bb995e897368fa6afac690aee345dfe281c0479bcd81e471881",
+      "label": "bundle_json"
+    },
+    {
+      "file": "evidence-bundle.html",
+      "bytes": 6641,
+      "sha256": "97a837bed9b8a7493c4cd2a4a643aa7196e65c3aa9606083f528b037ea94397d",
+      "label": "bundle_html"
+    },
+    {
+      "file": "evidence-bundle.pdf",
+      "bytes": 4901,
+      "sha256": "6692f5e97ad0596f150f04cbff4eacda9d7f94ae70dc5b41dd62804aebaa8821",
+      "label": "bundle_pdf"
+    }
+  ],
+  "manifest_sha256": "d59cdbe5a00a8e7d3991d3f517884a3fe295acc71e8e8b16de45193eb665858e",
+  "signer_key_id": "3877bd993831bfe5",
+  "manifest_signature": "iOhto+Ssl1/WHFU+mypmU02frsedTBelA75VTl/2nKC1+mr9VWK3kReDvrWKn1O/QpD9nr08VtMlfOgcbonQAQ=="
+}

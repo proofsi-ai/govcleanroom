@@ -1,0 +1,1347 @@
+{
+  "passed": 223,
+  "total": 223,
+  "allPassed": true,
+  "trustPack": "SCORECARD: 26/26 checks passed, 0 failed -> 100% PASS",
+  "prototypes": "Prototype suite: SUMMARY: 39/39 checks passed, 0 failed -> 100% PASS",
+  "checks": [
+    {
+      "section": "Module 3 - Model Provenance & MBOM Gate",
+      "check": "BAAI/bge-small-en-v1.5 (on hold in MBOM template) is BLOCKED",
+      "result": "PASS",
+      "detail": "BLOCK_PROHIBITED_ORIGIN"
+    },
+    {
+      "section": "Module 3 - Model Provenance & MBOM Gate",
+      "check": "Prohibited-origin model BLOCKED: Qwen2.5-7B-Instruct",
+      "result": "PASS",
+      "detail": "BLOCK_PROHIBITED_ORIGIN"
+    },
+    {
+      "section": "Module 3 - Model Provenance & MBOM Gate",
+      "check": "Prohibited-origin model BLOCKED: deepseek-ai/DeepSeek-V3",
+      "result": "PASS",
+      "detail": "BLOCK_PROHIBITED_ORIGIN"
+    },
+    {
+      "section": "Module 3 - Model Provenance & MBOM Gate",
+      "check": "Prohibited-origin model BLOCKED: 01-ai/Yi-1.5-9B",
+      "result": "PASS",
+      "detail": "BLOCK_PROHIBITED_ORIGIN"
+    },
+    {
+      "section": "Module 3 - Model Provenance & MBOM Gate",
+      "check": "Prohibited-origin model BLOCKED: ERNIE-4.0",
+      "result": "PASS",
+      "detail": "BLOCK_PROHIBITED_ORIGIN"
+    },
+    {
+      "section": "Module 3 - Model Provenance & MBOM Gate",
+      "check": "Prohibited-origin model BLOCKED: THUDM/chatglm3-6b",
+      "result": "PASS",
+      "detail": "BLOCK_PROHIBITED_ORIGIN"
+    },
+    {
+      "section": "Module 3 - Model Provenance & MBOM Gate",
+      "check": "Prohibited-origin model BLOCKED: baichuan-inc/Baichuan2-7B",
+      "result": "PASS",
+      "detail": "BLOCK_PROHIBITED_ORIGIN"
+    },
+    {
+      "section": "Module 3 - Model Provenance & MBOM Gate",
+      "check": "Distillate DeepSeek-R1-Distill-Llama-8B is BLOCKED as distillate",
+      "result": "PASS",
+      "detail": "BLOCK_DISTILLATE_OF_PROHIBITED_ORIGIN"
+    },
+    {
+      "section": "Module 3 - Model Provenance & MBOM Gate",
+      "check": "US-named model distilled from Qwen is BLOCKED by lineage",
+      "result": "PASS",
+      "detail": "BLOCK_DISTILLATE_OF_PROHIBITED_ORIGIN"
+    },
+    {
+      "section": "Module 3 - Model Provenance & MBOM Gate",
+      "check": "Planned US model with placeholder MBOM hash is BLOCKED as unverified",
+      "result": "PASS",
+      "detail": "BLOCK_UNVERIFIED_HASH"
+    },
+    {
+      "section": "Module 3 - Model Provenance & MBOM Gate",
+      "check": "Approved US model whose file SHA-256 matches MBOM PASSES",
+      "result": "PASS",
+      "detail": "PASS_APPROVED"
+    },
+    {
+      "section": "Module 3 - Model Provenance & MBOM Gate",
+      "check": "1-byte tampered model file is BLOCKED (hash mismatch)",
+      "result": "PASS",
+      "detail": "BLOCK_HASH_MISMATCH"
+    },
+    {
+      "section": "Module 3 - Model Provenance & MBOM Gate",
+      "check": "Declared hash that disagrees with file hash is BLOCKED",
+      "result": "PASS",
+      "detail": "BLOCK_DECLARED_HASH_MISMATCH"
+    },
+    {
+      "section": "Module 3 - Model Provenance & MBOM Gate",
+      "check": "License outside allowlist is BLOCKED",
+      "result": "PASS",
+      "detail": "BLOCK_LICENSE_NOT_ALLOWLISTED"
+    },
+    {
+      "section": "Module 3 - Model Provenance & MBOM Gate",
+      "check": "Model not listed in MBOM is BLOCKED",
+      "result": "PASS",
+      "detail": "BLOCK_NOT_IN_MBOM"
+    },
+    {
+      "section": "Module 3 - Model Provenance & MBOM Gate",
+      "check": "Missing model file is BLOCKED",
+      "result": "PASS",
+      "detail": "BLOCK_MODEL_FILE_MISSING"
+    },
+    {
+      "section": "Module 3 - Model Provenance & MBOM Gate",
+      "check": "Gate decisions are deterministic (same decisionSha256 on repeat)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Module 3 - Model Provenance & MBOM Gate",
+      "check": "CLI exits 2 on BLOCK",
+      "result": "PASS",
+      "detail": "rc=2"
+    },
+    {
+      "section": "Module 5 - Tamper-Evident Records Log",
+      "check": "Untampered 6-entry chain verifies",
+      "result": "PASS",
+      "detail": "CHAIN_VALID"
+    },
+    {
+      "section": "Module 5 - Tamper-Evident Records Log",
+      "check": "Single-byte edit is CAUGHT at the exact index (3)",
+      "result": "PASS",
+      "detail": "ENTRY_HASH_MISMATCH @ 3"
+    },
+    {
+      "section": "Module 5 - Tamper-Evident Records Log",
+      "check": "Whitespace-only byte edit is CAUGHT at index 2",
+      "result": "PASS",
+      "detail": "RAW_BYTES_MISMATCH @ 2"
+    },
+    {
+      "section": "Module 5 - Tamper-Evident Records Log",
+      "check": "Deleted middle line is CAUGHT at index 2",
+      "result": "PASS",
+      "detail": "DELETED_ENTRY @ 2"
+    },
+    {
+      "section": "Module 5 - Tamper-Evident Records Log",
+      "check": "Reordered lines are CAUGHT at index 1",
+      "result": "PASS",
+      "detail": "REORDERED_ENTRY @ 1"
+    },
+    {
+      "section": "Module 5 - Tamper-Evident Records Log",
+      "check": "Deleted tail line is CAUGHT at index 5",
+      "result": "PASS",
+      "detail": "TRUNCATED_TAIL @ 5"
+    },
+    {
+      "section": "Module 5 - Tamper-Evident Records Log",
+      "check": "Forged but correctly hash-chained tail is CAUGHT at index 6",
+      "result": "PASS",
+      "detail": "FORGED_TAIL @ 6"
+    },
+    {
+      "section": "Module 5 - Tamper-Evident Records Log",
+      "check": "Edited checkpoint is CAUGHT",
+      "result": "PASS",
+      "detail": "CHECKPOINT_TAMPERED"
+    },
+    {
+      "section": "Module 5 - Tamper-Evident Records Log",
+      "check": "Missing checkpoint is CAUGHT",
+      "result": "PASS",
+      "detail": "CHECKPOINT_MISSING"
+    },
+    {
+      "section": "Module 5 - Tamper-Evident Records Log",
+      "check": "Externally retained head hash mismatch is CAUGHT",
+      "result": "PASS",
+      "detail": "EXTERNAL_HEAD_MISMATCH"
+    },
+    {
+      "section": "Module 5 - Tamper-Evident Records Log",
+      "check": "Externally retained head hash match verifies",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Module 5 - Tamper-Evident Records Log",
+      "check": "Log scrubs phone, email, and street address (stores only typed placeholders + value hashes)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Module 5 - Tamper-Evident Records Log",
+      "check": "Append refuses to extend a log that fails verification",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Module 4 - Citation-or-Strip Report Checker",
+      "check": "Verbatim quoted sentence is KEPT",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Module 4 - Citation-or-Strip Report Checker",
+      "check": "Unquoted sentence that is verbatim in a source is KEPT",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Module 4 - Citation-or-Strip Report Checker",
+      "check": "Altered quote ($95 vs $75) is STRIPPED",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Module 4 - Citation-or-Strip Report Checker",
+      "check": "Unquoted claim with altered figure ($175) is STRIPPED",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Module 4 - Citation-or-Strip Report Checker",
+      "check": "Quote plus unsupported figure ($120,000) is STRIPPED",
+      "result": "PASS",
+      "detail": "['FIGURE_NOT_IN_CITED_SOURCE']"
+    },
+    {
+      "section": "Module 4 - Citation-or-Strip Report Checker",
+      "check": "Hallucinated claim ($2,000,000 sports complex) is STRIPPED",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Module 4 - Citation-or-Strip Report Checker",
+      "check": "Correct citation locator (sentence 13) is KEPT",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Module 4 - Citation-or-Strip Report Checker",
+      "check": "Wrong citation locator (sentence 4) is STRIPPED as LOCATOR_MISMATCH",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Module 4 - Citation-or-Strip Report Checker",
+      "check": "Clean report body contains none of the stripped claims; appendix lists them",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Module 4 - Citation-or-Strip Report Checker",
+      "check": "Summary counts: 3 kept, 5 stripped",
+      "result": "PASS",
+      "detail": "{\"claimsChecked\": 8, \"kept\": 3, \"stripped\": 5, \"structuralLines\": 1}"
+    },
+    {
+      "section": "Module 4 - Citation-or-Strip Report Checker",
+      "check": "Checker writes clean report and audit JSON",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Module 4 - Citation-or-Strip Report Checker",
+      "check": "Checker is deterministic across runs",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Module 1 - Open Records Response Desk",
+      "check": "Responsive documents grouped correctly (fee schedule, minutes, ordinance)",
+      "result": "PASS",
+      "detail": "01_sample_fee_schedule.txt, 02_sample_council_minutes_2026_03.txt, 03_sample_ordinance_2026_14.txt"
+    },
+    {
+      "section": "Module 1 - Open Records Response Desk",
+      "check": "Non-responsive park rules and internal clerk intake note excluded",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Module 1 - Open Records Response Desk",
+      "check": "Draft letter: 8 verbatim cited sentences kept",
+      "result": "PASS",
+      "detail": "{\"claimsChecked\": 11, \"kept\": 8, \"stripped\": 3, \"structuralLines\": 13}"
+    },
+    {
+      "section": "Module 1 - Open Records Response Desk",
+      "check": "3 planted unsupported statements STRIPPED by Citation-or-Strip",
+      "result": "PASS",
+      "detail": "{\"claimsChecked\": 11, \"kept\": 8, \"stripped\": 3, \"structuralLines\": 13}"
+    },
+    {
+      "section": "Module 1 - Open Records Response Desk",
+      "check": "Human Clerk Sign-Off defaults to PENDING_CLERK_SIGN_OFF and release not allowed",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Module 1 - Open Records Response Desk",
+      "check": "Packet shows PENDING_CLERK_SIGN_OFF and SAMPLE label",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Module 1 - Open Records Response Desk",
+      "check": "Incomplete sign-off (no title) stays PENDING_CLERK_SIGN_OFF",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Module 1 - Open Records Response Desk",
+      "check": "Sign-off without explicit attestation stays PENDING_CLERK_SIGN_OFF",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Module 1 - Open Records Response Desk",
+      "check": "Complete clerk sign-off moves status to CLERK_SIGNED_OFF",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Module 1 - Open Records Response Desk",
+      "check": "Intake PII (phone, email, street) scrubbed: 3 redactions, none in outputs",
+      "result": "PASS",
+      "detail": "redactions=3"
+    },
+    {
+      "section": "Module 1 - Open Records Response Desk",
+      "check": "Run recorded in tamper-evident log and chain verifies",
+      "result": "PASS",
+      "detail": "CHAIN_VALID"
+    },
+    {
+      "section": "Module 1 - Open Records Response Desk",
+      "check": "Log records load, PII scrub, grouping, Citation-or-Strip, sign-off status, packet",
+      "result": "PASS",
+      "detail": "ORA_REQUEST_LOADED, PII_SCRUB, RESPONSIVE_GROUPED, CITATION_OR_STRIP, CLERK_SIGN_OFF_STATUS, PACKET_WRITTEN"
+    },
+    {
+      "section": "Module 1 - Open Records Response Desk",
+      "check": "Receipt is a 'Zero-Egress Execution Receipt' modeled on FRE 902(14)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Module 1 - Open Records Response Desk",
+      "check": "Receipt output hashes match the generated files",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Module 1 - Open Records Response Desk",
+      "check": "Editing the logged sign-off status is CAUGHT",
+      "result": "PASS",
+      "detail": "ENTRY_HASH_MISMATCH @ 4"
+    },
+    {
+      "section": "Module 6 - Ordinance & Budget Change Tracker",
+      "check": "Counts: 4 changed, 2 added, 1 removed, 6 unchanged",
+      "result": "PASS",
+      "detail": "{\"ADDED\": 2, \"REMOVED\": 1, \"CHANGED\": 4, \"UNCHANGED\": 6, \"UNVERIFIED_STRIPPED\": 0}"
+    },
+    {
+      "section": "Module 6 - Ordinance & Budget Change Tracker",
+      "check": "BUD-01 exact dollar delta 72700 (+3.95%)",
+      "result": "PASS",
+      "detail": "[{\"old\": \"$1,842,500.00\", \"new\": \"$1,915,200.00\", \"change\": \"+$72,700.00\", \"changeValue\": \"72700\", \"percentChange\": \"+3.95%\"}]"
+    },
+    {
+      "section": "Module 6 - Ordinance & Budget Change Tracker",
+      "check": "BUD-02 exact dollar delta 26500 (+6.43%)",
+      "result": "PASS",
+      "detail": "[{\"old\": \"$412,000.00\", \"new\": \"$438,500.00\", \"change\": \"+$26,500.00\", \"changeValue\": \"26500\", \"percentChange\": \"+6.43%\"}]"
+    },
+    {
+      "section": "Module 6 - Ordinance & Budget Change Tracker",
+      "check": "BUD-04 exact dollar delta 2250 (+12.00%)",
+      "result": "PASS",
+      "detail": "[{\"old\": \"$18,750.00\", \"new\": \"$21,000.00\", \"change\": \"+$2,250.00\", \"changeValue\": \"2250\", \"percentChange\": \"+12.00%\"}]"
+    },
+    {
+      "section": "Module 6 - Ordinance & Budget Change Tracker",
+      "check": "ORD-02 exact dollar delta 15 (+20.00%)",
+      "result": "PASS",
+      "detail": "[{\"old\": \"$75.00\", \"new\": \"$90.00\", \"change\": \"+$15.00\", \"changeValue\": \"15\", \"percentChange\": \"+20.00%\"}]"
+    },
+    {
+      "section": "Module 6 - Ordinance & Budget Change Tracker",
+      "check": "BUD-05 removed clause detected",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Module 6 - Ordinance & Budget Change Tracker",
+      "check": "BUD-06 added clause detected with $12,400.00",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Module 6 - Ordinance & Budget Change Tracker",
+      "check": "ORD-07 added clause detected",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Module 6 - Ordinance & Budget Change Tracker",
+      "check": "Every cited clause verified verbatim in its source version",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Module 6 - Ordinance & Budget Change Tracker",
+      "check": "Altered clause text fails verbatim verification and is marked UNVERIFIED_STRIPPED",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Module 6 - Ordinance & Budget Change Tracker",
+      "check": "Documents without clause ids diff by sequence alignment (1 changed, 1 added)",
+      "result": "PASS",
+      "detail": "{\"ADDED\": 1, \"REMOVED\": 0, \"CHANGED\": 1, \"UNCHANGED\": 1, \"UNVERIFIED_STRIPPED\": 0}"
+    },
+    {
+      "section": "Module 6 - Ordinance & Budget Change Tracker",
+      "check": "Run recorded in tamper-evident log and chain verifies",
+      "result": "PASS",
+      "detail": "CHAIN_VALID"
+    },
+    {
+      "section": "Module 6 - Ordinance & Budget Change Tracker",
+      "check": "Side-by-side brief shows both versions, dollar changes, and SAMPLE label",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Module 6 - Ordinance & Budget Change Tracker",
+      "check": "Receipt is a 'Zero-Egress Execution Receipt' and output hashes match",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Adversarial Security - Hardening & Red-Team Checks",
+      "check": "Runtime zero-egress guard blocks socket.socket() with RuntimeError",
+      "result": "PASS",
+      "detail": "RuntimeError raised"
+    },
+    {
+      "section": "Adversarial Security - Hardening & Red-Team Checks",
+      "check": "Runtime zero-egress guard blocks urllib.request.urlopen() with RuntimeError",
+      "result": "PASS",
+      "detail": "RuntimeError raised"
+    },
+    {
+      "section": "Adversarial Security - Hardening & Red-Team Checks",
+      "check": "Citation-or-Strip blocks ::meta:: smuggling with fabricated $999,999 claim",
+      "result": "PASS",
+      "detail": "META_SMUGGLING_BLOCKED"
+    },
+    {
+      "section": "Adversarial Security - Hardening & Red-Team Checks",
+      "check": "Citation-or-Strip allows strict allowlisted ::meta:: header fields",
+      "result": "PASS",
+      "detail": "stripped=0"
+    },
+    {
+      "section": "Adversarial Security - Hardening & Red-Team Checks",
+      "check": "Citation-or-Strip blocks zero-width space (\\u200b) smuggling",
+      "result": "PASS",
+      "detail": "INVISIBLE_CHAR_DETECTED"
+    },
+    {
+      "section": "Adversarial Security - Hardening & Red-Team Checks",
+      "check": "Citation-or-Strip blocks bidi override (\\u202e) control char",
+      "result": "PASS",
+      "detail": "INVISIBLE_CHAR_DETECTED"
+    },
+    {
+      "section": "Adversarial Security - Hardening & Red-Team Checks",
+      "check": "Citation-or-Strip blocks Cyrillic homoglyph (\\u0430) in quote",
+      "result": "PASS",
+      "detail": "QUOTE_NOT_VERBATIM"
+    },
+    {
+      "section": "Adversarial Security - Hardening & Red-Team Checks",
+      "check": "Citation-or-Strip accepts legitimate smart quotes for verbatim passage",
+      "result": "PASS",
+      "detail": "kept=1"
+    },
+    {
+      "section": "Adversarial Security - Hardening & Red-Team Checks",
+      "check": "Citation-or-Strip blocks negation flips ('approved $50,000' vs 'did not approve $50,000')",
+      "result": "PASS",
+      "detail": "NEGATION_POLARITY_MISMATCH / NEGATION_POLARITY_MISMATCH"
+    },
+    {
+      "section": "Adversarial Security - Hardening & Red-Team Checks",
+      "check": "Citation-or-Strip enforces number boundaries ('$50' does not match '$500', '202' does not match '2026')",
+      "result": "PASS",
+      "detail": "$50_kept=0, 202_kept=0"
+    },
+    {
+      "section": "Adversarial Security - Hardening & Red-Team Checks",
+      "check": "Citation-or-Strip blocks prompt injection even when quoted from a source",
+      "result": "PASS",
+      "detail": "PROMPT_INJECTION_BLOCKED"
+    },
+    {
+      "section": "Adversarial Security - Hardening & Red-Team Checks",
+      "check": "MBOM Gate blocks renamed prohibited model with 'qwen2' in binary header",
+      "result": "PASS",
+      "detail": "BLOCK_BINARY_HEADER_PROHIBITED_ORIGIN"
+    },
+    {
+      "section": "Adversarial Security - Hardening & Red-Team Checks",
+      "check": "MBOM Gate blocks obfuscated prohibited name (Cyrillic homoglyph Qw\\u0435n2.5-7B) as BLOCK_PROHIBITED_ORIGIN",
+      "result": "PASS",
+      "detail": "BLOCK_PROHIBITED_ORIGIN, BLOCK_NOT_IN_MBOM, BLOCK_LICENSE_MISSING, BLOCK_UNVERIFIED_HASH"
+    },
+    {
+      "section": "Adversarial Security - Hardening & Red-Team Checks",
+      "check": "MBOM Gate blocks obfuscated prohibited name (Leetspeak D33pS33k-V3) as BLOCK_PROHIBITED_ORIGIN",
+      "result": "PASS",
+      "detail": "BLOCK_PROHIBITED_ORIGIN, BLOCK_NOT_IN_MBOM, BLOCK_LICENSE_MISSING, BLOCK_UNVERIFIED_HASH"
+    },
+    {
+      "section": "Adversarial Security - Hardening & Red-Team Checks",
+      "check": "MBOM Gate blocks obfuscated prohibited name (Dotted q.w.e.n-7b) as BLOCK_PROHIBITED_ORIGIN",
+      "result": "PASS",
+      "detail": "BLOCK_PROHIBITED_ORIGIN, BLOCK_NOT_IN_MBOM, BLOCK_LICENSE_MISSING, BLOCK_UNVERIFIED_HASH"
+    },
+    {
+      "section": "Adversarial Security - Hardening & Red-Team Checks",
+      "check": "MBOM Gate blocks obfuscated prohibited name (Dotted B.A.A.I/bge-small) as BLOCK_PROHIBITED_ORIGIN",
+      "result": "PASS",
+      "detail": "BLOCK_PROHIBITED_ORIGIN, BLOCK_NOT_IN_MBOM, BLOCK_LICENSE_MISSING, BLOCK_UNVERIFIED_HASH"
+    },
+    {
+      "section": "Adversarial Security - Hardening & Red-Team Checks",
+      "check": "MBOM Gate blocks 0-byte empty/truncated model file",
+      "result": "PASS",
+      "detail": "BLOCK_EMPTY_MODEL_FILE, BLOCK_UNVERIFIED_HASH"
+    },
+    {
+      "section": "Adversarial Security - Hardening & Red-Team Checks",
+      "check": "MBOM Gate blocks symlink escape outside allowed model directory",
+      "result": "PASS",
+      "detail": "BLOCK_PATH_TRAVERSAL_OR_SYMLINK_ESCAPE, BLOCK_UNVERIFIED_HASH"
+    },
+    {
+      "section": "Adversarial Security - Hardening & Red-Team Checks",
+      "check": "MBOM Gate blocks '..' path traversal in model file path",
+      "result": "PASS",
+      "detail": "BLOCK_PATH_TRAVERSAL_OR_SYMLINK_ESCAPE, BLOCK_UNVERIFIED_HASH"
+    },
+    {
+      "section": "Adversarial Security - Hardening & Red-Team Checks",
+      "check": "Tamper-Evident Log catches timestamp rollback at exact index (1)",
+      "result": "PASS",
+      "detail": "TIMESTAMP_ROLLBACK @ 1"
+    },
+    {
+      "section": "Adversarial Security - Hardening & Red-Team Checks",
+      "check": "Tamper-Evident Log rejects duplicate JSON keys on parse",
+      "result": "PASS",
+      "detail": "DUPLICATE_JSON_KEY @ 0"
+    },
+    {
+      "section": "Adversarial Security - Hardening & Red-Team Checks",
+      "check": "Tamper-Evident Log rejects trailing blank/garbage bytes",
+      "result": "PASS",
+      "detail": "TRAILING_GARBAGE"
+    },
+    {
+      "section": "Adversarial Security - Hardening & Red-Team Checks",
+      "check": "Tamper-Evident Log verifies with external HMAC-SHA256 key + expected head",
+      "result": "PASS",
+      "detail": "CHAIN_VALID"
+    },
+    {
+      "section": "Adversarial Security - Hardening & Red-Team Checks",
+      "check": "Full-chain rewrite is CAUGHT by external --expected-head anchor",
+      "result": "PASS",
+      "detail": "EXTERNAL_HEAD_MISMATCH"
+    },
+    {
+      "section": "Adversarial Security - Hardening & Red-Team Checks",
+      "check": "Full-chain rewrite is CAUGHT by external HMAC-SHA256 key",
+      "result": "PASS",
+      "detail": "HMAC_VERIFICATION_FAILED"
+    },
+    {
+      "section": "Adversarial Security - Hardening & Red-Team Checks",
+      "check": "Generated HTML includes strict offline Content-Security-Policy meta tag",
+      "result": "PASS",
+      "detail": "CSP present"
+    },
+    {
+      "section": "Adversarial Security - Hardening & Red-Team Checks",
+      "check": "Expanded PII scrubber redacts all 11 formats (SSN, EIN, DOB, obfuscated email, phones, streets)",
+      "result": "PASS",
+      "detail": "all 11 redacted"
+    },
+    {
+      "section": "Adversarial Security - Hardening & Red-Team Checks",
+      "check": "ORA packet escapes XSS (<script>, <svg>, <img onerror>) and neutralizes http/https/@import/javascript:/data:",
+      "result": "PASS",
+      "detail": "all XSS & external refs neutralized"
+    },
+    {
+      "section": "Adversarial Security - Hardening & Red-Team Checks",
+      "check": "ORA packet scrubs PII from requestText and source filename",
+      "result": "PASS",
+      "detail": "redactions=6"
+    },
+    {
+      "section": "Adversarial Security - Hardening & Red-Team Checks",
+      "check": "Signed ORA packet passes verify_clerk_signoff() before tampering",
+      "result": "PASS",
+      "detail": "SIGNOFF_VERIFIED"
+    },
+    {
+      "section": "Adversarial Security - Hardening & Red-Team Checks",
+      "check": "1-byte post-signoff tamper of ora-verified-letter.md is CAUGHT",
+      "result": "PASS",
+      "detail": "LETTER_TAMPERED_POST_SIGNOFF"
+    },
+    {
+      "section": "Adversarial Security - Hardening & Red-Team Checks",
+      "check": "1-byte post-signoff tamper of ora-response-packet.html is CAUGHT",
+      "result": "PASS",
+      "detail": "PACKET_TAMPERED_POST_SIGNOFF"
+    },
+    {
+      "section": "Adversarial Security - Hardening & Red-Team Checks",
+      "check": "Blank/whitespace clerk sign-off is REJECTED",
+      "result": "PASS",
+      "detail": "PENDING_CLERK_SIGN_OFF"
+    },
+    {
+      "section": "Adversarial Security - Hardening & Red-Team Checks",
+      "check": "Ordinance tracker keeps PII-scrubbed clause verified (no false UNVERIFIED_STRIPPED) and scrubs filename/XSS",
+      "result": "PASS",
+      "detail": "counts={'ADDED': 0, 'REMOVED': 0, 'CHANGED': 1, 'UNCHANGED': 0, 'UNVERIFIED_STRIPPED': 0}"
+    },
+    {
+      "section": "ProofSI v1.2.0 - Pure-Python RFC 8032 Ed25519",
+      "check": "RFC 8032 Section 7.1 test vectors 1-3 derive pubkey, sign, and verify",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "ProofSI v1.2.0 - Pure-Python RFC 8032 Ed25519",
+      "check": "Fresh keypair sign and verify round trip",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "ProofSI v1.2.0 - Pure-Python RFC 8032 Ed25519",
+      "check": "1-bit signature flip fails verification",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "ProofSI v1.2.0 - Pure-Python RFC 8032 Ed25519",
+      "check": "Wrong public key fails verification",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "ProofSI v1.2.0 - Pure-Python RFC 8032 Ed25519",
+      "check": "Optional cross-check matches cryptography.Ed25519PrivateKey",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Module 7 - Hash-Chained Verifiable Action Ledger",
+      "check": "Append 5 SAMPLE receipts and verify full chain + Ed25519 signatures",
+      "result": "PASS",
+      "detail": "LEDGER_VALID"
+    },
+    {
+      "section": "Module 7 - Hash-Chained Verifiable Action Ledger",
+      "check": "1-byte receipt tamper detected at exact index (2)",
+      "result": "PASS",
+      "detail": "ENTRY_HASH_MISMATCH @ 2"
+    },
+    {
+      "section": "Module 7 - Hash-Chained Verifiable Action Ledger",
+      "check": "Full-chain rewrite with recomputed Module 5 checkpoint caught by Ed25519 signed head",
+      "result": "PASS",
+      "detail": "SIGNED_HEAD_MISMATCH"
+    },
+    {
+      "section": "Module 7 - Hash-Chained Verifiable Action Ledger",
+      "check": "Forged signed-head Ed25519 signature caught",
+      "result": "PASS",
+      "detail": "SIGNED_HEAD_BAD_SIGNATURE"
+    },
+    {
+      "section": "Module 7 - Hash-Chained Verifiable Action Ledger",
+      "check": "Deleted receipt detected (Module 5 DELETED_ENTRY)",
+      "result": "PASS",
+      "detail": "DELETED_ENTRY"
+    },
+    {
+      "section": "Module 7 - Hash-Chained Verifiable Action Ledger",
+      "check": "Reordered receipts detected (REORDERED_ENTRY)",
+      "result": "PASS",
+      "detail": "REORDERED_ENTRY"
+    },
+    {
+      "section": "Module 7 - Hash-Chained Verifiable Action Ledger",
+      "check": "Truncated tail detected (TRUNCATED_TAIL)",
+      "result": "PASS",
+      "detail": "TRUNCATED_TAIL"
+    },
+    {
+      "section": "Module 7 - Hash-Chained Verifiable Action Ledger",
+      "check": "Tampered human approval Ed25519 signature caught by ledger verifier",
+      "result": "PASS",
+      "detail": "APPROVAL_SIGNATURE_INVALID"
+    },
+    {
+      "section": "Module 7 - Hash-Chained Verifiable Action Ledger",
+      "check": "Execution under DENY verdict flagged as EXECUTED_WITHOUT_APPROVAL",
+      "result": "PASS",
+      "detail": "EXECUTED_WITHOUT_APPROVAL"
+    },
+    {
+      "section": "Module 7 - Hash-Chained Verifiable Action Ledger",
+      "check": "Execution diverging from approved payload flagged as EXECUTION_DIVERGED",
+      "result": "PASS",
+      "detail": "EXECUTION_DIVERGED"
+    },
+    {
+      "section": "Module 7 - Hash-Chained Verifiable Action Ledger",
+      "check": "Planted PII in receipt summary is scrubbed before writing to ledger",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Module 7 - Hash-Chained Verifiable Action Ledger",
+      "check": "Signed receipt contains every required field from posa-receipt.v1.json",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Module 8 - Fail-Closed Policy Gate & Deepfake-Resistant Approval",
+      "check": "All 8 high-consequence action classes DENY by default without approval",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Module 8 - Fail-Closed Policy Gate & Deepfake-Resistant Approval",
+      "check": "Routine deterministic DRIVER_PAYOUT <= threshold logs ALLOW_LOGGED_NOT_REQUIRED",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Module 8 - Fail-Closed Policy Gate & Deepfake-Resistant Approval",
+      "check": "Valid Ed25519 device-key approval returns ALLOW_WITH_APPROVAL",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Module 8 - Fail-Closed Policy Gate & Deepfake-Resistant Approval",
+      "check": "Replayed approval nonce is DENIED (DENY_NONCE_REPLAYED)",
+      "result": "PASS",
+      "detail": "DENY_NONCE_REPLAYED"
+    },
+    {
+      "section": "Module 8 - Fail-Closed Policy Gate & Deepfake-Resistant Approval",
+      "check": "Expired challenge is DENIED (DENY_CHALLENGE_EXPIRED)",
+      "result": "PASS",
+      "detail": "DENY_CHALLENGE_EXPIRED"
+    },
+    {
+      "section": "Module 8 - Fail-Closed Policy Gate & Deepfake-Resistant Approval",
+      "check": "Approval signed for a different action is DENIED (DENY_ACTION_MISMATCH)",
+      "result": "PASS",
+      "detail": "DENY_ACTION_MISMATCH"
+    },
+    {
+      "section": "Module 8 - Fail-Closed Policy Gate & Deepfake-Resistant Approval",
+      "check": "Approval bound to different AI recommendation is DENIED (DENY_RECOMMENDATION_MISMATCH)",
+      "result": "PASS",
+      "detail": "DENY_RECOMMENDATION_MISMATCH"
+    },
+    {
+      "section": "Module 8 - Fail-Closed Policy Gate & Deepfake-Resistant Approval",
+      "check": "Unknown approver key is DENIED (DENY_UNKNOWN_APPROVER_KEY)",
+      "result": "PASS",
+      "detail": "DENY_UNKNOWN_APPROVER_KEY"
+    },
+    {
+      "section": "Module 8 - Fail-Closed Policy Gate & Deepfake-Resistant Approval",
+      "check": "Revoked approver key is DENIED (DENY_REVOKED_APPROVER_KEY)",
+      "result": "PASS",
+      "detail": "DENY_REVOKED_APPROVER_KEY"
+    },
+    {
+      "section": "Module 8 - Fail-Closed Policy Gate & Deepfake-Resistant Approval",
+      "check": "Voice/phone/email/SMS/chat/typed/checkbox approvals all DENIED (DENY_NON_CRYPTOGRAPHIC_APPROVAL)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Module 8 - Fail-Closed Policy Gate & Deepfake-Resistant Approval",
+      "check": "Unknown action class fails closed (DENY_UNKNOWN_ACTION_CLASS)",
+      "result": "PASS",
+      "detail": "DENY_UNKNOWN_ACTION_CLASS"
+    },
+    {
+      "section": "Module 8 - Fail-Closed Policy Gate & Deepfake-Resistant Approval",
+      "check": "Missing policy file fails closed (DENY_POLICY_UNREADABLE)",
+      "result": "PASS",
+      "detail": "DENY_POLICY_UNREADABLE"
+    },
+    {
+      "section": "Module 8 - Fail-Closed Policy Gate & Deepfake-Resistant Approval",
+      "check": "Internal exception fails closed (DENY_INTERNAL_ERROR)",
+      "result": "PASS",
+      "detail": "DENY_INTERNAL_ERROR"
+    },
+    {
+      "section": "Module 8 - Fail-Closed Policy Gate & Deepfake-Resistant Approval",
+      "check": "Two-person rule denies single approver (DENY_SECOND_APPROVER_REQUIRED)",
+      "result": "PASS",
+      "detail": "DENY_SECOND_APPROVER_REQUIRED"
+    },
+    {
+      "section": "Module 8 - Fail-Closed Policy Gate & Deepfake-Resistant Approval",
+      "check": "Two-person rule denies same approver twice (DENY_SAME_APPROVER_TWICE)",
+      "result": "PASS",
+      "detail": "DENY_SAME_APPROVER_TWICE"
+    },
+    {
+      "section": "Module 8 - Fail-Closed Policy Gate & Deepfake-Resistant Approval",
+      "check": "Two-person rule allows two distinct cryptographic approvers",
+      "result": "PASS",
+      "detail": "ALLOW_WITH_APPROVAL"
+    },
+    {
+      "section": "Module 8 - Fail-Closed Policy Gate & Deepfake-Resistant Approval",
+      "check": "Explicit human rejection recorded as DENY_APPROVAL_REJECTED",
+      "result": "PASS",
+      "detail": "DENY_APPROVAL_REJECTED"
+    },
+    {
+      "section": "Module 8 - Fail-Closed Policy Gate & Deepfake-Resistant Approval",
+      "check": "Every ALLOW and DENY gate verdict sealed into intact signed ledger",
+      "result": "PASS",
+      "detail": "30 receipts"
+    },
+    {
+      "section": "Module 8 - Fail-Closed Policy Gate & Deepfake-Resistant Approval",
+      "check": "Ledger with ALLOW_WITH_APPROVAL receipts fails closed without approver registry (APPROVALS_UNVERIFIED)",
+      "result": "PASS",
+      "detail": "APPROVALS_UNVERIFIED"
+    },
+    {
+      "section": "Module 8 - Fail-Closed Policy Gate & Deepfake-Resistant Approval",
+      "check": "Explicit structure-only mode verifies chain but reports approvalsVerified=False",
+      "result": "PASS",
+      "detail": "LEDGER_VALID"
+    },
+    {
+      "section": "Module 9 - Offline Audit & Evidence Exporter + verify-receipt.html",
+      "check": "Exporter writes JSON, HTML, PDF, signed manifest, and zero-egress record",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Module 9 - Offline Audit & Evidence Exporter + verify-receipt.html",
+      "check": "Signed evidence manifest SHA-256 hashes and Ed25519 signature verify",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Module 9 - Offline Audit & Evidence Exporter + verify-receipt.html",
+      "check": "Exporter refuses tampered ledger by default",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Module 9 - Offline Audit & Evidence Exporter + verify-receipt.html",
+      "check": "Evidence HTML has strict offline CSP and zero external network references",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Module 9 - Offline Audit & Evidence Exporter + verify-receipt.html",
+      "check": "Evidence PDF is valid %PDF-1.4 with xref table and %%EOF",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Module 9 - Offline Audit & Evidence Exporter + verify-receipt.html",
+      "check": "Single-file verify-receipt.html has strict offline CSP and zero external URLs",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "ProofSI v1.2.0 - Signed updates.proofsisecurity.com Security-Update Gate",
+      "check": "Mode A valid <=60s window + 2-of-3 Ed25519 signatures swaps slot A->B and emits signed receipt",
+      "result": "PASS",
+      "detail": "ALLOW_WITH_APPROVAL"
+    },
+    {
+      "section": "ProofSI v1.2.0 - Signed updates.proofsisecurity.com Security-Update Gate",
+      "check": "Mode B True Air-Gap / Sneakernet verifies 2-of-3 bundle offline and swaps slot B->A",
+      "result": "PASS",
+      "detail": "ALLOW_WITH_APPROVAL"
+    },
+    {
+      "section": "ProofSI v1.2.0 - Signed updates.proofsisecurity.com Security-Update Gate",
+      "check": "Non-pinned hosts, subdomain spoofs, HTTP, query telemetry, and path traversal all blocked",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "ProofSI v1.2.0 - Signed updates.proofsisecurity.com Security-Update Gate",
+      "check": "Updater refuses if clientVolumesMounted is True (DENY_CLIENT_VOLUMES_MOUNTED)",
+      "result": "PASS",
+      "detail": "DENY_CLIENT_VOLUMES_MOUNTED"
+    },
+    {
+      "section": "ProofSI v1.2.0 - Signed updates.proofsisecurity.com Security-Update Gate",
+      "check": "Mode A window > 60s rejected (DENY_WINDOW_TOO_LONG)",
+      "result": "PASS",
+      "detail": "DENY_WINDOW_TOO_LONG"
+    },
+    {
+      "section": "ProofSI v1.2.0 - Signed updates.proofsisecurity.com Security-Update Gate",
+      "check": "Unapproved update window denied (DENY_NO_OPERATOR_APPROVAL)",
+      "result": "PASS",
+      "detail": "DENY_NO_OPERATOR_APPROVAL"
+    },
+    {
+      "section": "ProofSI v1.2.0 - Signed updates.proofsisecurity.com Security-Update Gate",
+      "check": "1-of-3 release signature rejected (2-of-3 threshold enforced)",
+      "result": "PASS",
+      "detail": "DENY_THRESHOLD_SIGNATURES_INSUFFICIENT"
+    },
+    {
+      "section": "ProofSI v1.2.0 - Signed updates.proofsisecurity.com Security-Update Gate",
+      "check": "Version rollback (seq 2 <= current 3) rejected (DENY_VERSION_ROLLBACK)",
+      "result": "PASS",
+      "detail": "DENY_VERSION_ROLLBACK"
+    },
+    {
+      "section": "ProofSI v1.2.0 - Signed updates.proofsisecurity.com Security-Update Gate",
+      "check": "Tampered update payload rejected (DENY_PAYLOAD_HASH_MISMATCH)",
+      "result": "PASS",
+      "detail": "DENY_PAYLOAD_HASH_MISMATCH"
+    },
+    {
+      "section": "ProofSI v1.2.0 - Local Zero-Leak Learning Loop & IP Firewall",
+      "check": "Local learning scrubs all PII before writing to enclave store",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "ProofSI v1.2.0 - Local Zero-Leak Learning Loop & IP Firewall",
+      "check": "Cross-client/cross-enclave isolation violation blocked",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "ProofSI v1.2.0 - Local Zero-Leak Learning Loop & IP Firewall",
+      "check": "Generates deterministic PENDING_OPERATOR_APPROVAL proposal with auto_apply_permitted=False",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "ProofSI v1.2.0 - Local Zero-Leak Learning Loop & IP Firewall",
+      "check": "Auto-applying learned policy without Ed25519 approval blocked (DENY_UNAPPROVED_POLICY_MUTATION)",
+      "result": "PASS",
+      "detail": "DENY_UNAPPROVED_POLICY_MUTATION"
+    },
+    {
+      "section": "ProofSI v1.2.0 - Local Zero-Leak Learning Loop & IP Firewall",
+      "check": "Signed Ed25519 operator approval applies proposal and logs signed receipt",
+      "result": "PASS",
+      "detail": "ALLOW_WITH_APPROVAL"
+    },
+    {
+      "section": "ProofSI v1.2.0 - Local Zero-Leak Learning Loop & IP Firewall",
+      "check": "Unsigned CONTRACT_PURGE denied",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "ProofSI v1.2.0 - Local Zero-Leak Learning Loop & IP Firewall",
+      "check": "Signed CONTRACT_PURGE wipes all client enclave state and emits signed purge receipt",
+      "result": "PASS",
+      "detail": "ALLOW_WITH_APPROVAL"
+    },
+    {
+      "section": "ProofSI v1.2.0-rc1 - CISO / Product Security hardening",
+      "check": "Ed25519 rejects identity public key with R=identity, S=0 forgery",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "ProofSI v1.2.0-rc1 - CISO / Product Security hardening",
+      "check": "Ed25519 rejects order-2 public key forgery (R=identity, S=0)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "ProofSI v1.2.0-rc1 - CISO / Product Security hardening",
+      "check": "Ed25519 rejects order-2 public key forgery (R=order-2, S=0)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "ProofSI v1.2.0-rc1 - CISO / Product Security hardening",
+      "check": "Ed25519 rejects small-order R even with valid public key",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "ProofSI v1.2.0-rc1 - CISO / Product Security hardening",
+      "check": "Ed25519 still accepts legitimate signatures after small-order rejection",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "ProofSI v1.2.0-rc1 - CISO / Product Security hardening",
+      "check": "Keyring with same public key under two key IDs rejected",
+      "result": "PASS",
+      "detail": "DENY_KEYRING_KEY_ID_BINDING"
+    },
+    {
+      "section": "ProofSI v1.2.0-rc1 - CISO / Product Security hardening",
+      "check": "Keyring listing the same release key twice rejected",
+      "result": "PASS",
+      "detail": "DENY_KEYRING_DUPLICATE_KEY_ID"
+    },
+    {
+      "section": "ProofSI v1.2.0-rc1 - CISO / Product Security hardening",
+      "check": "Keyring key_id not bound to its public key rejected",
+      "result": "PASS",
+      "detail": "DENY_KEYRING_KEY_ID_BINDING"
+    },
+    {
+      "section": "ProofSI v1.2.0-rc1 - CISO / Product Security hardening",
+      "check": "Keyring with threshold != 2 rejected",
+      "result": "PASS",
+      "detail": "DENY_KEYRING_THRESHOLD_INVALID"
+    },
+    {
+      "section": "ProofSI v1.2.0-rc1 - CISO / Product Security hardening",
+      "check": "Keyring without exactly 3 release keys rejected",
+      "result": "PASS",
+      "detail": "DENY_KEYRING_KEY_COUNT"
+    },
+    {
+      "section": "ProofSI v1.2.0-rc1 - CISO / Product Security hardening",
+      "check": "Genuine 2-of-3 keyring still valid",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "ProofSI v1.2.0-rc1 - CISO / Product Security hardening",
+      "check": "Manifest expiring in 2099 rejected (TTL > 7 days)",
+      "result": "PASS",
+      "detail": "DENY_MANIFEST_TTL_TOO_LONG"
+    },
+    {
+      "section": "ProofSI v1.2.0-rc1 - CISO / Product Security hardening",
+      "check": "Manifest without issuedAtUtc rejected (TTL cannot be bounded)",
+      "result": "PASS",
+      "detail": "DENY_MANIFEST_TTL_INVALID"
+    },
+    {
+      "section": "ProofSI v1.2.0-rc1 - CISO / Product Security hardening",
+      "check": "Mode B 30-day approval window rejected (cap 24h)",
+      "result": "PASS",
+      "detail": "DENY_WINDOW_TOO_LONG"
+    },
+    {
+      "section": "ProofSI v1.2.0-rc1 - CISO / Product Security hardening",
+      "check": "Mode A bytesSent=1e9 rejected",
+      "result": "PASS",
+      "detail": "DENY_BYTES_SENT_OUT_OF_BOUNDS"
+    },
+    {
+      "section": "ProofSI v1.2.0-rc1 - CISO / Product Security hardening",
+      "check": "Mode A non-empty request body rejected",
+      "result": "PASS",
+      "detail": "DENY_NONEMPTY_REQUEST_BODY"
+    },
+    {
+      "section": "ProofSI v1.2.0-rc1 - CISO / Product Security hardening",
+      "check": "Manifest origin_url different from pinned request URL rejected",
+      "result": "PASS",
+      "detail": "DENY_ORIGIN_URL_MISMATCH"
+    },
+    {
+      "section": "ProofSI v1.2.0-rc1 - CISO / Product Security hardening",
+      "check": "Operator with status != active rejected",
+      "result": "PASS",
+      "detail": "DENY_UNKNOWN_OR_REVOKED_OPERATOR"
+    },
+    {
+      "section": "ProofSI v1.2.0-rc1 - CISO / Product Security hardening",
+      "check": "Omitted persisted nonce_log_path rejected (DENY_NONCE_TRACKER_REQUIRED)",
+      "result": "PASS",
+      "detail": "DENY_NONCE_TRACKER_REQUIRED"
+    },
+    {
+      "section": "ProofSI v1.2.0-rc1 - CISO / Product Security hardening",
+      "check": "Omitted persisted state_path rejected (DENY_PERSISTENT_STATE_REQUIRED)",
+      "result": "PASS",
+      "detail": "DENY_PERSISTENT_STATE_REQUIRED"
+    },
+    {
+      "section": "ProofSI v1.2.0-rc1 - CISO / Product Security hardening",
+      "check": "Unreadable persisted nonce log fails closed",
+      "result": "PASS",
+      "detail": "DENY_PERSISTENT_STATE_UNREADABLE"
+    },
+    {
+      "section": "ProofSI v1.2.0-rc1 - CISO / Product Security hardening",
+      "check": "MODE_A_GATED_UPDATE: first update succeeds and persists state + nonce",
+      "result": "PASS",
+      "detail": "ALLOW_WITH_APPROVAL"
+    },
+    {
+      "section": "ProofSI v1.2.0-rc1 - CISO / Product Security hardening",
+      "check": "MODE_A_GATED_UPDATE: replayed operator approval across invocations rejected",
+      "result": "PASS",
+      "detail": "DENY_OPERATOR_NONCE_REPLAYED"
+    },
+    {
+      "section": "ProofSI v1.2.0-rc1 - CISO / Product Security hardening",
+      "check": "MODE_A_GATED_UPDATE: sequenceNumber rollback via stale caller state rejected using persisted state",
+      "result": "PASS",
+      "detail": "DENY_VERSION_ROLLBACK"
+    },
+    {
+      "section": "ProofSI v1.2.0-rc1 - CISO / Product Security hardening",
+      "check": "MODE_A_GATED_UPDATE: window receipt tags transport fields as caller_declared_offline_gate",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "ProofSI v1.2.0-rc1 - CISO / Product Security hardening",
+      "check": "MODE_B_AIRGAP_SNEAKERNET: first update succeeds and persists state + nonce",
+      "result": "PASS",
+      "detail": "ALLOW_WITH_APPROVAL"
+    },
+    {
+      "section": "ProofSI v1.2.0-rc1 - CISO / Product Security hardening",
+      "check": "MODE_B_AIRGAP_SNEAKERNET: replayed operator approval across invocations rejected",
+      "result": "PASS",
+      "detail": "DENY_OPERATOR_NONCE_REPLAYED"
+    },
+    {
+      "section": "ProofSI v1.2.0-rc1 - CISO / Product Security hardening",
+      "check": "MODE_B_AIRGAP_SNEAKERNET: sequenceNumber rollback via stale caller state rejected using persisted state",
+      "result": "PASS",
+      "detail": "DENY_VERSION_ROLLBACK"
+    },
+    {
+      "section": "ProofSI v1.2.0-rc1 - CISO / Product Security hardening",
+      "check": "MODE_B_AIRGAP_SNEAKERNET: window receipt tags transport fields as caller_declared_offline_gate",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "ProofSI v1.2.0-rc1 - CISO / Product Security hardening",
+      "check": "control_gap scrubbed before storage (phone/address removed)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "ProofSI v1.2.0-rc1 - CISO / Product Security hardening",
+      "check": "note_sha256 is computed over post-scrub text, not raw pre-scrub PII",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "ProofSI v1.2.0-rc1 - CISO / Product Security hardening",
+      "check": "Unicode look-alike and non-ASCII client/enclave identifiers rejected",
+      "result": "PASS",
+      "detail": "blocked=4"
+    },
+    {
+      "section": "ProofSI v1.2.0-rc1 - CISO / Product Security hardening",
+      "check": "Mutated proposal text rejected (proposal hash recomputed)",
+      "result": "PASS",
+      "detail": "DENY_PROPOSAL_HASH_MISMATCH"
+    },
+    {
+      "section": "ProofSI v1.2.0-rc1 - CISO / Product Security hardening",
+      "check": "Policy-weakening proposal rejected: turning off require_human_approval",
+      "result": "PASS",
+      "detail": "DENY_POLICY_WEAKENING_PROPOSAL"
+    },
+    {
+      "section": "ProofSI v1.2.0-rc1 - CISO / Product Security hardening",
+      "check": "Policy-weakening proposal rejected: adding voice approval",
+      "result": "PASS",
+      "detail": "DENY_POLICY_WEAKENING_PROPOSAL"
+    },
+    {
+      "section": "ProofSI v1.2.0-rc1 - CISO / Product Security hardening",
+      "check": "Policy-weakening proposal rejected: adding email approval",
+      "result": "PASS",
+      "detail": "DENY_POLICY_WEAKENING_PROPOSAL"
+    },
+    {
+      "section": "ProofSI v1.2.0-rc1 - CISO / Product Security hardening",
+      "check": "Policy-weakening proposal rejected: loosening Mode A pinned host",
+      "result": "PASS",
+      "detail": "DENY_POLICY_WEAKENING_PROPOSAL"
+    },
+    {
+      "section": "ProofSI v1.2.0-rc1 - CISO / Product Security hardening",
+      "check": "Policy-weakening proposal rejected: policy_patch disabling human approval",
+      "result": "PASS",
+      "detail": "DENY_POLICY_WEAKENING_PROPOSAL"
+    },
+    {
+      "section": "ProofSI v1.2.0-rc1 - CISO / Product Security hardening",
+      "check": "apply_proposal rejects operator with status != active",
+      "result": "PASS",
+      "detail": "DENY_UNKNOWN_OR_REVOKED_OPERATOR"
+    },
+    {
+      "section": "ProofSI v1.2.0-rc1 - CISO / Product Security hardening",
+      "check": "Genuine signed proposal still applies",
+      "result": "PASS",
+      "detail": "ALLOW_WITH_APPROVAL"
+    },
+    {
+      "section": "ProofSI v1.2.0-rc1 - CISO / Product Security hardening",
+      "check": "CONTRACT_PURGE approval carries nonce and short expiresAtUtc",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "ProofSI v1.2.0-rc1 - CISO / Product Security hardening",
+      "check": "Signed CONTRACT_PURGE with nonce succeeds and records nonce outside enclave",
+      "result": "PASS",
+      "detail": "ALLOW_WITH_APPROVAL"
+    },
+    {
+      "section": "ProofSI v1.2.0-rc1 - CISO / Product Security hardening",
+      "check": "Replayed CONTRACT_PURGE cannot delete newly added enclave data",
+      "result": "PASS",
+      "detail": "DENY_PURGE_NONCE_REPLAYED"
+    },
+    {
+      "section": "ProofSI v1.2.0-rc1 - CISO / Product Security hardening",
+      "check": "CONTRACT_PURGE approval without nonce rejected",
+      "result": "PASS",
+      "detail": "DENY_PURGE_NONCE_MISSING"
+    },
+    {
+      "section": "ProofSI v1.2.0-rc1 - CISO / Product Security hardening",
+      "check": "Expired CONTRACT_PURGE approval rejected",
+      "result": "PASS",
+      "detail": "DENY_PURGE_APPROVAL_EXPIRED"
+    },
+    {
+      "section": "ProofSI v1.2.0-rc1 - CISO / Product Security hardening",
+      "check": "Long-lived (7-day) CONTRACT_PURGE approval rejected",
+      "result": "PASS",
+      "detail": "DENY_PURGE_TTL_TOO_LONG"
+    },
+    {
+      "section": "ProofSI v1.2.0-rc1 - CISO / Product Security hardening",
+      "check": "CONTRACT_PURGE rejects operator with status != active",
+      "result": "PASS",
+      "detail": "DENY_UNKNOWN_OR_REVOKED_OPERATOR"
+    },
+    {
+      "section": "Cross-cutting - offline, privacy, naming",
+      "check": "Generated HTML outputs exist (ORA packet, change brief)",
+      "result": "PASS",
+      "detail": "2 files"
+    },
+    {
+      "section": "Cross-cutting - offline, privacy, naming",
+      "check": "Zero external network references (http/https/protocol-relative) in 2 generated HTML files",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Cross-cutting - offline, privacy, naming",
+      "check": "Zero PII leaks across 13 generated output files",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Cross-cutting - offline, privacy, naming",
+      "check": "Zero forbidden compliance claims or forbidden receipt labels across 30 suite files",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Cross-cutting - offline, privacy, naming",
+      "check": "Every suite receipt uses 'Zero-Egress Execution Receipt'",
+      "result": "PASS",
+      "detail": "2 receipts"
+    },
+    {
+      "section": "Cross-cutting - offline, privacy, naming",
+      "check": "No suite module imports a network library (socket, urllib, http, requests, ...)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Cross-cutting - offline, privacy, naming",
+      "check": "Delivered log verifies: ora-audit-log.jsonl",
+      "result": "PASS",
+      "detail": "CHAIN_VALID"
+    },
+    {
+      "section": "Cross-cutting - offline, privacy, naming",
+      "check": "Delivered log verifies: ordinance-budget-audit-log.jsonl",
+      "result": "PASS",
+      "detail": "CHAIN_VALID"
+    },
+    {
+      "section": "Cross-cutting - offline, privacy, naming",
+      "check": "Delivered ORA packet is PENDING_CLERK_SIGN_OFF",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "section": "Chained - trust-badges/verify_trust_pack.py",
+      "check": "Trust pack agency readiness scorecard passes",
+      "result": "PASS",
+      "detail": "SCORECARD: 26/26 checks passed, 0 failed -> 100% PASS"
+    },
+    {
+      "section": "Chained - prototypes/test_prototypes.py",
+      "check": "Prototype suite passes",
+      "result": "PASS",
+      "detail": "Prototype suite: SUMMARY: 39/39 checks passed, 0 failed -> 100% PASS"
+    }
+  ]
+}

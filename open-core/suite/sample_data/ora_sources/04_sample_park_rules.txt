@@ -1,0 +1,6 @@
+SAMPLE PUBLIC-DATA FIXTURE - FICTIONAL
+Town of Cedar Creek, Oklahoma (Sample) - Town Park Rules
+This document is a fictional sample written for an offline test. It is not a real record of any Oklahoma town.
+
+The sample town park is open from sunrise to 10:00 p.m. each day.
+Glass containers are not allowed in the sample town park.

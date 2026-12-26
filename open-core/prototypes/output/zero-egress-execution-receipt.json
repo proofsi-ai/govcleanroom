@@ -1,0 +1,53 @@
+{
+  "receipt_type": "Zero-Egress Execution Receipt",
+  "modeled_on": "FRE 902(14) - certified data copied from an electronic device, storage medium, or file, authenticated by a process of digital identification (hash)",
+  "statement": "Records the SHA-256 hashes of the input and the generated dossier for this offline run so a reviewer can confirm the dossier is an unaltered copy of the generated output. It is a hash record, not a government certification or accreditation.",
+  "tool": {
+    "name": "build_click_to_verify_dossier.py",
+    "version": "1.0.0",
+    "sha256": "7561e9df290319908bbe2e7baecb91b3783205f48d2f5aa733183239f28b8d24",
+    "python": "3.13.5"
+  },
+  "generated_at_local": "2026-12-26T16:14:04-06:00",
+  "generated_at_utc": "2026-12-26T22:14:04+00:00",
+  "hash_algorithm": "SHA-256",
+  "input": {
+    "file": "sample_ok_town_ordinance_budget.txt",
+    "bytes": 1695,
+    "sha256": "26caa492add40fe64bac315fc0898f344d9fe5628943442dd3d49d7ab96e186d",
+    "label": "Fictional sample public-data fixture"
+  },
+  "output": {
+    "file": "click-to-verify-dossier.html",
+    "bytes": 16689,
+    "sha256": "63d79f2ba9e67d05eff54fb0dfc511d6138ebbe30a19c87702c44f6efd41b664"
+  },
+  "citation_or_strip": {
+    "candidates": 9,
+    "kept": [
+      "C-01",
+      "C-02",
+      "C-03",
+      "C-04",
+      "C-05",
+      "C-08",
+      "C-09"
+    ],
+    "stripped": [
+      {
+        "id": "C-06",
+        "reason": "Quote not found verbatim in the source document."
+      },
+      {
+        "id": "C-07",
+        "reason": "Claim states figure(s) not present in the cited sentence: 150."
+      }
+    ]
+  },
+  "egress": {
+    "status": "not_recorded",
+    "label": "OS egress measurement not recorded for this run",
+    "detail": "No OS-level egress report was supplied. Run gov-tech/scripts/verify-zero-egress.ps1 and a pktmon capture on the GovCleanRoom workstation, then rebuild with --egress-report."
+  },
+  "network_calls_by_tool": 0
+}

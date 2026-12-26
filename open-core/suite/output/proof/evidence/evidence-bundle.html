@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'none'; connect-src 'none'; script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><title>ProofSI Offline Audit &amp; Evidence Bundle</title><style>
+:root{--ink:#1d1d1f;--muted:#6e6e73;--line:#e5e5ea;--bg:#f5f5f7;--card:#fff;--ok:#1f7a3a;--bad:#b3261e;--warn:#8a5a00;--accent:#0b3d91}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+main{max-width:1080px;margin:0 auto;padding:28px 20px 60px}h1{font-size:26px;margin:0 0 6px}h2{font-size:19px;margin:28px 0 10px}
+.banner{background:#fff4d6;border:1px solid #f0d58a;border-radius:12px;padding:10px 14px;font-weight:600;margin:14px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0}
+.muted{color:var(--muted)}.pill{display:inline-block;border-radius:999px;padding:3px 10px;font-weight:700;font-size:13px}
+.ok{background:#e3f4e8;color:var(--ok)}.bad{background:#fbe4e2;color:var(--bad)}.warn{background:#fff1d6;color:var(--warn)}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:14px}th{background:#fafafa}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;word-break:break-all}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:760px){.cols{grid-template-columns:1fr}}
+.added{background:#e3f4e8}.removed{background:#fbe4e2}.changed{background:#fff6e0}
+blockquote{margin:6px 0;padding:6px 12px;border-left:3px solid var(--accent);background:#f7f9fd}
+</style></head><body><main>
+<h1>ProofSI Offline Audit &amp; Evidence Bundle</h1>
+<div class="muted">ProofSI &middot; 3171 S 129th E Ave, Ste A #5354, Tulsa, OK 74134 &middot; hello@proofsisecurity.com</div>
+<div class="banner">Offline evidence bundle generated with Python stdlib only and zero network egress. Evidence is mapped to listed controls; this is not a certification, audit opinion, or authorization.</div>
+<div class="card"><span class="pill ok">LEDGER VERIFIED</span> &nbsp; <strong>Audience:</strong> govcon &middot; <strong>Receipts:</strong> 3 &middot; <strong>Head SHA-256:</strong> <code>606539ccd2e7ce7246edb17233e7c44315e02f955a2b22c1f2fad74094af14e1</code><br><span class="muted">3 receipts verified; Module 5 hash chain, Ed25519 receipt signatures, signed checkpoint, and execution bindings agree.</span></div>
+<div class="card"><strong>Don't trust us, check it (offline verification command):</strong><br><code>python3 proof_ledger.py verify --ledger proof-ledger.jsonl --ledger-pubkey ledger-public.json --approver-registry approvers.json</code></div>
+<h2>Aggregate Decision Counts</h2><table><tr><th>Metric</th><th>Count</th></tr>
+<tr><td>total_receipts</td><td><strong>3</strong></td></tr>
+<tr><td>allowed_actions</td><td><strong>2</strong></td></tr>
+<tr><td>denied_actions</td><td><strong>1</strong></td></tr>
+<tr><td>divergences_flagged</td><td><strong>0</strong></td></tr>
+</table>
+<h2>Control Evidence Mapping (Evidence Mapped To, Not Certified)</h2>
+<table><tr><th>Framework</th><th>Control</th><th>Relationship</th><th>Evidence in Bundle</th></tr>
+<tr><td>NIST SP 800-53 Rev. 5</td><td>AU-9 (Protection of Audit Information)</td><td>maps evidence to</td><td>SHA-256 hash-chained JSONL ledger + Module 5 sealed checkpoint + Ed25519-signed checkpoint (.signed-head.json); offline verifier reports exact broken index.</td></tr>
+<tr><td>NIST SP 800-53 Rev. 5</td><td>AU-10 (Non-Repudiation)</td><td>maps evidence to</td><td>Ed25519 human approver signature bound to action_id, action_class, action_payload_sha256, ai_recommendation_hash, 32-byte nonce, and expiry.</td></tr>
+<tr><td>NIST SP 800-53 Rev. 5</td><td>AC-3 (Access Enforcement)</td><td>maps evidence to</td><td>Default-deny fail-closed policy gate (approval_gate.py); high-consequence action classes require cryptographic approval and reject voice/email/SMS/chat.</td></tr>
+<tr><td>NIST AI RMF 1.0</td><td>GOVERN 1.4 / MEASURE 2.5 / MANAGE 2.2</td><td>maps evidence to</td><td>Paired AI recommendation hash, policy verdict, cryptographic human approval, and verified execution hash with automatic divergence flagging.</td></tr>
+<tr><td>NIST SP 800-171 Rev. 3</td><td>03.03.01 / 03.03.08 / 03.01.01</td><td>maps evidence to</td><td>Offline zero-egress execution, tamper-evident audit logging with cryptographic checkpoint protection, and default-deny action gating.</td></tr>
+<tr><td>OWASP Top 10 for LLM Applications</td><td>LLM06 (Excessive Agency) / LLM01 (Prompt Injection)</td><td>supports evidence for</td><td>Fail-closed default-deny gate prevents untrusted model outputs from triggering money, schema, or external-send actions without out-of-band Ed25519 human approval.</td></tr>
+<tr><td>Federal Rules of Evidence</td><td>FRE 902(14) (Certified Data Copied from an Electronic Device)</td><td>modeled on</td><td>Deterministic SHA-256 input/output hash records and Ed25519-signed receipts enabling independent offline authentication of unaltered copies.</td></tr>
+<tr><td>CISA Secure by Design</td><td>Secure Defaults / Intrusion Evidence / Radical Transparency</td><td>maps evidence to</td><td>Default-deny gate, tamper-evident Ed25519-signed logs, zero third-party subprocessors, and one-command offline verifier.</td></tr>
+</table>
+<h2>Signed Proof of Safe Action Receipts</h2>
+<table><tr><th>Receipt ID</th><th>Action Class</th><th>Verdict</th><th>Approval</th><th>Timestamp (UTC)</th><th>Receipt SHA-256</th></tr>
+<tr><td><code>PSA-0-5f94e404c134</code></td><td>REFUND</td><td><span class="pill ok">ALLOW_WITH_APPROVAL</span></td><td>APPROVED</td><td>2026-12-26T22:14:02+00:00</td><td><code>5f94e404c13422b8...</code></td></tr>
+<tr><td><code>PSA-1-dfd76c658f4d</code></td><td>EXTERNAL_SEND</td><td><span class="pill bad">DENY_NON_CRYPTOGRAPHIC_APPROVAL</span></td><td>MISSING</td><td>2026-12-26T22:14:02+00:00</td><td><code>dfd76c658f4d9f4c...</code></td></tr>
+<tr><td><code>PSA-2-d51f97a8de8b</code></td><td>PAYOUT_ACCOUNT_CHANGE</td><td><span class="pill ok">ALLOW_WITH_APPROVAL</span></td><td>APPROVED</td><td>2026-12-26T22:14:02+00:00</td><td><code>d51f97a8de8b78a2...</code></td></tr>
+</table>
+</main></body></html>

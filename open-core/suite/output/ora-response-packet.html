@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'none'; connect-src 'none'; script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><title>Open Records Response Packet (SAMPLE)</title><style>
+:root{--ink:#1d1d1f;--muted:#6e6e73;--line:#e5e5ea;--bg:#f5f5f7;--card:#fff;--ok:#1f7a3a;--bad:#b3261e;--warn:#8a5a00;--accent:#0b3d91}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+main{max-width:1080px;margin:0 auto;padding:28px 20px 60px}h1{font-size:26px;margin:0 0 6px}h2{font-size:19px;margin:28px 0 10px}
+.banner{background:#fff4d6;border:1px solid #f0d58a;border-radius:12px;padding:10px 14px;font-weight:600;margin:14px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0}
+.muted{color:var(--muted)}.pill{display:inline-block;border-radius:999px;padding:3px 10px;font-weight:700;font-size:13px}
+.ok{background:#e3f4e8;color:var(--ok)}.bad{background:#fbe4e2;color:var(--bad)}.warn{background:#fff1d6;color:var(--warn)}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:14px}th{background:#fafafa}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;word-break:break-all}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:760px){.cols{grid-template-columns:1fr}}
+.added{background:#e3f4e8}.removed{background:#fbe4e2}.changed{background:#fff6e0}
+blockquote{margin:6px 0;padding:6px 12px;border-left:3px solid var(--accent);background:#f7f9fd}
+</style></head><body><main>
+
+<h1>Open Records Response Packet</h1>
+<div class="muted">GovCleanRoom Open Records Response Desk - offline draft for clerk review</div>
+<div class="banner">SAMPLE FICTIONAL DATA - not a real request or record. Draft only; the clerk decides every release.</div>
+<div class="card">
+  <b>Request:</b> SAMPLE-ORA-2026-001<br>
+  <b>Statute reference:</b> Oklahoma Open Records Act, 51 O.S. Section 24A.1 et seq.<br>
+  <b>Public body:</b> Town of Cedar Creek, Oklahoma (Sample)<br>
+  <b>Received:</b> 2026-12-14<br>
+  <b>Request text:</b> <blockquote>Under the Oklahoma Open Records Act, I request copies of records about mobile food vendor permits, the mobile food vendor permit fee, and the fee for copies of public records.</blockquote>
+</div>
+<h2>Human Clerk Sign-Off (mandatory)</h2>
+<div class="card">
+  <span class="pill warn">PENDING_CLERK_SIGN_OFF</span>
+  <p>I am the clerk responsible for this request. I reviewed every quoted sentence against the source records, decided which records are released or withheld, and approve this response for release.</p>
+  <p><b>Clerk:</b> ________________________ &nbsp; <b>Title:</b> ________________ &nbsp; <b>Signed:</b> ____________</p>
+  <p class="muted">This draft response cannot be released until the responsible clerk signs this attestation. Release allowed: no.</p>
+</div>
+<h2>Responsive documents (3)</h2>
+<table><tr><th>Document</th><th>Matched terms</th><th>Responsive sentences</th><th>PII redactions</th></tr><tr><td>01_sample_fee_schedule.txt</td><td>copies of public records, mobile food vendor, permit fee</td><td>S5: Copies of public records are provided at $0.25 per page.<br>S6: Certified copies of public records are provided at $1.00 per page.<br>S7: The annual mobile food vendor permit fee is $75.</td><td>0</td></tr><tr><td>02_sample_council_minutes_2026_03.txt</td><td>mobile food vendor, permit fee</td><td>S5: The Town Council approved Ordinance No. 2026-14 regulating mobile food vendors on Main Street by a vote of 4 to 1.<br>S6: The Town Council set the annual mobile food vendor permit fee at $75.</td><td>0</td></tr><tr><td>03_sample_ordinance_2026_14.txt</td><td>mobile food vendor</td><td>S5: Ordinance No. 2026-14 requires mobile food vendors operating on Main Street to hold a current town permit before serving the public.<br>S6: Mobile food vendors must show a current certificate of liability insurance before a permit is issued.<br>S8: A mobile food vendor permit is valid for one permit year.</td><td>0</td></tr></table>
+<p class="muted">Reviewed but not responsive: 04_sample_park_rules.txt, 05_sample_clerk_intake_notes.txt (internal clerk note - not a responsive public record)</p>
+<h2>Draft clerk response letter (Citation-or-Strip enforced)</h2>
+<div class="card"><h2>SAMPLE Draft Open Records Response (fictional)</h2>
+<p>Request ID: SAMPLE-ORA-2026-001</p>
+<p>Authority: Oklahoma Open Records Act, 51 O.S. Section 24A.1 et seq.</p>
+<p>Prepared By: Town of Cedar Creek, Oklahoma (Sample)</p>
+<p>Date: 2026-12-14</p>
+<p>Source Count: 3</p>
+<h3>Records located</h3>
+<p>Subject: 01_sample_fee_schedule.txt</p>
+<ul>
+<li>&quot;Copies of public records are provided at $0.25 per page.&quot; (01_sample_fee_schedule.txt, sentence 5)</li>
+<li>&quot;Certified copies of public records are provided at $1.00 per page.&quot; (01_sample_fee_schedule.txt, sentence 6)</li>
+<li>&quot;The annual mobile food vendor permit fee is $75.&quot; (01_sample_fee_schedule.txt, sentence 7)</li>
+</ul>
+<p>Subject: 02_sample_council_minutes_2026_03.txt</p>
+<ul>
+<li>&quot;The Town Council approved Ordinance No. 2026-14 regulating mobile food vendors on Main Street by a vote of 4 to 1.&quot; (02_sample_council_minutes_2026_03.txt, sentence 5)</li>
+<li>&quot;The Town Council set the annual mobile food vendor permit fee at $75.&quot; (02_sample_council_minutes_2026_03.txt, sentence 6)</li>
+</ul>
+<p>Subject: 03_sample_ordinance_2026_14.txt</p>
+<ul>
+<li>&quot;Ordinance No. 2026-14 requires mobile food vendors operating on Main Street to hold a current town permit before serving the public.&quot; (03_sample_ordinance_2026_14.txt, sentence 5)</li>
+<li>&quot;Mobile food vendors must show a current certificate of liability insurance before a permit is issued.&quot; (03_sample_ordinance_2026_14.txt, sentence 6)</li>
+<li>&quot;A mobile food vendor permit is valid for one permit year.&quot; (03_sample_ordinance_2026_14.txt, sentence 8)</li>
+</ul>
+<h3>Additional draft statements (checked by Citation-or-Strip)</h3>
+<ul>
+<li><span class=\"pill bad\">STRIPPED K-09</span> - see audit appendix]</li>
+<li><span class=\"pill bad\">STRIPPED K-10</span> - see audit appendix]</li>
+<li><span class=\"pill bad\">STRIPPED K-11</span> - see audit appendix]</li>
+</ul>
+<h3>Clerk decision</h3>
+<p>Status: Pending Human Clerk Sign-Off</p>
+<hr>
+<h3>Citation-or-Strip Audit Appendix</h3>
+<p>3 claim(s) were removed because they could not be verified verbatim against the source documents:</p>
+<ul>
+<li>K-09 [QUOTE_NOT_VERBATIM]: &quot;&quot;The annual mobile food vendor permit fee is $150.&quot;&quot; - Quoted passage not found verbatim (with word/number boundaries) in any source document.</li>
+<li>K-10 [QUOTE_NOT_VERBATIM]: &quot;&quot;Mobile food vendors may operate on Main Street without a town permit.&quot;&quot; - Quoted passage not found verbatim (with word/number boundaries) in any source document.</li>
+<li>K-11 [FIGURE_UNSUPPORTED]: &quot;The Town Council waived all mobile food vendor fees for 2026.&quot; - Claim has no quote and does not appear verbatim in any source document.</li>
+</ul>
+<p>Verified claims kept: 8. Claims stripped: 3.</p></div>
+<h2>Citation-or-Strip results</h2>
+<p>8 claims verified and kept, 3 stripped, of 11 checked.</p>
+<table><tr><th>ID</th><th>Reason code</th><th>Removed claim</th><th>Why</th></tr><tr><td>K-09</td><td>QUOTE_NOT_VERBATIM</td><td>&quot;The annual mobile food vendor permit fee is $150.&quot;</td><td>Quoted passage not found verbatim (with word/number boundaries) in any source document.</td></tr><tr><td>K-10</td><td>QUOTE_NOT_VERBATIM</td><td>&quot;Mobile food vendors may operate on Main Street without a town permit.&quot;</td><td>Quoted passage not found verbatim (with word/number boundaries) in any source document.</td></tr><tr><td>K-11</td><td>FIGURE_UNSUPPORTED</td><td>The Town Council waived all mobile food vendor fees for 2026.</td><td>Claim has no quote and does not appear verbatim in any source document.</td></tr></table>
+<h2>Tamper-evident log</h2>
+<div class="card"><span class="pill ok">CHAIN_VALID</span> 4 entries verified; hash chain, indices, timestamps, raw bytes, and sealed checkpoint agree.<br>
+<span class="muted">Head SHA-256:</span> <code>fc5087c2a265641faf93a8495a4fd5cc0ba895afa0b76437999607dce8e193e9</code></div>
+<h2>Zero-Egress Execution Receipt</h2>
+<div class="card">Receipt file: <code>ora-zero-egress-execution-receipt.json</code>. Modeled on FRE 902(14); a SHA-256 hash record, not a government certification.<br>
+<span class="muted">OS egress measurement not recorded for this run.</span></div>
+
+</main></body></html>

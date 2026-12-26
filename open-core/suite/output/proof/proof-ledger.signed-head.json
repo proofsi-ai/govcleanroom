@@ -1,0 +1,11 @@
+{
+  "signed_head_version": "1.0",
+  "algorithm": "Ed25519",
+  "ledgerFile": "proof-ledger.jsonl",
+  "entryCount": 3,
+  "headSha256": "606539ccd2e7ce7246edb17233e7c44315e02f955a2b22c1f2fad74094af14e1",
+  "checkpointSha256": "f6b8644f390969316a14c07a30d7a8b0aac261ffb3d7f322c6e04f5b5ae3ad4d",
+  "signer_key_id": "3877bd993831bfe5",
+  "signed_at_utc": "2026-12-26T22:14:02+00:00",
+  "checkpoint_signature": "+QZviwSMF4Y+504k1VoTLNYQwIatry0lo2s/1M3b2FHMg7S0PyR8H3POiacuB+Ces/CS7QVrkxKAEpFHVGHgBg=="
+}

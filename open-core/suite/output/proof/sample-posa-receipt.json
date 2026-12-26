@@ -1,0 +1,42 @@
+{
+  "receipt_version": "1.0",
+  "action_id": "SAMPLE-ACT-001",
+  "action_class": "REFUND",
+  "ai_recommendation_hash": "c78039254852f0cecedb0f910fa90a589a4c98da746050c36d8a80ff49c1d45d",
+  "ai_recommendation_summary": "SAMPLE REFUND recommendation for SAMPLE-ACT-001",
+  "model_provenance_decision_sha256": null,
+  "citation_audit_sha256": null,
+  "approved_action_payload_sha256": "b81fa250e448988d770df70d98a986164e1e548fe1288e0a9245e32d67f38e06",
+  "executed_action_payload_sha256": "b81fa250e448988d770df70d98a986164e1e548fe1288e0a9245e32d67f38e06",
+  "policy_gate_verdict": "ALLOW_WITH_APPROVAL",
+  "policy_version_sha256": "d170afbabdc734da530adf930e3f112debaf6af2c3b512ced617d969cff0305a",
+  "human_approval": {
+    "status": "APPROVED",
+    "approver_key_id": "fd5d22e1811594e9",
+    "approval_method": "ED25519_DEVICE_KEY",
+    "challenge_sha256": "fb92bf908f1fb5e38d5a7e5fd9fa4f609cc19d410a61d5b96cf006082a6286da",
+    "human_approval_signature": "xBAaKA+aBkmnucdVXG25Jqy/T86UnrlzGoaq8CMrpB+IN4rtpAbJTY0U74XlOv+zyqD3KiXjdz/a6YQnJqtjDQ==",
+    "decision": "APPROVE",
+    "challenge": {
+      "challenge_version": "1.0",
+      "action_id": "SAMPLE-ACT-001",
+      "action_class": "REFUND",
+      "action_payload_sha256": "b81fa250e448988d770df70d98a986164e1e548fe1288e0a9245e32d67f38e06",
+      "ai_recommendation_hash": "c78039254852f0cecedb0f910fa90a589a4c98da746050c36d8a80ff49c1d45d",
+      "policy_version_sha256": "d170afbabdc734da530adf930e3f112debaf6af2c3b512ced617d969cff0305a",
+      "nonce": "d36eb8adabdac3383a0cbc2e1d3bf22219e93b4d9c8669ead2ce95d01c9c612b",
+      "issued_at_utc": "2026-12-26T22:14:02+00:00",
+      "expires_at_utc": "2026-12-26T22:24:02+00:00",
+      "display_summary": "Refund $42.50 for SAMPLE order ORD-1001"
+    }
+  },
+  "verified_execution_hash": "0b0cc858a7b811a8efcea4ed953eee04fef0acffffab72303a41e359df8efd5e",
+  "execution_matches_approval": true,
+  "timestamp_utc": "2026-12-26T22:14:02+00:00",
+  "timestamp_local": "2026-12-26T16:14:02-06:00",
+  "prev_receipt_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "ledger_signer_key_id": "3877bd993831bfe5",
+  "receipt_id": "PSA-0-5f94e404c134",
+  "receipt_sha256": "5f94e404c13422b8b388f0f5b1f648e708556e6b2ca67a37f309c7d33bf03859",
+  "ledger_signature": "Pefg5+YNfpO4AF4BSHF+tdU9Dnw+KSf6tLkQD2oQlvI9Y6r7935x0e21GrMS4fxzSPxBetdtmeqBKcieQjtpDA=="
+}

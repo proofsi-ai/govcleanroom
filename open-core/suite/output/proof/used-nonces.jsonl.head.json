@@ -1,0 +1,11 @@
+{
+  "checkpointType": "GovCleanRoom sealed chain checkpoint",
+  "log": "used-nonces.jsonl",
+  "chainId": "60e28456c608102e",
+  "entryCount": 3,
+  "headSha256": "01afd41151fb4f6463b349a6fb4773460b9474e243c57f7a3081ff7af39a35e5",
+  "logFileSha256": "88bd8f32a9c3ff9826bf4b4453419ad0f7e447a6990167a9dd7758a276cfb579",
+  "sealedAtLocal": "2026-12-26T16:14:02-06:00",
+  "hashAlgorithm": "SHA-256",
+  "checkpointSha256": "e1dff592fef8a7e804bdc630b8e8cc4f6a194becc4dd33a25abcc3af5d236a40"
+}

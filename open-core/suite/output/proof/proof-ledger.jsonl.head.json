@@ -1,0 +1,11 @@
+{
+  "checkpointType": "GovCleanRoom sealed chain checkpoint",
+  "log": "proof-ledger.jsonl",
+  "chainId": "5cc38990d1a2de77",
+  "entryCount": 3,
+  "headSha256": "606539ccd2e7ce7246edb17233e7c44315e02f955a2b22c1f2fad74094af14e1",
+  "logFileSha256": "04d1f6e69d1e91173e69533f616ffc16e806f4570584e540d1d3acfe73e84eca",
+  "sealedAtLocal": "2026-12-26T16:14:02-06:00",
+  "hashAlgorithm": "SHA-256",
+  "checkpointSha256": "f6b8644f390969316a14c07a30d7a8b0aac261ffb3d7f322c6e04f5b5ae3ad4d"
+}

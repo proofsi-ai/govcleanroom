@@ -1,0 +1,8 @@
+SAMPLE PUBLIC-DATA FIXTURE - FICTIONAL
+Town of Cedar Creek, Oklahoma (Sample) - Ordinance No. 2026-14 (Mobile Food Vendors)
+This document is a fictional sample written for an offline test. It is not a real ordinance of any Oklahoma town.
+
+Ordinance No. 2026-14 requires mobile food vendors operating on Main Street to hold a current town permit before serving the public.
+Mobile food vendors must show a current certificate of liability insurance before a permit is issued.
+Vendors using propane must pass a fire safety check by the Cedar Creek Volunteer Fire Department each permit year.
+A mobile food vendor permit is valid for one permit year.

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Town of Cedar Creek, OK - Sample Public-Data Preview</title>
+<style>
+:root{--bg:#f6f5f2;--surface:#fff;--ink:#16181d;--muted:#5b606b;--line:#e3e1db;--accent:#0f5c4c;--accent-soft:#e4f1ec;--warn:#8a4b08;--warn-soft:#fbf0df}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1115;--surface:#171a20;--ink:#eceef2;--muted:#a1a7b3;--line:#2a2e37;--accent:#5fc4a8;--accent-soft:#14302a;--warn:#f0b35a;--warn-soft:#33260f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+
+.phone{max-width:440px;margin:0 auto;min-height:100vh;background:var(--bg);padding-bottom:84px}
+.sample{background:var(--warn-soft);color:var(--warn);font-size:12.5px;font-weight:600;text-align:center;padding:8px 14px}
+.hero{padding:26px 20px 18px;background:linear-gradient(180deg,var(--accent-soft),var(--bg))}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:28px;line-height:1.12;letter-spacing:-.025em;margin:6px 0 6px}
+.hero p{margin:0;color:var(--muted)}
+.search{margin:16px 0 0;position:relative}
+.search input{width:100%;font:inherit;padding:13px 14px 13px 42px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.search input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;stroke:var(--muted)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 20px 4px}
+.chip{flex:none;font:inherit;font-size:14px;font-weight:600;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 13px;cursor:pointer}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+main{padding:8px 20px}
+.panel{display:none}.panel.on{display:block}
+.group{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:12px 0}
+.group h3{margin:0 0 6px;font-size:15px;color:var(--muted);letter-spacing:.02em}
+ul{list-style:none;margin:0;padding:0}
+.item{padding:10px 0;border-top:1px solid var(--line);font-size:15.5px}
+.item:first-child{border-top:0}
+.shop{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:13px 15px;margin:10px 0}
+.shop b{display:block}.shop span{color:var(--muted);font-size:13.5px}
+.soon{font-size:12px;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:4px 9px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
+.card h2,.panel>h2{font-size:20px;letter-spacing:-.015em;margin:14px 0 4px}
+.lead{color:var(--muted);margin:0 0 8px;font-size:14.5px}
+.empty{display:none;color:var(--muted);text-align:center;padding:28px 0}
+nav.tabs{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:440px;display:grid;grid-template-columns:repeat(3,1fr);background:var(--surface);border-top:1px solid var(--line);padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
+nav.tabs button{font:inherit;font-size:12.5px;font-weight:600;background:none;border:0;color:var(--muted);padding:8px 4px;border-radius:10px;cursor:pointer}
+nav.tabs button.on{color:var(--accent);background:var(--accent-soft)}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:18px 20px 0}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="sample">SAMPLE PUBLIC-DATA PREVIEW &middot; fictional town &middot; not an official town website</div>
+  <header class="hero">
+    <div class="eyebrow">Day-1 Live Town Preview</div>
+    <h1>Town of Cedar Creek, OK<br>(Sample Public-Data Preview)</h1>
+    <p>Ordinances, budget, Main Street, and community services in one place. Works offline.</p>
+    <div class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Search ordinances, budget, fees" aria-label="Search town information" autocomplete="off">
+    </div>
+  </header>
+  <div class="chips" id="chips"><button class="chip" type="button" data-q="permit">permit</button><button class="chip" type="button" data-q="budget">budget</button><button class="chip" type="button" data-q="records">records</button><button class="chip" type="button" data-q="pantry">pantry</button></div>
+  <main>
+    <div class="panel on" id="tab-lookup" role="tabpanel">
+      <section class="group" data-group><h3>Sample Budget Summary</h3><ul><li class="item" data-text="the town of cedar creek sample budget for fiscal year 2026 sets total general fund appropriations at $1,842,500."><span>The Town of Cedar Creek sample budget for fiscal year 2026 sets total general fund appropriations at $1,842,500.</span></li><li class="item" data-text="the sample public works allocation is $412,000 for street maintenance and drainage."><span>The sample public works allocation is $412,000 for street maintenance and drainage.</span></li><li class="item" data-text="the sample parks and recreation allocation is $96,300 for the town park and the community splash pad."><span>The sample parks and recreation allocation is $96,300 for the town park and the community splash pad.</span></li><li class="item" data-text="the sample budget sets aside $18,750 for the annual cedar creek harvest festival on the fairgrounds."><span>The sample budget sets aside $18,750 for the annual Cedar Creek Harvest Festival on the fairgrounds.</span></li></ul></section><section class="group" data-group><h3>Sample Ordinance No. 2026-14 (Mobile Food Vendors)</h3><ul><li class="item" data-text="ordinance no. 2026-14 requires mobile food vendors operating on main street to hold a current town permit before serving the public."><span>Ordinance No. 2026-14 requires mobile food vendors operating on Main Street to hold a current town permit before serving the public.</span></li><li class="item" data-text="the sample ordinance sets the annual mobile food vendor permit fee at $75."><span>The sample ordinance sets the annual mobile food vendor permit fee at $75.</span></li><li class="item" data-text="mobile food vendors must show a current certificate of liability insurance before a permit is issued."><span>Mobile food vendors must show a current certificate of liability insurance before a permit is issued.</span></li><li class="item" data-text="vendors using propane must pass a fire safety check by the cedar creek volunteer fire department each permit year."><span>Vendors using propane must pass a fire safety check by the Cedar Creek Volunteer Fire Department each permit year.</span></li></ul></section><section class="group" data-group><h3>Sample Open Records</h3><ul><li class="item" data-text="open records requests to the town of cedar creek are filed with the city clerk during regular business hours."><span>Open records requests to the Town of Cedar Creek are filed with the City Clerk during regular business hours.</span></li><li class="item" data-text="the sample fee schedule lists copies of public records at $0.25 per page."><span>The sample fee schedule lists copies of public records at $0.25 per page.</span></li></ul></section><section class="group" data-group><h3>Sample Community Services</h3><ul><li class="item" data-text="community pantry distributions at the sample civic hall are listed as free and open to the public on the second saturday of each month."><span>Community pantry distributions at the sample civic hall are listed as free and open to the public on the second Saturday of each month.</span></li><li class="item" data-text="the sample town library is open tuesday through saturday from 10:00 a.m. to 5:00 p.m."><span>The sample town library is open Tuesday through Saturday from 10:00 a.m. to 5:00 p.m.</span></li></ul></section>
+      <p class="empty" id="empty">No matching sample records.</p>
+    </div>
+    <div class="panel" id="tab-main" role="tabpanel">
+      <h2>Local Food &amp; Main Street</h2>
+      <p class="lead">Directory preview for the sample town. Every listing is fictional. Local businesses choose whether to be listed.</p>
+      <ul><li class="shop"><div><b>Sample Prairie Tacos</b><span>Food truck &middot; Main Street food row</span></div><span class="soon">Preview</span></li><li class="shop"><div><b>Sample Red Dirt BBQ</b><span>Food truck &middot; Harvest Festival fairgrounds</span></div><span class="soon">Preview</span></li><li class="shop"><div><b>Sample Cedar Creek Bakery</b><span>Main Street shop &middot; Sample downtown block</span></div><span class="soon">Preview</span></li><li class="shop"><div><b>Sample Route 66 Lemonade</b><span>Drinks stand &middot; Town park</span></div><span class="soon">Preview</span></li></ul>
+    </div>
+    <div class="panel" id="tab-pantry" role="tabpanel">
+      <h2>Community Pantry</h2>
+      <div class="card"><b>Sample civic hall pantry</b><p style="margin:6px 0 0">Community pantry distributions at the sample civic hall are listed as free and open to the public on the second Saturday of each month.</p></div>
+      <p class="lead">Public schedule information only. No visitor names or personal details are collected or shown.</p>
+    </div>
+    <footer>Built from the town's publicly posted sample documents &middot; Offline prototype</footer>
+  </main>
+  <nav class="tabs" role="tablist" aria-label="Town sections">
+    <button type="button" class="on" data-tab="tab-lookup" role="tab">Ordinances &amp; Budget</button>
+    <button type="button" data-tab="tab-main" role="tab">Main Street</button>
+    <button type="button" data-tab="tab-pantry" role="tab">Pantry</button>
+  </nav>
+</div>
+<script>
+(function(){
+  var tabs=document.querySelectorAll('nav.tabs button');
+  function openTab(id){
+    tabs.forEach(function(b){b.classList.toggle('on',b.getAttribute('data-tab')===id);});
+    document.querySelectorAll('.panel').forEach(function(p){p.classList.toggle('on',p.id===id);});
+  }
+  tabs.forEach(function(b){b.addEventListener('click',function(){openTab(b.getAttribute('data-tab'));});});
+  var q=document.getElementById('q'),chips=document.querySelectorAll('.chip'),empty=document.getElementById('empty');
+  function filter(){
+    var term=q.value.trim().toLowerCase(),shown=0;
+    document.querySelectorAll('[data-group]').forEach(function(g){
+      var any=false;
+      g.querySelectorAll('.item').forEach(function(it){
+        var hit=!term||it.getAttribute('data-text').indexOf(term)!==-1||g.querySelector('h3').textContent.toLowerCase().indexOf(term)!==-1;
+        it.style.display=hit?'':'none';if(hit){any=true;shown++;}
+      });
+      g.style.display=any?'':'none';
+    });
+    empty.style.display=shown?'none':'block';
+    chips.forEach(function(c){c.classList.toggle('on',c.getAttribute('data-q')===term);});
+  }
+  q.addEventListener('input',function(){openTab('tab-lookup');filter();});
+  chips.forEach(function(c){c.addEventListener('click',function(){
+    var v=c.getAttribute('data-q');q.value=(q.value.trim().toLowerCase()===v)?'':v;openTab('tab-lookup');filter();
+  });});
+})();
+</script>
+</body>
+</html>

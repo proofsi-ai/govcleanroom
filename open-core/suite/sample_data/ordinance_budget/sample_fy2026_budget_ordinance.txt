@@ -1,0 +1,15 @@
+SAMPLE PUBLIC-DATA FIXTURE - FICTIONAL
+Town of Cedar Creek, Oklahoma (Sample) - FY2026 Budget and Ordinance Summary
+This document is a fictional sample written for an offline test. It is not a real budget or ordinance of any Oklahoma town.
+
+[BUD-01] The Town of Cedar Creek sample budget for fiscal year 2026 sets total general fund appropriations at $1,842,500.
+[BUD-02] The sample public works allocation is $412,000 for street maintenance and drainage.
+[BUD-03] The sample parks and recreation allocation is $96,300 for the town park and the community splash pad.
+[BUD-04] The sample budget sets aside $18,750 for the annual Cedar Creek Harvest Festival on the fairgrounds.
+[BUD-05] The sample budget funds one part-time deputy clerk position.
+[ORD-01] Ordinance No. 2026-14 requires mobile food vendors operating on Main Street to hold a current town permit before serving the public.
+[ORD-02] The sample ordinance sets the annual mobile food vendor permit fee at $75.
+[ORD-03] Mobile food vendors must show a current certificate of liability insurance before a permit is issued.
+[ORD-04] Vendors using propane must pass a fire safety check by the Cedar Creek Volunteer Fire Department each permit year.
+[ORD-05] Open records requests to the Town of Cedar Creek are filed with the City Clerk during regular business hours.
+[ORD-06] The sample fee schedule lists copies of public records at $0.25 per page.

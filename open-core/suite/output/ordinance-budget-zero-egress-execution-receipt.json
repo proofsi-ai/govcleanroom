@@ -1,0 +1,66 @@
+{
+  "receipt_type": "Zero-Egress Execution Receipt",
+  "modeled_on": "FRE 902(14) - certified data copied from an electronic device, storage medium, or file, authenticated by a process of digital identification (hash)",
+  "statement": "Records the SHA-256 hashes of the inputs and generated outputs for this offline run so a reviewer can confirm each output is an unaltered copy of what the tool produced. It is a hash record, not a government certification or accreditation.",
+  "tool": {
+    "name": "ordinance_budget_tracker.py",
+    "version": "1.1.0",
+    "sha256": "4bdc0de5af932e3dc69dd58fc4a27729b5f45bc28fc0b4b09249771081d80dee",
+    "python": "3.13.5"
+  },
+  "generated_at_local": "2026-12-26T16:14:01-06:00",
+  "generated_at_utc": "2026-12-26T22:14:01+00:00",
+  "hash_algorithm": "SHA-256",
+  "inputs": [
+    {
+      "file": "sample_fy2026_budget_ordinance.txt",
+      "bytes": 1410,
+      "sha256": "031d79088188ce5f78db36143d2523f57d4c24617d15e14668f8eafc404caa2a",
+      "label": "FY2026 sample - fictional sample"
+    },
+    {
+      "file": "sample_fy2027_budget_ordinance.txt",
+      "bytes": 1595,
+      "sha256": "d6d5a3d193315091cdafe10247eb80332d77c65b03aa9bcba9219e7a040dc382",
+      "label": "FY2027 sample - fictional sample"
+    }
+  ],
+  "outputs": [
+    {
+      "file": "ordinance-budget-diff.json",
+      "bytes": 6289,
+      "sha256": "c7d8e2039902bf402047f63ea063efdc87b1698daa2b6bb0622e41fb3f8e9080"
+    },
+    {
+      "file": "ordinance-budget-diff.html",
+      "bytes": 8687,
+      "sha256": "cecfa2c81d1821b7ea37b6b9492190be3f5d77c54bf993219b2a8d4f0cbac8c2"
+    },
+    {
+      "file": "ordinance-budget-audit-log.jsonl",
+      "bytes": 1435,
+      "sha256": "37887afab837e55acd0d24e7f40fb5efe50159ea62ae04bbdcabd532604707b4"
+    }
+  ],
+  "egress": {
+    "status": "not_recorded",
+    "label": "OS egress measurement not recorded for this run",
+    "detail": "No OS-level egress report was supplied. Run gov-tech/scripts/verify-zero-egress.ps1 and a pktmon capture on the GovCleanRoom workstation to record OS-measured egress."
+  },
+  "network_calls_by_tool": 0,
+  "diff_counts": {
+    "ADDED": 2,
+    "REMOVED": 1,
+    "CHANGED": 4,
+    "UNCHANGED": 6,
+    "UNVERIFIED_STRIPPED": 0
+  },
+  "verbatim_verification": {
+    "unverified": []
+  },
+  "audit_log": {
+    "file": "ordinance-budget-audit-log.jsonl",
+    "verification": "CHAIN_VALID",
+    "headSha256": "0f31a5ca4301cd66384a5b7be059b65bb8fb3380f0e243d03f39b156f95ef4a0"
+  }
+}

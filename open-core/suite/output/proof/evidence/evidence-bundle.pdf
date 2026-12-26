@@ -1,0 +1,80 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 4244 >>
+stream
+BT
+/F2 16 Tf 50 742 Td (ProofSI Offline Audit & Evidence Bundle \(v1.2.0\)) Tj -50 -742 Td
+/F1 10 Tf 50 722 Td (Audience: govcon | Generated UTC: 2026-12-26T22:14:02+00:00 | Zero-Egress Offline Build) Tj -50 -722 Td
+/F2 12 Tf 50 694 Td (1. Verification Summary) Tj -50 -694 Td
+/F1 9 Tf 50 678 Td (Status: VERIFIED \(LEDGER_VALID\)) Tj -50 -678 Td
+/F1 9 Tf 50 665 Td (Receipts checked: 3 | Head SHA-256:) Tj -50 -665 Td
+/F1 9 Tf 50 652 Td (606539ccd2e7ce7246edb17233e7c44315e02f955a2b22c1f2fad74094af14e1) Tj -50 -652 Td
+/F1 9 Tf 50 639 Td (Allowed: 2 | Denied: 1 | Divergences: 0) Tj -50 -639 Td
+/F1 9 Tf 50 626 Td (Disclaimer: Evidence mapped to listed frameworks; not a certification or authorization.) Tj -50 -626 Td
+/F2 12 Tf 50 600 Td (2. Control Evidence Mapping) Tj -50 -600 Td
+/F1 9 Tf 50 584 Td (NIST SP 800-53 Rev. 5 - AU-9 \(Protection of Audit Information\) \(maps evidence to\):) Tj -50 -584 Td
+/F1 9 Tf 50 571 Td (SHA-256 hash-chained JSONL ledger + Module 5 sealed checkpoint + Ed25519-signed) Tj -50 -571 Td
+/F1 9 Tf 50 558 Td (checkpoint \(.signed-head.json\); offline verifier reports exact broken index.) Tj -50 -558 Td
+/F1 9 Tf 50 545 Td (NIST SP 800-53 Rev. 5 - AU-10 \(Non-Repudiation\) \(maps evidence to\): Ed25519 human) Tj -50 -545 Td
+/F1 9 Tf 50 532 Td (approver signature bound to action_id, action_class, action_payload_sha256,) Tj -50 -532 Td
+/F1 9 Tf 50 519 Td (ai_recommendation_hash, 32-byte nonce, and expiry.) Tj -50 -519 Td
+/F1 9 Tf 50 506 Td (NIST SP 800-53 Rev. 5 - AC-3 \(Access Enforcement\) \(maps evidence to\): Default-deny) Tj -50 -506 Td
+/F1 9 Tf 50 493 Td (fail-closed policy gate \(approval_gate.py\); high-consequence action classes require) Tj -50 -493 Td
+/F1 9 Tf 50 480 Td (cryptographic approval and reject voice/email/SMS/chat.) Tj -50 -480 Td
+/F1 9 Tf 50 467 Td (NIST AI RMF 1.0 - GOVERN 1.4 / MEASURE 2.5 / MANAGE 2.2 \(maps evidence to\): Paired AI) Tj -50 -467 Td
+/F1 9 Tf 50 454 Td (recommendation hash, policy verdict, cryptographic human approval, and verified) Tj -50 -454 Td
+/F1 9 Tf 50 441 Td (execution hash with automatic divergence flagging.) Tj -50 -441 Td
+/F1 9 Tf 50 428 Td (NIST SP 800-171 Rev. 3 - 03.03.01 / 03.03.08 / 03.01.01 \(maps evidence to\): Offline) Tj -50 -428 Td
+/F1 9 Tf 50 415 Td (zero-egress execution, tamper-evident audit logging with cryptographic checkpoint) Tj -50 -415 Td
+/F1 9 Tf 50 402 Td (protection, and default-deny action gating.) Tj -50 -402 Td
+/F1 9 Tf 50 389 Td (OWASP Top 10 for LLM Applications - LLM06 \(Excessive Agency\) / LLM01 \(Prompt Injection\)) Tj -50 -389 Td
+/F1 9 Tf 50 376 Td (\(supports evidence for\): Fail-closed default-deny gate prevents untrusted model outputs) Tj -50 -376 Td
+/F1 9 Tf 50 363 Td (from triggering money, schema, or external-send actions without out-of-band Ed25519) Tj -50 -363 Td
+/F1 9 Tf 50 350 Td (human approval.) Tj -50 -350 Td
+/F1 9 Tf 50 337 Td (Federal Rules of Evidence - FRE 902\(14\) \(Certified Data Copied from an Electronic) Tj -50 -337 Td
+/F1 9 Tf 50 324 Td (Device\) \(modeled on\): Deterministic SHA-256 input/output hash records and Ed25519-signed) Tj -50 -324 Td
+/F1 9 Tf 50 311 Td (receipts enabling independent offline authentication of unaltered copies.) Tj -50 -311 Td
+/F1 9 Tf 50 298 Td (CISA Secure by Design - Secure Defaults / Intrusion Evidence / Radical Transparency) Tj -50 -298 Td
+/F1 9 Tf 50 285 Td (\(maps evidence to\): Default-deny gate, tamper-evident Ed25519-signed logs, zero) Tj -50 -285 Td
+/F1 9 Tf 50 272 Td (third-party subprocessors, and one-command offline verifier.) Tj -50 -272 Td
+/F2 12 Tf 50 246 Td (3. Receipt Index) Tj -50 -246 Td
+/F1 9 Tf 50 230 Td (PSA-0-5f94e404c134 | REFUND | ALLOW_WITH_APPROVAL | 2026-12-26T22:14:02+00:00 |) Tj -50 -230 Td
+/F1 9 Tf 50 217 Td (5f94e404c13422b8) Tj -50 -217 Td
+/F1 9 Tf 50 204 Td (PSA-1-dfd76c658f4d | EXTERNAL_SEND | DENY_NON_CRYPTOGRAPHIC_APPROVAL |) Tj -50 -204 Td
+/F1 9 Tf 50 191 Td (2026-12-26T22:14:02+00:00 | dfd76c658f4d9f4c) Tj -50 -191 Td
+/F1 9 Tf 50 178 Td (PSA-2-d51f97a8de8b | PAYOUT_ACCOUNT_CHANGE | ALLOW_WITH_APPROVAL |) Tj -50 -178 Td
+/F1 9 Tf 50 165 Td (2026-12-26T22:14:02+00:00 | d51f97a8de8b78a2) Tj -50 -165 Td
+/F1 8 Tf 50 28 Td (ProofSI GovCleanRoom v1.2.0 Offline Evidence - Page 1 of 1) Tj
+ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000191 00000 n 
+0000000266 00000 n 
+0000000402 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+4697
+%%EOF

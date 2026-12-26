@@ -1,0 +1,82 @@
+{
+  "policy_version": "1.2.0",
+  "mode": "DEFAULT_DENY",
+  "label": "SAMPLE FICTIONAL POLICY - ProofSI GovCleanRoom v1.2.0",
+  "default_verdict": "DENY_UNKNOWN_ACTION_CLASS",
+  "challenge_ttl_seconds": 600,
+  "allowed_approval_methods": [
+    "ED25519_DEVICE_KEY"
+  ],
+  "rejected_approval_channels": [
+    "voice",
+    "phone_call",
+    "email",
+    "sms",
+    "chat",
+    "typed_name",
+    "checkbox"
+  ],
+  "action_classes": {
+    "DRIVER_PAYOUT": {
+      "default": "DENY",
+      "required_approvers": 1,
+      "routine_deterministic_threshold_usd": 150,
+      "allow_not_required_when_routine": true,
+      "notes": "Manual, off-cycle, or above-threshold payouts require cryptographic human approval."
+    },
+    "REFUND": {
+      "default": "DENY",
+      "required_approvers": 1,
+      "allow_not_required_when_routine": false,
+      "notes": "AI never issues refunds without cryptographic human approval."
+    },
+    "NONPARTNER_FLOAT_DISBURSEMENT": {
+      "default": "DENY",
+      "required_approvers": 1,
+      "allow_not_required_when_routine": false,
+      "notes": "Float limit changes, card assignments, or manual disbursements require approval."
+    },
+    "PAYOUT_ACCOUNT_CHANGE": {
+      "default": "DENY",
+      "required_approvers": 2,
+      "allow_not_required_when_routine": false,
+      "notes": "Two-person rule: requires two distinct registered cryptographic approvers."
+    },
+    "CATERING_BID_AWARD": {
+      "default": "DENY",
+      "required_approvers": 1,
+      "allow_not_required_when_routine": false,
+      "notes": "Required when AI ranks or recommends a winning bid."
+    },
+    "DISPATCH_OVERRIDE": {
+      "default": "DENY",
+      "required_approvers": 1,
+      "allow_not_required_when_routine": false,
+      "notes": "Required for manual or AI overrides of automatic dispatch."
+    },
+    "EXTERNAL_SEND": {
+      "default": "DENY",
+      "required_approvers": 1,
+      "allow_not_required_when_routine": false,
+      "notes": "Emails, posts, or external submissions require explicit cryptographic approval."
+    },
+    "SCHEMA_DB_MUTATION": {
+      "default": "DENY",
+      "required_approvers": 1,
+      "allow_not_required_when_routine": false,
+      "notes": "Database schema or state mutations require explicit cryptographic approval."
+    },
+    "SECURITY_UPDATE_WINDOW": {
+      "default": "DENY",
+      "required_approvers": 1,
+      "allow_not_required_when_routine": false,
+      "notes": "Temporary online update window restricted strictly to signed proofsisecurity.com packages."
+    },
+    "POLICY_TUNING_APPLY": {
+      "default": "DENY",
+      "required_approvers": 1,
+      "allow_not_required_when_routine": false,
+      "notes": "Local zero-leak learning proposals cannot self-apply without cryptographic operator approval."
+    }
+  }
+}

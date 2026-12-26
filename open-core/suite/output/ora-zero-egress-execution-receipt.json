@@ -1,0 +1,108 @@
+{
+  "receipt_type": "Zero-Egress Execution Receipt",
+  "modeled_on": "FRE 902(14) - certified data copied from an electronic device, storage medium, or file, authenticated by a process of digital identification (hash)",
+  "statement": "Records the SHA-256 hashes of the inputs and generated outputs for this offline run so a reviewer can confirm each output is an unaltered copy of what the tool produced. It is a hash record, not a government certification or accreditation.",
+  "tool": {
+    "name": "open_records_desk.py",
+    "version": "1.1.0",
+    "sha256": "9553ead0c26cb9acb4c826a9de2b407aed7bd7856620ea360d8c417a243959fc",
+    "python": "3.13.5"
+  },
+  "generated_at_local": "2026-12-26T16:14:01-06:00",
+  "generated_at_utc": "2026-12-26T22:14:01+00:00",
+  "hash_algorithm": "SHA-256",
+  "inputs": [
+    {
+      "file": "sample_ora_request.json",
+      "bytes": 780,
+      "sha256": "ac94ac18e89623972e1c12669288d123ee2e9c21549568c77da2875cdfdec598",
+      "label": "Fictional sample request"
+    },
+    {
+      "file": "01_sample_fee_schedule.txt",
+      "bytes": 593,
+      "sha256": "6c7f4ead0364c385d51fbc6ba2fe5393f70dcce9c494520b3ba687128722aa09",
+      "label": "Fictional sample public document"
+    },
+    {
+      "file": "02_sample_council_minutes_2026_03.txt",
+      "bytes": 520,
+      "sha256": "67d27a7c6803a8ccfc2e4b8563ebb5450a86e5fd9ba5900e63cf9361ebfc9e8b",
+      "label": "Fictional sample public document"
+    },
+    {
+      "file": "03_sample_ordinance_2026_14.txt",
+      "bytes": 647,
+      "sha256": "145323f163e508b88f9a8cf1dbd3d3e7e9d81bd33a177dfd305035c37a81b675",
+      "label": "Fictional sample public document"
+    },
+    {
+      "file": "04_sample_park_rules.txt",
+      "bytes": 332,
+      "sha256": "c22c19077005954fb0615cf428ad179358e7397c2c7640509bfdbd156af45966",
+      "label": "Fictional sample public document"
+    },
+    {
+      "file": "05_sample_clerk_intake_notes.txt",
+      "bytes": 584,
+      "sha256": "de484c29307fb99ed01c60aebeaac6520a95219df0861063a62d0a8dce62e357",
+      "label": "Fictional sample public document"
+    }
+  ],
+  "outputs": [
+    {
+      "file": "ora-draft-letter.md",
+      "bytes": 1865,
+      "sha256": "59374360271d053f6c912281e0943251f9af7b99abfebb227632949804dd247a"
+    },
+    {
+      "file": "ora-verified-letter.md",
+      "bytes": 2389,
+      "sha256": "8ec356bd45848926f2e271c96a2a46cb8624f284174971fcdb5aad9ba0366bac"
+    },
+    {
+      "file": "ora-citation-audit.json",
+      "bytes": 7377,
+      "sha256": "1435c6fbb619d4b384e2afcade9ecae48728cf17b2917bcde477bbdf0556fafe"
+    },
+    {
+      "file": "ora-clerk-signoff.json",
+      "bytes": 756,
+      "sha256": "bedb5ce5b184160014709d2dec08f60ce8e1df2cb8364d6fc778d94c92cad263"
+    },
+    {
+      "file": "ora-response-packet.html",
+      "bytes": 9079,
+      "sha256": "d055ee2581608802ddaae84e2240971e699d7551f005804dfd4d072f9a237dd7"
+    },
+    {
+      "file": "ora-audit-log.jsonl",
+      "bytes": 2818,
+      "sha256": "f361be72d409ae94f2a61c4e4980ce2de1eb96025375d132d9208df4b1fe8b21"
+    }
+  ],
+  "egress": {
+    "status": "not_recorded",
+    "label": "OS egress measurement not recorded for this run",
+    "detail": "No OS-level egress report was supplied. Run gov-tech/scripts/verify-zero-egress.ps1 and a pktmon capture on the GovCleanRoom workstation to record OS-measured egress."
+  },
+  "network_calls_by_tool": 0,
+  "citation_or_strip": {
+    "claimsChecked": 11,
+    "kept": 8,
+    "stripped": 3,
+    "structuralLines": 13
+  },
+  "clerk_sign_off": {
+    "status": "PENDING_CLERK_SIGN_OFF",
+    "releaseAllowed": false,
+    "verifiedLetterSha256": "8ec356bd45848926f2e271c96a2a46cb8624f284174971fcdb5aad9ba0366bac",
+    "responsePacketSha256": "d055ee2581608802ddaae84e2240971e699d7551f005804dfd4d072f9a237dd7"
+  },
+  "pii_redactions": 3,
+  "audit_log": {
+    "file": "ora-audit-log.jsonl",
+    "verification": "CHAIN_VALID",
+    "headSha256": "6416d4e29cbfcb07b6584454852a392e9a510fc3289f0d4cfc27d6d5df760f1e"
+  }
+}

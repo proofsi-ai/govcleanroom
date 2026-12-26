@@ -1,0 +1,218 @@
+{
+  "engine": {
+    "name": "citation_or_strip.py",
+    "version": "1.1.0"
+  },
+  "sources": [
+    {
+      "file": "01_sample_fee_schedule.txt",
+      "sha256": "6c7f4ead0364c385d51fbc6ba2fe5393f70dcce9c494520b3ba687128722aa09",
+      "sentences": 8
+    },
+    {
+      "file": "02_sample_council_minutes_2026_03.txt",
+      "sha256": "67d27a7c6803a8ccfc2e4b8563ebb5450a86e5fd9ba5900e63cf9361ebfc9e8b",
+      "sentences": 7
+    },
+    {
+      "file": "03_sample_ordinance_2026_14.txt",
+      "sha256": "145323f163e508b88f9a8cf1dbd3d3e7e9d81bd33a177dfd305035c37a81b675",
+      "sentences": 8
+    },
+    {
+      "file": "04_sample_park_rules.txt",
+      "sha256": "c22c19077005954fb0615cf428ad179358e7397c2c7640509bfdbd156af45966",
+      "sentences": 6
+    },
+    {
+      "file": "05_sample_clerk_intake_notes.txt",
+      "sha256": "82e8f4d7a3423f6122313e39e66967ddbb961958d1655d82bdbad0b841a287b3",
+      "sentences": 6
+    }
+  ],
+  "summary": {
+    "claimsChecked": 11,
+    "kept": 8,
+    "stripped": 3,
+    "structuralLines": 13
+  },
+  "kept": [
+    {
+      "status": "KEPT",
+      "claim": "\"Copies of public records are provided at $0.25 per page.\"",
+      "reasonCode": "QUOTE_VERBATIM",
+      "citations": [
+        {
+          "quote": "Copies of public records are provided at $0.25 per page.",
+          "file": "01_sample_fee_schedule.txt",
+          "sentence": 5,
+          "sourceSentence": "Copies of public records are provided at $0.25 per page."
+        }
+      ],
+      "locator": {
+        "file": "01_sample_fee_schedule.txt",
+        "sentence": 5
+      },
+      "id": "K-01"
+    },
+    {
+      "status": "KEPT",
+      "claim": "\"Certified copies of public records are provided at $1.00 per page.\"",
+      "reasonCode": "QUOTE_VERBATIM",
+      "citations": [
+        {
+          "quote": "Certified copies of public records are provided at $1.00 per page.",
+          "file": "01_sample_fee_schedule.txt",
+          "sentence": 6,
+          "sourceSentence": "Certified copies of public records are provided at $1.00 per page."
+        }
+      ],
+      "locator": {
+        "file": "01_sample_fee_schedule.txt",
+        "sentence": 6
+      },
+      "id": "K-02"
+    },
+    {
+      "status": "KEPT",
+      "claim": "\"The annual mobile food vendor permit fee is $75.\"",
+      "reasonCode": "QUOTE_VERBATIM",
+      "citations": [
+        {
+          "quote": "The annual mobile food vendor permit fee is $75.",
+          "file": "01_sample_fee_schedule.txt",
+          "sentence": 7,
+          "sourceSentence": "The annual mobile food vendor permit fee is $75."
+        }
+      ],
+      "locator": {
+        "file": "01_sample_fee_schedule.txt",
+        "sentence": 7
+      },
+      "id": "K-03"
+    },
+    {
+      "status": "KEPT",
+      "claim": "\"The Town Council approved Ordinance No. 2026-14 regulating mobile food vendors on Main Street by a vote of 4 to 1.\"",
+      "reasonCode": "QUOTE_VERBATIM",
+      "citations": [
+        {
+          "quote": "The Town Council approved Ordinance No. 2026-14 regulating mobile food vendors on Main Street by a vote of 4 to 1.",
+          "file": "02_sample_council_minutes_2026_03.txt",
+          "sentence": 5,
+          "sourceSentence": "The Town Council approved Ordinance No. 2026-14 regulating mobile food vendors on Main Street by a vote of 4 to 1."
+        }
+      ],
+      "locator": {
+        "file": "02_sample_council_minutes_2026_03.txt",
+        "sentence": 5
+      },
+      "id": "K-04"
+    },
+    {
+      "status": "KEPT",
+      "claim": "\"The Town Council set the annual mobile food vendor permit fee at $75.\"",
+      "reasonCode": "QUOTE_VERBATIM",
+      "citations": [
+        {
+          "quote": "The Town Council set the annual mobile food vendor permit fee at $75.",
+          "file": "02_sample_council_minutes_2026_03.txt",
+          "sentence": 6,
+          "sourceSentence": "The Town Council set the annual mobile food vendor permit fee at $75."
+        }
+      ],
+      "locator": {
+        "file": "02_sample_council_minutes_2026_03.txt",
+        "sentence": 6
+      },
+      "id": "K-05"
+    },
+    {
+      "status": "KEPT",
+      "claim": "\"Ordinance No. 2026-14 requires mobile food vendors operating on Main Street to hold a current town permit before serving the public.\"",
+      "reasonCode": "QUOTE_VERBATIM",
+      "citations": [
+        {
+          "quote": "Ordinance No. 2026-14 requires mobile food vendors operating on Main Street to hold a current town permit before serving the public.",
+          "file": "03_sample_ordinance_2026_14.txt",
+          "sentence": 5,
+          "sourceSentence": "Ordinance No. 2026-14 requires mobile food vendors operating on Main Street to hold a current town permit before serving the public."
+        }
+      ],
+      "locator": {
+        "file": "03_sample_ordinance_2026_14.txt",
+        "sentence": 5
+      },
+      "id": "K-06"
+    },
+    {
+      "status": "KEPT",
+      "claim": "\"Mobile food vendors must show a current certificate of liability insurance before a permit is issued.\"",
+      "reasonCode": "QUOTE_VERBATIM",
+      "citations": [
+        {
+          "quote": "Mobile food vendors must show a current certificate of liability insurance before a permit is issued.",
+          "file": "03_sample_ordinance_2026_14.txt",
+          "sentence": 6,
+          "sourceSentence": "Mobile food vendors must show a current certificate of liability insurance before a permit is issued."
+        }
+      ],
+      "locator": {
+        "file": "03_sample_ordinance_2026_14.txt",
+        "sentence": 6
+      },
+      "id": "K-07"
+    },
+    {
+      "status": "KEPT",
+      "claim": "\"A mobile food vendor permit is valid for one permit year.\"",
+      "reasonCode": "QUOTE_VERBATIM",
+      "citations": [
+        {
+          "quote": "A mobile food vendor permit is valid for one permit year.",
+          "file": "03_sample_ordinance_2026_14.txt",
+          "sentence": 8,
+          "sourceSentence": "A mobile food vendor permit is valid for one permit year."
+        }
+      ],
+      "locator": {
+        "file": "03_sample_ordinance_2026_14.txt",
+        "sentence": 8
+      },
+      "id": "K-08"
+    }
+  ],
+  "stripped": [
+    {
+      "status": "STRIPPED",
+      "claim": "\"The annual mobile food vendor permit fee is $150.\"",
+      "reasonCode": "QUOTE_NOT_VERBATIM",
+      "reason": "Quoted passage not found verbatim (with word/number boundaries) in any source document.",
+      "quotes": [
+        "The annual mobile food vendor permit fee is $150."
+      ],
+      "id": "K-09"
+    },
+    {
+      "status": "STRIPPED",
+      "claim": "\"Mobile food vendors may operate on Main Street without a town permit.\"",
+      "reasonCode": "QUOTE_NOT_VERBATIM",
+      "reason": "Quoted passage not found verbatim (with word/number boundaries) in any source document.",
+      "quotes": [
+        "Mobile food vendors may operate on Main Street without a town permit."
+      ],
+      "id": "K-10"
+    },
+    {
+      "status": "STRIPPED",
+      "claim": "The Town Council waived all mobile food vendor fees for 2026.",
+      "reasonCode": "FIGURE_UNSUPPORTED",
+      "reason": "Claim has no quote and does not appear verbatim in any source document.",
+      "id": "K-11"
+    }
+  ],
+  "draft": {
+    "file": "ora-draft-letter.md",
+    "sha256": "59374360271d053f6c912281e0943251f9af7b99abfebb227632949804dd247a"
+  }
+}

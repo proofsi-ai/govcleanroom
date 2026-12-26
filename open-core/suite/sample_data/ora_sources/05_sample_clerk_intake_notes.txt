@@ -1,0 +1,6 @@
+SAMPLE PUBLIC-DATA FIXTURE - FICTIONAL - CONTAINS INVENTED CONTACT DETAILS FOR PII-SCRUB TESTING
+Town of Cedar Creek, Oklahoma (Sample) - INTERNAL CLERK NOTE - intake note for an open records request about mobile food vendor permits
+This note is fictional. Every name and contact detail below is invented for testing and does not describe a real person.
+
+The requester asked for copies of mobile food vendor permit records and the permit fee schedule.
+Requester contact on file: Sample Requester, phone 918-555-0142, email requester.sample@example.invalid, mailing 123 Sample Street.

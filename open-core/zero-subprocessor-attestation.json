@@ -1,0 +1,44 @@
+{
+  "attestation_version": "1.2.0",
+  "product": "ProofSI GovCleanRoom v1.2.0 Offline Auditor Kit",
+  "publisher": "ProofSI",
+  "public_address": "3171 S 129th E Ave, Ste A #5354, Tulsa, OK 74134",
+  "public_email": "hello@proofsisecurity.com",
+  "generated_at_utc": "2026-12-26T17:25:41+00:00",
+  "subprocessors": [],
+  "cloud_llm_apis": [],
+  "third_party_pip_dependencies": [],
+  "telemetry_enabled": false,
+  "runtime_network_calls": 0,
+  "deployment_modes": {
+    "MODE_A_GATED_UPDATE": {
+      "offline_during_execution": true,
+      "max_window_seconds": 60,
+      "clientVolumesMounted": false,
+      "http_method": "GET",
+      "pinned_origin": "https://updates.proofsisecurity.com",
+      "tls_min_version": "TLSv1.3",
+      "redirect": "error",
+      "threshold_release_signing": "2-of-3 Ed25519",
+      "anti_rollback": "monotonic sequenceNumber + short expiresAtUtc + atomic A/B slot swap",
+      "telemetry_or_cookies": false,
+      "transport_metadata_note": "Standard DNS/TLS/IP transport headers inherent to HTTPS connections to updates.proofsisecurity.com still occur during the <=60s window (use Mode B for zero network packets)."
+    },
+    "MODE_B_AIRGAP_SNEAKERNET": {
+      "network_route": false,
+      "bundle_verification": "identical 2-of-3 Ed25519 + SHA-256 SBOM/MBOM via offline media"
+    }
+  },
+  "offline_kit_scope": "suite/signed_update_gate.py enforces and tests the Mode A/B manifest, signature, anti-rollback, and A/B swap logic offline in this kit, consistent with the stdlib-only, zero-network-import guarantee of suite/; live HTTPS fetch runs in the separate zero-privilege host updater once deployed (updates.proofsisecurity.com is not live yet).",
+  "local_learning_ip_firewall": {
+    "per_client_enclave_siloed": true,
+    "outbound_sync": false,
+    "pii_scrubbed_before_store": true,
+    "auto_apply_permitted": false,
+    "signed_contract_purge_supported": true
+  },
+  "signer_key_id": "fe8fc0eee954c3bf",
+  "honest_disclaimer": "Technical architecture attestation; not a third-party certification, authorization, or accreditation.",
+  "attestation_sha256": "8899586385aed22b4f1d6da8c283722d28f3d14de42275522d2019e389b854a3",
+  "ed25519_signature": "MqvMN8GPS5R+s8/zpbnc7NWir9MbuVKMg5CMBw9WFHslad+1M33yGLUUIDVxad2sEuEqPBs7mnBwb32f9POICg=="
+}
